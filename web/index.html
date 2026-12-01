@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DECOY — what copying a Solana wallet really pays</title>
+<meta name="description" content="Paste any Solana wallet. See what it made, and what a copy-trader two seconds behind it actually got. Built on CoinGecko on-chain trade data.">
+<meta property="og:title" content="DECOY — the wallet you copy isn't the wallet you get">
+<meta property="og:description" content="We replayed the most profitable Solana memecoin wallets with a 2-second delay.">
+<meta property="og:image" content="/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="mark" href="/">DECOY</a>
+  <nav><a href="#finding">The finding</a><a href="#guide">Field guide</a><a href="#blind">The blind</a><a href="#method">Method</a></nav>
+</header>
+
+<!-- HERO: the decoy on the water -->
+<section class="hero" id="top">
+  <h1 class="word" aria-label="Decoy">DECOY</h1>
+  <div class="pond">
+    <img class="duck" src="/img/decoy4.webp" alt="Hand-carved wooden mallard decoy" width="1061" height="601">
+    <svg class="ripples" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><g id="rip"></g></svg>
+  </div>
+  <p class="statement">The wallet you copy isn’t the wallet you get.</p>
+  <form class="ask" id="ask" autocomplete="off">
+    <span>What did copying</span>
+    <input id="wallet" name="wallet" spellcheck="false" placeholder="paste any Solana wallet" aria-label="Solana wallet address">
+    <span>really pay?</span>
+    <button type="submit" class="call" aria-label="Check the wallet"><i>Check</i></button>
+  </form>
+  <p class="try">or try <a href="#" data-w="HVCKSGqdg8RopqM6JeYQW2pq7CmnLeaQjJvFHr4DRSoj">a top MOLT trader</a> · or <a href="#" id="connect">check your own wallet</a></p>
+</section>
+
+<!-- RESULT: filled by app.js -->
+<section class="result" id="result" hidden></section>
+
+<!-- THE FINDING -->
+<section class="finding" id="finding">
+  <p class="kicker-line">We took the most profitable memecoin wallets on Solana and copied every one of their trades <b>two seconds late</b>.</p>
+  <div class="bigfacts" id="bigfacts"></div>
+  <figure class="slope">
+    <figcaption><span>Them</span><span>You, 2 seconds behind</span></figcaption>
+    <svg id="slope" role="img" aria-label="Wallet return versus copy-trader return"></svg>
+    <p class="hint" id="slopeHint">Each line is one wallet. Hover one.</p>
+  </figure>
+</section>
+
+<!-- FIELD GUIDE -->
+<section class="guide" id="guide">
+  <h2>A field guide to the wallets you follow</h2>
+  <div class="plates" id="plates"></div>
+</section>
+
+<!-- THE BLIND: leaderboard -->
+<section class="blind" id="blind">
+  <h2>The blind</h2>
+  <div class="tabs" id="tabs" role="tablist">
+    <button role="tab" data-src="" aria-selected="true">Top memecoin traders</button>
+    <button role="tab" data-src="gmgn">GMGN traders</button>
+    <button role="tab" data-src="pumpfun">pump.fun traders</button>
+    <button role="tab" data-src="fomo">FOMO traders</button>
+  </div>
+  <p class="tabsum" id="tabSum"></p>
+  <p class="sub" id="blindSub"></p>
+  <div class="tablewrap"><table id="board"><thead><tr>
+    <th>Wallet</th><th>Seen on</th><th class="n">Realized PnL</th><th class="n">Them</th><th class="n">You +2s</th><th class="n">+5s</th><th class="n">+10s</th><th class="n">You keep</th><th>Species</th>
+  </tr></thead><tbody></tbody></table></div>
+</section>
+
+<!-- METHOD -->
+<section class="method" id="method">
+  <h2>How the copy is measured</h2>
+  <ol>
+    <li><b>The wallet’s trades.</b> Every swap the wallet made in its last 300 trades, across every Solana DEX and aggregator route, from CoinGecko’s on-chain wallet trades.</li>
+    <li><b>A round trip per token.</b> We keep tokens the wallet both bought and sold inside that window, and size each one like the wallet’s closed position.</li>
+    <li><b>The follower.</b> For every buy and every sell, the follower fills at the price of the first trade by another wallet in the same pool 2, 5 or 10 seconds later, read from CoinGecko’s pool trades by time range.</li>
+    <li><b>What it leaves out.</b> Fees, priority tips and the follower’s own price impact. Real copy-trading does worse than these numbers, never better.</li>
+  </ol>
+  <p class="cred">On-chain trade, wallet and pool data: <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko</a>. Every number links to its Solana transaction.</p>
+</section>
+
+<footer class="foot">
+  <p class="footword">DECOY</p>
+  <p>Built for Long Tail, the CoinGecko API hackathon on Solana. Not financial advice; it is a mirror.</p>
+</footer>
+
+<script src="/app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import { makeClient, analyzeWallet } from '../lib/engine.mjs';
+const env = Object.fromEntries(fs.readFileSync('.env','utf8').split(/\r?\n/).filter(Boolean).map(l=>l.split(/=(.*)/s).slice(0,2)));
+const c = makeClient({ key: env.COINGECKO_API_KEY });
+const t0 = Date.now();
+const r = await analyzeWallet(c, process.argv[2]);
+const { trips, ...rest } = r;
+console.log(JSON.stringify(rest, null, 1));
+console.log('trip sample', JSON.stringify(trips.slice(0,2).map(t=>({symbol:t.symbol,leader:t.leader.roi,f2:t.follower[2]?.roi,inflow:t.crowdInflowUsd,hold:t.holdSec})), null, 1));
+console.log('secs', (Date.now()-t0)/1000);

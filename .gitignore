@@ -1,0 +1,10 @@
+.env
+node_modules/
+data/
+art/raw/
+art/sheet.jpg
+art/check.jpg
+debate/
+.vercel/
+scripts/scan-killswitch.mjs
+scripts/authority-owners.mjs
