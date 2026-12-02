@@ -3,9 +3,12 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 
-for (const l of fs.readFileSync(new URL('./.env', import.meta.url), 'utf8').split(/\r?\n/)) {
-  const m = /^([A-Z_]+)=(.*)$/.exec(l); if (m) process.env[m[1]] ??= m[2];
-}
+// .env is optional: without a CoinGecko key the API serves the bundled sample wallet (web/data/samples)
+try {
+  for (const l of fs.readFileSync(new URL('./.env', import.meta.url), 'utf8').split(/\r?\n/)) {
+    const m = /^([A-Z_]+)=(.*)$/.exec(l.trim()); if (m && m[2]) process.env[m[1]] ??= m[2];
+  }
+} catch { console.log('no .env: demo mode, the study and the sample wallet only (see README)'); }
 const ROOT = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1'));
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.ico': 'image/x-icon' };
 
