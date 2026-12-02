@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { build } from 'file:///D:/Claude/six/node_modules/esbuild/lib/main.js';
+const { build } = await import('esbuild');
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1')), '..');
 const send = process.argv.includes('--send');
