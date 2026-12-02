@@ -25,9 +25,13 @@ add('vercel.json', Buffer.from(JSON.stringify({ functions: { 'api/analyze.js': {
 console.log(JSON.stringify({ files: files.length, bytes: files.reduce((a, f) => a + f.size, 0) }));
 if (!send) process.exit(0);
 
-const team = env.VERCEL_TEAM_ID || 'team_9PtyNWIpstqWnHHHCllUtF6t', H = { authorization: 'Bearer ' + env.VERCEL_TOKEN };
+const alt = process.argv.includes('--alt');
+const token = alt ? env.VERCEL_TOKEN_HNUMEY : env.VERCEL_TOKEN;
+let team = alt ? null : (env.VERCEL_TEAM_ID || 'team_9PtyNWIpstqWnHHHCllUtF6t');
+if (alt) { const t = await (await fetch('https://api.vercel.com/v2/teams', { headers: { authorization: 'Bearer ' + token } })).json(); team = t.teams?.[0]?.id || null; }
+const H = { authorization: 'Bearer ' + token };
 const api = async (route, opts = {}, ok = []) => {
-  const u = new URL('https://api.vercel.com' + route); u.searchParams.set('teamId', team);
+  const u = new URL('https://api.vercel.com' + route); if (team) u.searchParams.set('teamId', team);
   const res = await fetch(u, { ...opts, headers: { ...H, ...(opts.headers || {}) } }); const j = await res.json().catch(() => ({}));
   if (!res.ok && !ok.includes(res.status)) throw new Error(`${opts.method || 'GET'} ${route} ${res.status} ${JSON.stringify(j).slice(0, 200)}`);
   return { status: res.status, data: j };
