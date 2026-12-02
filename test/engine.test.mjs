@@ -91,3 +91,24 @@ test('median and the 3-trip headline gate', () => {
   assert.equal(s.wallets, 2, 'the 1-trip wallet is shown but not counted');
   assert.equal(s.winnersWhoseCopiersLost2s, 1);
 });
+
+test('was it farmed: two buys behind the same earlier buyer; its one sale is counted once; a pool the API refuses is left out', async () => {
+  const { farmedReport } = await import('../lib/farmed.mjs');
+  const P = 'PoolF', M = 'MintF', P2 = 'PoolX', M2 = 'MintX';
+  const mine1 = swap({ mint: M, pool: P, t: T0 + 100, slot: 1000, side: 'buy', price: 1.10, qty: 10, tx: 'm1' });
+  const mine2 = swap({ mint: M, pool: P, t: T0 + 105, slot: 1012, side: 'buy', price: 1.20, qty: 10, tx: 'm2' });
+  const mine3 = swap({ mint: M2, pool: P2, t: T0 + 200, slot: 2000, side: 'buy', price: 1, qty: 10, tx: 'm3' });
+  const earlyBuy = swap({ from: 'EARLY', mint: M, pool: P, t: T0 + 96, slot: 990, side: 'buy', price: 1.0, qty: 10, tx: 'e1' });
+  const earlySell = swap({ from: 'EARLY', mint: M, pool: P, t: T0 + 110, slot: 1030, side: 'sell', price: 1.3, qty: 10, tx: 'e2' });
+  const client = mockClient([mine3, mine2, mine1], { [P]: [earlyBuy, mine1, mine2, earlySell] });
+  const get = client.get.bind(client);
+  client.get = async path => path.includes(P2) ? null : get(path);   // the API can't serve PoolX
+  const r = await farmedReport(client, W, { pages: 1 });
+  assert.equal(r.buysChecked, 2, 'the refused pool is not counted as "nobody ahead"');
+  assert.equal(r.buysTapeIncomplete, 1);
+  assert.equal(r.buysRightAfterSomeoneElse, 2);
+  const lead = r.leaders.find(l => l.wallet === 'EARLY');
+  assert.equal(lead.times, 2);
+  assert.equal(lead.soldInto, 2);
+  assert.ok(Math.abs(lead.soldUsd - 13) < 1e-9, 'one $13 sale, counted once');
+});

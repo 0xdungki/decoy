@@ -15,8 +15,8 @@ We took the wallets topping the realized-PnL lists of 309 busy Solana memecoins 
 - **44 of 103** wallets made more than +1% on their own closed trades. The rest made +1% or less, or lost money, whatever their lifetime PnL says.
 - **13 of those 44 winners** lost money for anyone copying them 2 seconds behind; **20 of 44** after a 1% copy-tool fee.
 - The median winning wallet made **+18.4%**. The median copier behind it made **+4.7%**, **+2.6%** after fees.
-- **The edge is gone within the first second.** The same winners copied +1 s late: +4.7%; +2 s: +4.7%; +3 s: +5.5%; +5 s: +6.3%; +10 s: +2.6%. Being faster than everyone else's bot doesn't buy much back.
-- **Launchpad curves are where the copy dies.** Of the wallets' winning trips on pump.fun bonding curves, 96 of 176 (55%) became losing copies at +2 s; Meteora DBC 24 of 54 (44%), LetsBonk 8 of 20 (40%), Raydium LaunchLab 10 of 33 (30%), PumpSwap 12 of 57 (21%). On ordinary AMM pools almost none did (Meteora DLMM 0 of 14, Raydium CLMM 2 of 10, Orca 0 of 5).
+- **Most of the edge is already gone in the earliest replay.** The same winners copied +1 s late: median +4.7% (vs the wallets' +18.4%); +2 s: +4.7%; +3 s: +5.5%; +5 s: +6.3%; +10 s: +2.6%. Each replay fills at the next trade within 5 s of its target, so this can't place the drop inside the first second, only before the earliest copy can land. Being faster than other bots buys little back.
+- **Copies lose most often on pump.fun bonding curves.** Of the wallets' winning trips that opened on a pump.fun curve, 96 of 176 (55%, across 55 wallets; 55% averaged per wallet too) became losing copies at +2 s. Meteora DBC 24 of 54 (13 wallets), Raydium LaunchLab 10 of 33 (14), LetsBonk 8 of 20 (11), PumpSwap 12 of 57 (32). Ordinary AMM pools were lower but small here (Meteora DLMM 0 of 14, Raydium CLMM 2 of 10, Raydium 3 of 9). A trip is filed under the venue it opened on; small venues are noisy.
 - Robustness: pricing the copy only off same-side trades (no "quiet pool" fills), among wallets that still have 3+ such trips, 15 of 38 winners lose money for the copier and the medians are +14.8% → +4.1%.
 
 Copy-trading tools (Kolscan, GMGN, Axiom, KOL Explorer…) rank wallets by the wallet's own PnL. That is exactly the number a follower can't get: the wallet's buy moves the price before the copy lands, and the copies themselves become the wallet's exit liquidity. DECOY measures the follower's side instead.
@@ -90,7 +90,7 @@ Verdict: **DECOY** if the wallet's return > +1% and the 2s copy's < 0; **LEAKY**
 ```bash
 git clone https://github.com/0xdungki/decoy && cd decoy
 node server.mjs               # http://localhost:4317  (Node 18+, no dependencies)
-npm test                      # engine tests on synthetic trades, no key needed
+npm test                      # 6 engine tests on synthetic trades, no key needed (also run in GitHub Actions)
 ```
 
 Without a `.env` the site runs in **demo mode**: the study tabs and two dated sample wallets (`?w=bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa`, a DECOY, and `?w=HVCKSGqdg8RopqM6JeYQW2pq7CmnLeaQjJvFHr4DRSoj`, a LEAKY MOLT trader; snapshots in `web/data/samples/`) work with no key. For live wallets:

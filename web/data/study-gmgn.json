@@ -74,6 +74,8 @@
     "trips": 363,
     "winningTrips": 133,
     "copyLosesOnWinning": 59,
+    "wallets": 36,
+    "walletWeightedLossRate": 0.4558853954687287,
     "medianLeaderRoi": -0.07084703043531138,
     "medianFollowerRoi2s": -0.1751422773619994
    },
@@ -82,6 +84,8 @@
     "trips": 289,
     "winningTrips": 166,
     "copyLosesOnWinning": 41,
+    "wallets": 42,
+    "walletWeightedLossRate": 0.24096419453562312,
     "medianLeaderRoi": 0.02663627680627112,
     "medianFollowerRoi2s": -0.008708871457213219
    },
@@ -90,6 +94,8 @@
     "trips": 40,
     "winningTrips": 24,
     "copyLosesOnWinning": 2,
+    "wallets": 12,
+    "walletWeightedLossRate": 0.05555555555555555,
     "medianLeaderRoi": 0.08589005393082727,
     "medianFollowerRoi2s": 0.0422787218210775
    },
@@ -98,6 +104,8 @@
     "trips": 35,
     "winningTrips": 5,
     "copyLosesOnWinning": 0,
+    "wallets": 3,
+    "walletWeightedLossRate": 0,
     "medianLeaderRoi": -0.00408486191884172,
     "medianFollowerRoi2s": -0.0026267278179807896
    },
@@ -106,6 +114,8 @@
     "trips": 23,
     "winningTrips": 6,
     "copyLosesOnWinning": 1,
+    "wallets": 4,
+    "walletWeightedLossRate": 0.25,
     "medianLeaderRoi": 0.003342768573503241,
     "medianFollowerRoi2s": 0.0018564595798948869
    }

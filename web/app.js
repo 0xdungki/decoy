@@ -53,7 +53,7 @@ function drawCurve(c) {
 function drawVenues(v) {
   const names = { 'pump-fun': 'pump.fun curve', 'pumpswap': 'PumpSwap', 'meteora-dbc': 'Meteora DBC', 'meteora-damm-v2': 'Meteora DAMM v2', 'raydium-launchlab': 'Raydium LaunchLab', 'raydium': 'Raydium', 'raydium-clmm': 'Raydium CLMM', 'letsbonk-fun': 'LetsBonk', 'bags-fm': 'Bags', 'meteora': 'Meteora DLMM', 'orca': 'Orca' };
   $('#venues').innerHTML = v.filter(x => x.winningTrips >= 8).sort((a, b) => b.copyLosesOnWinning / b.winningTrips - a.copyLosesOnWinning / a.winningTrips).slice(0, 8).map(x => { const share = x.copyLosesOnWinning / x.winningTrips;
-    return `<div class="vrow"><span class="vn">${names[x.dex] || x.dex}</span><span class="vbar"><i style="width:${(share * 100).toFixed(1)}%"></i></span><span class="vs">${Math.round(share * 100)}%</span><span class="vt">${x.copyLosesOnWinning} of ${x.winningTrips} winning trips</span></div>`; }).join('');
+    return `<div class="vrow"><span class="vn">${names[x.dex] || x.dex}</span><span class="vbar"><i style="width:${(share * 100).toFixed(1)}%"></i></span><span class="vs">${Math.round(share * 100)}%</span><span class="vt">${x.copyLosesOnWinning} of ${x.winningTrips} winning trips · ${x.wallets} wallets · ${Math.round(x.walletWeightedLossRate * 100)}% per wallet</span></div>`; }).join('');
 }
 
 // ---------- the blind: one tab per wallet source
@@ -226,7 +226,7 @@ async function farmed(w) {
     if (r.error) throw new Error(r.error);
     const n = r.buysRightAfterSomeoneElse;
     box.innerHTML = `<h3>Was it farmed?</h3>
-      <p class="fhead">Of its last <b>${r.buysChecked}</b> buys, <b>${n}</b> came within 10 s after another wallet bought the same token in the same pool${n ? `, a median <b>${pct(r.medianPremium)}</b> higher and <b>${Math.round(r.medianSlotsBehind)}</b> slots later. <b>${r.soldIntoWithin60s}</b> times that earlier buyer sold within 60 s of this wallet’s buy` : ''}.</p>
+      <p class="fhead">Of its last <b>${r.buysChecked}</b> buys with a complete pool tape${r.buysTapeIncomplete ? ` (${r.buysTapeIncomplete} more had none and are left out)` : ''}, <b>${n}</b> came within 10 s after another wallet bought the same token in the same pool${n ? `, a median <b>${pct(r.medianPremium)}</b> higher and <b>${Math.round(r.medianSlotsBehind)}</b> slots later. <b>${r.soldIntoWithin60s}</b> times that earlier buyer sold within 60 s of this wallet’s buy` : ''}.</p>
       ${r.leaders.length ? `<table class="ftab"><thead><tr><th>Bought just before it</th><th class="n">Times</th><th class="n">It paid more</th><th class="n">Sold into it</th><th class="n">Their sells</th></tr></thead><tbody>
       ${r.leaders.map(l => `<tr><td><a href="?w=${l.wallet}" data-w="${l.wallet}">${short(l.wallet)}</a></td><td class="n">${l.times}</td><td class="n ${l.medianPremium > 0 ? 'neg' : ''}">${pct(l.medianPremium)}</td><td class="n">${l.soldInto}</td><td class="n">${usd(l.soldUsd)}</td></tr>`).join('')}
       </tbody></table>` : ''}

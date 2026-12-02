@@ -74,6 +74,8 @@
     "trips": 23,
     "winningTrips": 12,
     "copyLosesOnWinning": 6,
+    "wallets": 4,
+    "walletWeightedLossRate": 0.33333333333333337,
     "medianLeaderRoi": 0.017335982902370484,
     "medianFollowerRoi2s": -0.22537782994772293
    },
@@ -82,6 +84,8 @@
     "trips": 21,
     "winningTrips": 12,
     "copyLosesOnWinning": 5,
+    "wallets": 3,
+    "walletWeightedLossRate": 0.20833333333333334,
     "medianLeaderRoi": 0.15112580119640273,
     "medianFollowerRoi2s": -0.07299291336140279
    }
