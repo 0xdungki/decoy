@@ -75,14 +75,14 @@ async def main():
         await pg.wait_for_selector('.species', timeout=90000); await w(.3)
         await J("glide(yOf('#result')-10,1300)"); await w(1.5)
         await J("dir.ring('.duel>div:first-child .num',{pad:22})")
-        await J("dir.note('.duel>div:first-child .num','Them: +31.5%','A top Warren trader, 15 closed round trips, $9K. This is the number leaderboards rank.',{at:[.56,.13],bone:true,w:400})")
+        await J("dir.note('.duel>div:first-child .num','Them: '+document.querySelector('.duel>div:first-child .num').textContent,'A top Warren trader, '+document.querySelector('.duel>div:first-child .note').textContent+'. This is the number leaderboards rank.',{at:[.56,.13],bone:true,w:400})")
         await w(2.0)
         await J("dir.release('.duel .you .num, .duel .you .note')"); cue('late')
         await w(.6)
         await J("dir.ring('.duel .you .num',{pad:22})")
-        await J("dir.note('.duel .you .num','You, 2 s late: −17%','Same trips, same token amounts. −18.5% after a 1% copy fee.',{at:[.735,.50],w:400})")
+        await J("dir.note('.duel .you .num','You, 2 s late: '+document.querySelector('.duel .you .num').textContent,'Same trips, same token amounts. '+document.querySelector('.duel .you .note').textContent.split(' · ')[0]+'.',{at:[.735,.50],w:400})")
         await w(3.4)
-        await J("dir.stamp('DECOY','wins on paper · its copiers lose',{x:'60vw',y:'14vh'})"); cue('stamp')
+        await J("dir.stamp(document.querySelector('.species').textContent, {DECOY:'wins on paper · its copiers lose',LEAKY:'the edge leaks out in two seconds',COPYABLE:'what you see is what you get',LOSING:'no edge to copy'}[document.querySelector('.species').textContent]||'',{x:'60vw',y:'14vh'})"); cue('stamp')
         await w(2.6); await J("dir.clear()")
 
         # ---- 3. the evidence: every fill, and Solana's own answer
