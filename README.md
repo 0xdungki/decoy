@@ -1,5 +1,7 @@
 # DECOY
 
+[![test](https://github.com/0xdungki/decoy/actions/workflows/test.yml/badge.svg)](https://github.com/0xdungki/decoy/actions/workflows/test.yml)
+
 **The wallet you copy isn't the wallet you get.**
 
 Paste any Solana wallet. DECOY shows what the wallet made on its own trades, and what a copy-trader who mirrored every buy and sell **2, 5 or 10 seconds later** actually got, trade by trade, every number linked to its Solana transaction.
