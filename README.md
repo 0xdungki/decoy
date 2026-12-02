@@ -27,11 +27,11 @@ Copy-trading tools (Kolscan, GMGN, Axiom, KOL Explorer…) rank wallets by the w
 | Top memecoin traders (CoinGecko top_traders) | 103 | 77 | 31 | 8% |
 | GMGN traders (KOL + Smart Money, GMGN OpenAPI) | 54 | 30 | 3 | 78% |
 | pump.fun traders (pump.fun leaderboard, 1D) | 12 | 7 | 2 | 46% |
-| FOMO traders (fomo app users, found on-chain) | 115 | 48 | 5 | 89% |
+| FOMO traders (fomo app leaderboard, by handle) | 61 | 26 | 9 | 75% |
 
 The gap is widest for the wallets that top memecoin PnL lists, mostly early buyers and snipers: copy them and you keep a sliver. KOL, smart-money and fomo wallets are far more copyable; most fomo users simply lose money on their own trades.
 
-**How the FOMO list is built.** fomo has no public leaderboard API. Every trade in the fomo app is co-signed by fomo's relayer (`AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51`) and the app user, and pays a USDC fee to fomo's fee account (`HrTf9CzXR1dRH4Sof5QrpmGWwpwAf3qZzwCsEjQpXcSq`). `scripts/sources/fomo.mjs` reads that fee account's recent transactions over Solana RPC, takes the co-signing user wallet, and ranks users by USDC volume.
+**How the FOMO list is built.** fomo has no public API, and its leaderboard lives in the app. Awaken publishes it (awaken.tax/leaderboard/fomo): each ranked trader's handle, followers, PnL and linked Solana wallet. `scripts/sources/fomo.mjs` takes the top 300 by 30-day realized PnL and keeps the 83 whose Solana wallet has swaps on CoinGecko (many top fomo traders trade on Base, BNB or Robinhood Chain instead). Every trade in the app is co-signed by fomo's relayer (`AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51`) and the user, so CoinGecko attributes it to the user's own wallet. `scripts/sources/fomo-onchain.mjs` is the nameless alternative: app users read from fomo's USDC fee account over Solana RPC.
 
 ![Them vs you](docs/slope.png)
 
@@ -99,4 +99,4 @@ Deploy: `vercel` (static `web/` + serverless `api/analyze.js`, set `COINGECKO_AP
 
 Everything here was built from 1 Dec 2026.
 
-Data by [CoinGecko](https://www.coingecko.com/en/api). Not financial advice.
+Data by [CoinGecko](https://www.coingecko.com/en/api). Mallard call: Jonathon Jongsma, [xeno-canto XC62258](https://xeno-canto.org/62258), CC BY-SA 3.0. Not financial advice.

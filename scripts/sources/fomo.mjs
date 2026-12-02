@@ -1,77 +1,50 @@
-// FOMO traders from public on-chain data.
-// fomo.family's app signs every trade with one relayer and charges its fee in USDC to one token account.
-// The wallet that pays that fee is the app user. We read the fee account's recent transactions over RPC,
-// credit each fee to the paying wallet, and rank wallets by fees paid (fees scale with volume).
-// Source of the addresses: Bitquery's FOMO guide (docs.bitquery.io/docs/blockchain/Solana/fomo-api/), checked live below.
-// Usage: node scripts/sources/fomo.mjs [maxSignatures=4000] -> writes data/sources/fomo.json
+// FOMO traders by name: the fomo app's own leaderboard, as mirrored publicly by Awaken (awaken.tax/leaderboard/fomo).
+// fomo has no public API; Awaken publishes the app's ranked traders (handle, followers, PnL) and each trader's
+// linked Solana wallet. We rank by the last 30 days' realized PnL (traders who are active now), keep each trader's
+// Solana wallet, and keep only wallets with Solana swaps on CoinGecko (many top fomo traders trade on other chains).
+// (scripts/sources/fomo-onchain.mjs is the earlier, nameless method: app users found from fomo's fee account on-chain.)
+// Usage: node scripts/sources/fomo.mjs [top=300] -> writes data/sources/fomo.json
 import fs from 'node:fs';
 
-const FEE_ACCOUNT = 'HrTf9CzXR1dRH4Sof5QrpmGWwpwAf3qZzwCsEjQpXcSq';
-const FEE_OWNER = 'R4rNJHaffSUotNmqSKNEfDcJE8A7zJUkaoM5Jkd7cYX';
-const FOMO_SIGNER = 'AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51';
-const USDC = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v';
-
-const env = {};
-for (const l of fs.readFileSync('D:/Claude/.env', 'utf8').split(/\r?\n/)) { const m = /^([A-Z_]+)\s*=\s*(.*)$/.exec(l); if (m) env[m[1]] ??= m[2].trim().replace(/^["']|["']$/g, ''); }
-const RPC = process.env.RPC || env.HELIUS_RPC || 'https://api.mainnet-beta.solana.com';
-const MAX = Number(process.argv[2] || 4000);
+const API = 'https://api.awaken.tax/fomo-leaderboard';
+const TOP = Number(process.argv[2] || 300);
+const env = Object.fromEntries(fs.readFileSync(new URL('../../.env', import.meta.url), 'utf8').split('\n').map(l => l.trim()).filter(l => l.includes('=')).map(l => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1).trim()]));
+const CG = env.COINGECKO_BASE || 'https://pro-api.coingecko.com/api/v3';
+const solTrades = async w => { for (let i = 0; i < 6; i++) { const r = await fetch(`${CG}/onchain/networks/solana/wallets/${w}/trades`, { headers: { 'x-cg-pro-api-key': env.COINGECKO_API_KEY } }); if (r.status === 429) { await sleep(1500 * (i + 1)); continue; } if (!r.ok) return 0; return ((await r.json()).data || []).length; } return 0; };
+const UA = { 'user-agent': 'decoy-study/1.0' };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-
-async function rpc(method, params) {
-  for (let i = 0; i < 6; i++) {
-    const r = await fetch(RPC, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
-    if (r.status === 429) { await sleep(800 * (i + 1)); continue; }
-    const j = await r.json(); if (j.error) throw new Error(JSON.stringify(j.error)); return j.result;
+const get = async url => {
+  for (let i = 0; i < 5; i++) {
+    const r = await fetch(url, { headers: UA });
+    if (r.status === 429 || r.status >= 500) { await sleep(1500 * (i + 1)); continue; }
+    if (!r.ok) return null;
+    return r.json();
   }
-  throw new Error('rpc rate limited');
-}
-
-// 1. recent signatures touching the fee account
-const sigs = []; let before;
-while (sigs.length < MAX) {
-  const page = await rpc('getSignaturesForAddress', [FEE_ACCOUNT, { limit: 1000, ...(before ? { before } : {}) }]);
-  if (!page.length) break;
-  sigs.push(...page.filter(s => !s.err).map(s => s.signature));
-  before = page[page.length - 1].signature;
-}
-console.error('signatures', sigs.length);
-
-// 2. decode each: who paid USDC into the fee account, and is FOMO's relayer the signer?
-const fees = new Map(); let decoded = 0, bySigner = 0, first = null, last = null;
-let k = 0;
-await Promise.all(Array.from({ length: 8 }, async () => {
-  while (k < sigs.length) {
-    const sig = sigs[k++];
-    let tx;
-    try { tx = await rpc('getTransaction', [sig, { encoding: 'jsonParsed', maxSupportedTransactionVersion: 1 }]); } catch { continue; }
-    if (!tx) continue;
-    decoded++;
-    const t = tx.blockTime; first = Math.min(first ?? t, t); last = Math.max(last ?? t, t);
-    const pre = tx.meta.preTokenBalances || [], post = tx.meta.postTokenBalances || [];
-    const delta = (owner, mint) => post.filter(b => b.owner === owner && b.mint === mint).reduce((s, b) => {
-      const p = pre.find(x => x.accountIndex === b.accountIndex); return s + (b.uiTokenAmount.uiAmount || 0) - (p?.uiTokenAmount.uiAmount || 0); }, 0);
-    // fee = USDC reaching fomo's fee owner in this transaction
-    const feeIn = delta(FEE_OWNER, USDC);
-    if (!(feeIn > 0)) continue;
-    // the app user co-signs every trade next to fomo's relayer
-    const signers = tx.transaction.message.accountKeys.filter(a => a.signer).map(a => a.pubkey);
-    if (!signers.includes(FOMO_SIGNER)) continue;
-    bySigner++;
-    const owner = signers.find(a => a !== FOMO_SIGNER);
-    if (!owner) continue;
-    const f = fees.get(owner) || { address: owner, feesUsd: 0, trades: 0, volumeUsd: 0 };
-    f.feesUsd += feeIn; f.trades++; f.volumeUsd += Math.abs(delta(owner, USDC)) + feeIn; fees.set(owner, f);
-  }
-}));
-
-const wallets = [...fees.values()].filter(w => w.trades >= 2).sort((a, b) => b.volumeUsd - a.volumeUsd);
-const out = {
-  source: 'fomo app users, from public on-chain fee payments to fomo’s USDC fee account',
-  feeAccount: FEE_ACCOUNT, relayer: FOMO_SIGNER,
-  window: { from: first && new Date(first * 1000).toISOString(), to: last && new Date(last * 1000).toISOString() },
-  checked: { signatures: sigs.length, decoded, signedByFomoRelayer: bySigner, payingWallets: wallets.length },
-  wallets: wallets.slice(0, 120).map((w, i) => ({ address: w.address, name: `fomo #${i + 1}`, tag: `$${Math.round(w.volumeUsd).toLocaleString('en-US')} volume · ${w.trades} trades`, volumeUsd: Math.round(w.volumeUsd), feesUsd: +w.feesUsd.toFixed(2), trades: w.trades })),
+  return null;
 };
-fs.mkdirSync(new URL('../../data/sources/', import.meta.url), { recursive: true });
-fs.writeFileSync(new URL('../../data/sources/fomo.json', import.meta.url), JSON.stringify(out, null, 1));
-console.log(JSON.stringify({ ...out, wallets: out.wallets.slice(0, 8) }, null, 1));
+const money = x => '$' + (Math.abs(x) >= 1e6 ? (x / 1e6).toFixed(2) + 'M' : Math.round(x / 1e3) + 'K');
+
+const board = await get(API);
+const pick = t => t.stats?.['30D']?.realizedPnl ?? -Infinity;
+const allTime = t => t.stats?.ALL?.realizedPnl;
+const ranked = board.traders.filter(t => Number.isFinite(pick(t))).sort((a, b) => pick(b) - pick(a)).slice(0, TOP);
+console.log(`board: ${board.traders.length} traders, updated ${board.updatedAt}; fetching top ${ranked.length}`);
+
+const wallets = [];
+for (const [i, t] of ranked.entries()) {
+  const h = t.handle.replace(/^@/, '');
+  const d = await get(`${API}/traders/${encodeURIComponent(h)}`);
+  const sol = d?.wallets?.solana;
+  const n = sol ? await solTrades(sol) : 0;
+  if (sol && n >= 4) wallets.push({
+    address: sol, name: t.handle, tag: `${t.name && t.name !== h ? t.name + ' · ' : ''}${money(pick(t))} realized in 30d · ${t.followers.toLocaleString('en-US')} followers`,
+    handle: t.handle, displayName: t.name, followers: t.followers, realizedPnl30d: pick(t), realizedPnlAllTime: allTime(t), profileUrl: t.profileUrl, boardRank: i + 1,
+  });
+  if (i % 25 === 24) console.log(`${i + 1}/${ranked.length}, ${wallets.length} with Solana swaps`);
+  await sleep(250);
+}
+fs.writeFileSync(new URL('../../data/sources/fomo.json', import.meta.url), JSON.stringify({
+  source: 'fomo app leaderboard (30-day realized PnL), via awaken.tax/leaderboard/fomo; wallets with Solana swaps on CoinGecko', boardUpdatedAt: board.updatedAt,
+  checked: new Date().toISOString(), wallets,
+}, null, 1));
+console.log(`wrote ${wallets.length} wallets`);

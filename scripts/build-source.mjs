@@ -15,7 +15,7 @@ const client = makeClient({ key: env.COINGECKO_API_KEY });
 const META = {
   gmgn: { title: 'GMGN traders', note: 'KOL and Smart Money wallets from GMGN’s trackers' },
   pumpfun: { title: 'pump.fun traders', note: 'Top of the pump.fun leaderboard (Traders, 1D profit)' },
-  fomo: { title: 'FOMO traders', note: 'Top of the fomo app leaderboard' },
+  fomo: { title: 'FOMO traders', note: 'Top of the fomo app leaderboard by 30-day realized PnL (via Awaken), each trader’s linked Solana wallet, those trading on Solana' },
 };
 let list;
 if (SRC === 'gmgn') list = (await gmgnWallets(500)).map(w => ({ address: w.address, name: w.name, tag: w.tag }));

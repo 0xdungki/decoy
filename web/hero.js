@@ -2,6 +2,21 @@
 // The word stands on the horizon; its reflection in the water is the copy: late, orange, and never quite the same shape.
 // The decoy floats in front, bobbing; the cursor drags ripples across the water.
 const canvas = document.getElementById('marsh');
+
+// a real mallard: a hen's call recorded by Jonathon Jongsma (xeno-canto XC62258, CC BY-SA 3.0), cut into three takes
+let actx = null, takes = null;
+const TAKES = [['/audio/quack1.mp3', .4], ['/audio/quack2.mp3', .35], ['/audio/quack4.mp3', .25]];
+const loadTakes = () => takes ??= Promise.all(TAKES.map(([u]) => fetch(u).then(r => r.arrayBuffer()).then(b => actx.decodeAudioData(b))));
+async function quack() {
+  actx ??= new (window.AudioContext || window.webkitAudioContext)();
+  if (actx.state === 'suspended') actx.resume();
+  const bufs = await loadTakes();
+  let r = Math.random(), i = 0; while (i < TAKES.length - 1 && (r -= TAKES[i][1]) > 0) i++;
+  const src = actx.createBufferSource(); src.buffer = bufs[i];
+  src.playbackRate.value = .94 + Math.random() * .14;
+  const g = actx.createGain(); g.gain.value = .9;
+  src.connect(g); g.connect(actx.destination); src.start();
+}
 const gl = canvas && canvas.getContext('webgl', { antialias: false, premultipliedAlpha: false, alpha: false });
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -28,7 +43,7 @@ async function start() {
   const fs = `precision highp float;
   uniform sampler2D uPlate, uDuck, uWord;
   uniform vec2 uRes, uPlateSize, uWordSize, uDuckSize, uMouse;
-  uniform float uT, uH, uIntro, uScroll;
+  uniform float uT, uH, uIntro, uScroll, uHop;
   uniform vec3 uRip[10];
   float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
   float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
@@ -105,8 +120,8 @@ async function start() {
     float bob = sin(uT*1.1)*dH*.02;
     float wl = horizon + (uRes.y - horizon)*.20 + bob;          // waterline in px
     float sub = .80;                                             // waterline inside the image (fraction of height)
-    vec2 d0 = vec2(uRes.x*.5 - dW*.5 + sin(uT*.35)*dW*.015, wl - dH*sub);
-    float tilt = sin(uT*1.1 + .6)*.012;
+    vec2 d0 = vec2(uRes.x*.5 - dW*.5 + sin(uT*.35)*dW*.015, wl - dH*sub - uHop*dH*.22);
+    float tilt = sin(uT*1.1 + .6)*.012 - uHop*.09;
     vec2 du = (px - d0)/vec2(dW,dH); du.y += (du.x-.5)*tilt;
     float duckIn = uIntro;
     if (px.y < wl && du.x>0. && du.x<1. && du.y>0. && du.y<1.) {
@@ -189,7 +204,34 @@ async function start() {
     if (t - last < .16) return; last = t;
     drop(e.clientX - r.left, e.clientY - r.top, t);
   });
-  canvas.parentElement.addEventListener('pointerdown', e => { const r = canvas.getBoundingClientRect(); drop(e.clientX - r.left, e.clientY - r.top); });
+  // the decoy answers when you poke it: a duck call, a hop, a splash
+  const duckBox = () => {
+    const dW = W < Hh ? W * .40 : Math.min(W * .21, Hh * .34), dH = dW * duck.height / duck.width;
+    const wl = frameHz + (Hh - frameHz) * .20, x = W * .5 - dW * .5;
+    return { x, y: wl - dH * .8, w: dW, h: dH * .9, wl };
+  };
+  const onDuck = (e) => {
+    const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, b = duckBox();
+    return x > b.x + b.w * .04 && x < b.x + b.w * .98 && y > b.y && y < b.y + b.h;
+  };
+  let hopAt = -9;
+  canvas.parentElement.addEventListener('pointerdown', e => {
+    if (e.target.closest('form,a,button,input')) return;
+    const r = canvas.getBoundingClientRect();
+    if (onDuck(e)) {
+      quack(); hopAt = now();
+      const b = duckBox(), t = now();
+      [0, .12, .26].forEach((dt, i) => drop(b.x + b.w * (.25 + .25 * i), b.wl, t + dt));
+      if (reduce) requestAnimationFrame(frame);
+      return;
+    }
+    drop(e.clientX - r.left, e.clientY - r.top);
+  });
+  canvas.parentElement.addEventListener('pointermove', e => {
+    if (e.target.closest('form,a,button,input')) return;
+    const on = onDuck(e); canvas.parentElement.style.cursor = on ? 'pointer' : '';
+    if (on && !takes) fetch(TAKES[0][0]);
+  });
 
   let visible = true, scroll = 0, duckDrop = 0;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) requestAnimationFrame(frame); }).observe(canvas);
@@ -207,6 +249,8 @@ async function start() {
     gl.uniform1f(U('uT'), t);
     gl.uniform1f(U('uIntro'), reduce ? 1 : Math.min(1, Math.max(0, (t - .2) / 2.2)));
     gl.uniform1f(U('uScroll'), scroll);
+    const ha = t - hopAt;                                             // a quick hop that lands with a little bounce
+    gl.uniform1f(U('uHop'), ha < 0 || ha > .9 ? 0 : ha < .32 ? Math.sin(ha / .32 * Math.PI) : Math.sin((ha - .32) / .58 * Math.PI) * .18 * (1 - (ha - .32) / .58));
     gl.uniform3fv(U('uRip[0]'), rip);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     document.documentElement.classList.add('gl-on');
