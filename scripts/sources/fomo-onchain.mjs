@@ -12,7 +12,7 @@ const FOMO_SIGNER = 'AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51';
 const USDC = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v';
 
 const env = {};
-for (const l of fs.readFileSync('D:/Claude/.env', 'utf8').split(/\r?\n/)) { const m = /^([A-Z_]+)\s*=\s*(.*)$/.exec(l); if (m) env[m[1]] ??= m[2].trim().replace(/^["']|["']$/g, ''); }
+for (const f of [process.env.SECRETS_FILE, new URL('../../.env', import.meta.url)].filter(Boolean)) if (fs.existsSync(f)) for (const l of fs.readFileSync(f, 'utf8').split(/\r?\n/)) { const m = /^([A-Z_]+)\s*=\s*(.*)$/.exec(l); if (m) env[m[1]] ??= m[2].trim().replace(/^["']|["']$/g, ''); }
 const RPC = process.env.RPC || env.HELIUS_RPC || 'https://api.mainnet-beta.solana.com';
 const MAX = Number(process.argv[2] || 4000);
 const sleep = ms => new Promise(r => setTimeout(r, ms));

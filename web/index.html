@@ -37,13 +37,23 @@
       <label for="wallet">really pay?</label>
       <button type="submit" class="call" aria-label="Check the wallet"><span>Check</span></button>
     </form>
-    <p class="try">or try <a href="#" data-w="HVCKSGqdg8RopqM6JeYQW2pq7CmnLeaQjJvFHr4DRSoj">a top MOLT trader</a></p>
+    <p class="try">or try <a href="#" data-w="bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa">a top Warren trader</a> · <a href="#" data-w="HVCKSGqdg8RopqM6JeYQW2pq7CmnLeaQjJvFHr4DRSoj">a MOLT trader</a></p>
   </div>
   <p class="scrollcue" aria-hidden="true">the reflection is the copy</p>
 </section>
 
 <!-- RESULT: filled by app.js -->
 <section class="result" id="result" hidden></section>
+
+<!-- ONE COPY, SLOT BY SLOT: scrubbed by scroll -->
+<section class="tapesec" id="tape" aria-label="One copy, slot by slot">
+  <div class="tp-head">
+    <p class="tp-slot">SLOT<b id="tp-slot">—</b></p>
+    <p class="tp-pool"><b>MOLT · METEORA DBC · 1 DEC 2026</b>every trade in the pool, from CoinGecko’s on-chain tape · scroll to play</p>
+  </div>
+  <div class="tp-chart" id="tp-chart"></div>
+  <p class="tp-cap" id="tp-cap"></p>
+</section>
 
 <!-- THE FINDING -->
 <section class="finding" id="finding">
@@ -105,7 +115,11 @@
   <p>Built for Long Tail, the CoinGecko API hackathon on Solana · <a href="https://github.com/0xdungki/decoy" target="_blank" rel="noopener">Source</a> · Not financial advice. It is a mirror.<br>Mallard call: Jonathon Jongsma, <a href="https://xeno-canto.org/62258" target="_blank" rel="noopener">xeno-canto XC62258</a>, CC BY-SA 3.0.</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script src="/hero.js" type="module"></script>
+<script src="/tape.js" type="module"></script>
 <script src="/app.js" type="module"></script>
 </body>
 </html>

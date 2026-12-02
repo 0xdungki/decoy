@@ -10,11 +10,12 @@ Live: https://decoy-solana.vercel.app · Track: **Analytics, Data & Media** · L
 
 ## The finding
 
-We took the wallets topping the realized-PnL lists of 309 busy Solana memecoins and copied each of them two seconds late, comparing the wallet and the copy on exactly the same round trips and the same token amounts. Headline numbers only count wallets with at least 3 closed round trips.
+We took the wallets topping the realized-PnL lists of 308 busy Solana memecoins and copied each of them two seconds late, comparing the wallet and the copy on exactly the same round trips and the same token amounts. Headline numbers only count wallets with at least 3 closed round trips.
 
-- **51 of 104** wallets made more than +1% on their own closed trades. The other half made nothing or lost money, whatever their lifetime PnL says.
-- **19 of those 51 winners** lost money for anyone copying them 2 seconds behind (21 after a 1% copy-tool fee).
-- The median winning wallet made **+19.2%**. The median copier behind it made **+9.3%**, **+7.1%** after fees: less than half.
+- **44 of 102** wallets made more than +1% on their own closed trades. The rest made nothing or lost money, whatever their lifetime PnL says.
+- **17 of those 44 winners** lost money for anyone copying them 2 seconds behind. After a 1% copy-tool fee, **22 of 44: half**.
+- The median winning wallet made **+16.4%**. The median copier behind it made **+3.0%**, **+1.0%** after fees.
+- Robustness: pricing the copy only off same-side trades (dropping every "quiet pool" fill) leaves 35 winners; 14 of them still lose money for the copier, and the median goes +14.6% → +6.0%.
 
 Copy-trading tools (Kolscan, GMGN, Axiom, KOL Explorer…) rank wallets by the wallet's own PnL. That is exactly the number a follower can't get: the wallet's buy moves the price before the copy lands, and the copies themselves become the wallet's exit liquidity. DECOY measures the follower's side instead.
 
@@ -22,12 +23,12 @@ Copy-trading tools (Kolscan, GMGN, Axiom, KOL Explorer…) rank wallets by the w
 
 | Wallet list | Analysed | Counted (3+ trips) | Profitable | Copiers lose at +2s | Median wallet → median copier (+2s) |
 |---|---|---|---|---|---|
-| Top memecoin traders (CoinGecko top_traders) | 167 | 104 | 51 | 19 | +19.2% → +9.3% |
-| GMGN traders (KOL + Smart Money, GMGN OpenAPI) | 61 | 56 | 36 | 10 | +7.5% → +3.8% |
-| pump.fun traders (pump.fun leaderboard, 1D; small sample) | 25 | 9 | 4 | 2 | +12.7% → +5.6% |
-| FOMO traders (fomo app leaderboard, by handle) | 84 | 40 | 8 | 4 | +7.3% → −0.3% |
+| Top memecoin traders (CoinGecko top_traders) | 184 | 102 | 44 | 17 | +16.4% → +3.0% |
+| GMGN traders (KOL + Smart Money, GMGN OpenAPI) | 54 | 49 | 27 | 8 | +7.2% → +3.3% |
+| pump.fun traders (pump.fun leaderboard, 1D; small sample) | 25 | 7 | 4 | 2 | +16.0% → +1.6% |
+| FOMO traders (fomo app leaderboard, by handle) | 84 | 33 | 4 | 3 | +5.7% → −9.4% |
 
-Across the four lists, 35 of 99 profitable wallets lose money for a two-second copier. Every tab says how many wallets were analysed, how many had too few closed trips (shown, marked "1 trip" etc.) and how many had no closed trips at all.
+Across the four lists, 30 of 79 profitable wallets lose money for a two-second copier. Every tab says how many wallets were analysed, how many had too few closed trips (shown, marked "1 trip" etc.) and how many had no closed trips at all.
 
 **How the FOMO list is built.** fomo has no public API, and its leaderboard lives in the app. Awaken publishes it (awaken.tax/leaderboard/fomo): each ranked trader's handle, followers, PnL and linked Solana wallet. `scripts/sources/fomo.mjs` takes the top 300 by 30-day realized PnL and keeps those whose Solana wallet has swaps on CoinGecko (many top fomo traders trade on Base, BNB or Robinhood Chain instead); wallets whose check hit a rate limit are retried, not dropped. Every trade in the app is co-signed by fomo's relayer (`AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51`) and the user, so CoinGecko attributes it to the user's own wallet. `scripts/sources/fomo-onchain.mjs` is the nameless alternative: app users read from fomo's USDC fee account over Solana RPC.
 
@@ -64,7 +65,7 @@ All calls run server-side (`api/analyze.js`), so the key never reaches the brows
 
 - Everything measured is Solana on-chain activity: the wallet's swaps, the pool tape, the exact transactions and their **slots** (each linked to Solscan).
 - **Check on Solana** (`GET /api/verify?tx=`): any fill on a plate can be checked against Solana itself over RPC `getTransaction`: slot, signer, fee and token balance changes for the wallet's trade and the copy's reference trade, and the slot gap between them. The judge doesn't have to trust our numbers.
-- **Solana Action / Blink** (`/api/actions?w=`, `actions.json`): a DECOY verdict unfurls as a Blink on X; "Stamp the verdict on Solana" builds an SPL Memo transaction (`DECOY <wallet> LEAKY them +365% copy+2s +13% …`) that the clicker signs, putting the verdict on-chain. The transaction is built with no dependencies in `lib/solana.mjs` and was simulated on mainnet.
+- **Solana Action / Blink** (`/api/actions?w=`, `actions.json`): a DECOY verdict unfurls as a Blink on X; "Stamp the verdict on Solana" builds an SPL Memo transaction (`DECOY <wallet> DECOY them +31% copy+2s −17% …`) that the clicker signs, putting the verdict on-chain. The transaction is built with no dependencies in `lib/solana.mjs` and was simulated on mainnet.
 - Wallet connect: Phantom, Solflare or Backpack hands the page your public key so you can read your own copy score. No signature is requested.
 - Launchpad coverage across Solana venues: pump.fun bonding curves and PumpSwap, Raydium LaunchLab, Meteora DBC and DAMM v2, LetsBonk, Bags.
 
@@ -72,11 +73,11 @@ All calls run server-side (`api/analyze.js`), so the key never reaches the brows
 
 1. Take the wallet's last ≤500 swaps (CoinGecko wallet trades). Per token, a **round trip** opens on a buy and closes once the position is sold back down; a later rebuy starts a new trip. Sells of positions opened before the window are ignored. Trips with more than 24 swaps (bot churn) are excluded, never truncated.
 2. The wallet's return per trip = token-amount-weighted sell price / buy price, on the closed amount.
-3. The copy mirrors every buy and sell **D** seconds later (D = 2, 5, 10) with the same token amount. Its price is the next **same-side** trade by another wallet in the same pool within D…D+5 s; if none, the next trade of either side in that window; if the pool was quiet, the pool's last price at t+D (which flatters the copy). Read from CoinGecko `trades/range`, paged back to the wallet's own second; anomalous trades dropped. Every fill records its lag in seconds and **Solana slots**, and its kind.
+3. The copy mirrors every buy and sell **D** seconds later (D = 2, 5, 10) with the same token amount. Its price is the next **same-side** trade by another wallet in the same pool within D…D+5 s; if none, the next trade of either side in that window; if no one traded in that window, the pool's last price at t+D, shown as "price unchanged" (this flatters the copy; the same-side-only sensitivity below drops these fills). Read from CoinGecko `trades/range`, paged back to the wallet's own second; anomalous trades dropped. Every fill records its lag in seconds and **Solana slots**, and its kind.
 4. "After fees" adds a 1% copy-tool fee per side. Priority tips and the copy's own price impact are not modelled, so real copies do worse.
 5. A verdict needs 3+ comparable trips; fewer is shown as a thin read.
 
-Verdict: **DECOY** if the wallet's return > 0 and the 2s copy's < 0; **LEAKY** if the copy keeps under half; **COPYABLE** otherwise; **LOSING** if the wallet's own return is +1% or less (no edge to copy). "Profitable" means more than +1%.
+Verdict: **DECOY** if the wallet's return > +1% and the 2s copy's < 0; **LEAKY** if the copy keeps under half; **COPYABLE** otherwise; **LOSING** if the wallet's own return is +1% or less (no edge to copy). "Profitable" means more than +1%.
 
 `node scripts/inspect.mjs <wallet>` prints every trip and every fill (side, kind, lag in seconds and slots) for hand-checking.
 
@@ -87,7 +88,7 @@ git clone https://github.com/0xdungki/decoy && cd decoy
 node server.mjs               # http://localhost:4317  (Node 18+, no dependencies)
 ```
 
-Without a `.env` the site runs in **demo mode**: the study tabs and a dated sample wallet (`?w=HVCKSGqdg8RopqM6JeYQW2pq7CmnLeaQjJvFHr4DRSoj`, snapshot in `web/data/samples/`) work with no key. For live wallets:
+Without a `.env` the site runs in **demo mode**: the study tabs and two dated sample wallets (`?w=bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa`, a DECOY, and `?w=HVCKSGqdg8RopqM6JeYQW2pq7CmnLeaQjJvFHr4DRSoj`, a LEAKY MOLT trader; snapshots in `web/data/samples/`) work with no key. For live wallets:
 
 ```bash
 cp .env.example .env          # add a CoinGecko API key (Analyst plan or above for trades/range + wallet endpoints)

@@ -21,7 +21,7 @@ async function loadStudy() {
   $('#bigfacts').innerHTML = `
     <div><p class="v">${s.winners}</p><p class="t">of ${s.wallets} top wallets closed their trades in profit (each with ${s.minTrips}+ closed round trips).</p></div>
     <div><p class="v">${s.winnersWhoseCopiersLost2s}</p><p class="t">of those winners lost money for anyone copying them 2 seconds late. ${s.winnersWhoseCopiersLost2sAfterFees} after a 1% copy fee.</p></div>
-    <div><p class="v">${pct(s.medianFollowerRoiAfterFees2s)}</p><p class="t">is what the median copier of a winning wallet makes after fees. The wallet itself: ${pct(s.medianLeaderRoi)}.</p></div>`;
+    <div><p class="v">${pct(s.medianFollowerRoi[2])}</p><p class="t">is what the median copier of a winning wallet makes (${pct(s.medianFollowerRoiAfterFees2s)} after fees). The wallet itself: ${pct(s.medianLeaderRoi)}.</p></div>`;
   drawSlope(rows.filter(r => r.leaderRoi > 0 && r.followerRoi[2] != null && r.confidence !== 'low'));
   const tot = Object.values(s.verdicts).reduce((a, b) => a + b, 0);
   $('#plates').innerHTML = ['DECOY', 'LEAKY', 'COPYABLE', 'LOSING'].map((k, i) => `
@@ -54,7 +54,7 @@ function renderBoard(data, src) {
     ? `${s.winners} of ${s.wallets} made money on their own trades. Copying them 2s late, <b>${s.winnersWhoseCopiersLost2s} of those ${s.winners}</b> lost money. The median copier makes <b>${pct(s.medianFollowerRoi[2])}</b> while the wallet makes <b>${pct(s.medianLeaderRoi)}</b>.`
     : `None of the ${s.wallets} made money on their own closed trades.`;
   const c = s.coverage || {};
-  const cov = `Counted: wallets with ${s.minTrips}+ closed round trips (${c.counted}). Also analysed: ${c.fewerThanMinTrips} with fewer trips (shown, marked), ${c.noClosedTrips} with no closed trips in their last 500 swaps${c.failedAfterRetries ? `, ${c.failedAfterRetries} failed on rate limits` : ''}.`;
+  const cov = `Counted: wallets with ${s.minTrips}+ closed round trips (${c.counted}). Also analysed: ${c.fewerThanMinTrips} with fewer trips (shown, marked), ${c.noClosedTrips} with no closed, replayable round trips in their last 500 swaps${c.failedAfterRetries ? `, ${c.failedAfterRetries} failed on rate limits` : ''}.`;
   $('#blindSub').textContent = (src
     ? `${s.note}. ${s.listed} listed. `
     : `Wallets topping the realized-PnL lists of ${s.tokensScanned} busy Solana memecoins (pump.fun, PumpSwap, LaunchLab, Meteora, Bonk, Bags). `) + cov + ` Built ${new Date(s.builtAt).toUTCString().slice(5, 22)} UTC. Click a row to open its plate.`;
@@ -103,7 +103,8 @@ function drawSlope(rows) {
 async function analyze(w) {
   const box = $('#result'); box.hidden = false;
   box.innerHTML = `<div class="inner loading"><img src="/img/duck-night.webp" alt="">Following ${short(w)} two seconds behind…</div>`;
-  box.scrollIntoView({ behavior: 'smooth' });
+  window.ScrollTrigger?.refresh();
+  window.__lenis ? window.__lenis.scrollTo(box, { offset: -10 }) : box.scrollIntoView({ behavior: 'smooth' });
   $('.call').disabled = true;
   history.replaceState(null, '', '?w=' + w);
   try {
@@ -136,6 +137,7 @@ function renderResult(d) {
       <span>Lifetime realized PnL on CoinGecko: <b>${usd(d.headline.realizedPnlUsd)}</b></span>
       <span>Sells within 2 min of entry: <b>${plain(d.quickDumpShare)}</b></span>
       <span>Other buyers in the 20s after its entries: <b>${usd(d.crowdInflowUsd)}</b> · it sold <b>${usd(d.leaderSellUsd)}</b></span>
+      ${d.sample.positionsStillOpen ? `<span>Not counted: <b>${d.sample.positionsStillOpen}</b> position${d.sample.positionsStillOpen === 1 ? '' : 's'} still open or only partly sold</span>` : ''}
       ${f2.n ? `<span>Your fills landed a median <b>${f2.medianSlots} slots</b> after the wallet · ${f2.sameSide} of ${f2.n} at the next same-side trade${f2.quiet ? `, ${f2.quiet} at the pool's last price (quiet pool)` : ''}</span>` : ''}
     </div>
     <div class="trips"><h3>Trade by trade</h3>
@@ -149,8 +151,9 @@ function renderResult(d) {
         ${t.follower[2].fills.map((f, j) => `<div class="fill">
           <span class="side ${f.side}">${f.side}</span>
           <a href="${solscan(f.leaderTx)}" target="_blank" rel="noopener">wallet · slot ${f.leaderSlot ?? '—'}</a>
-          <span class="arrow">→ +${f.lag}s · ${f.slots ?? '?'} slots →</span>
-          <a href="${solscan(f.fillTx)}" target="_blank" rel="noopener">your fill · ${f.kind}</a>
+          ${f.kind.startsWith('last') ? `<span class="arrow quiet">→ no swap from +2 s to +7 s: price unchanged since →</span>
+          <a href="${solscan(f.fillTx)}" target="_blank" rel="noopener">the pool's last trade</a>` : `<span class="arrow">→ +${f.lag}s · ${f.slots ?? '?'} slots →</span>
+          <a href="${solscan(f.fillTx)}" target="_blank" rel="noopener">your fill · ${f.kind}</a>`}
           <span class="px">${fmtP(f.leaderP)} → ${fmtP(f.fillP)}</span>
           <button class="verify" data-a="${f.leaderTx}" data-b="${f.fillTx}">Check on Solana</button>
           <span class="vout"></span>
@@ -160,11 +163,12 @@ function renderResult(d) {
     </div>
     <div class="actions">
       <button class="btn solid" id="card">Download share card</button>
-      <a class="btn" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${encodeURIComponent(`${short(d.wallet)} made ${pct(d.leaderRoi)} on ${d.sample.trips} trades. Copying it 2 seconds late: ${pct(d.followerRoi[2])}. Species: ${d.verdict}.`)}&url=${encodeURIComponent(location.origin + '/?w=' + d.wallet)}">Post on X</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${encodeURIComponent(`${short(d.wallet)} made ${pct(d.leaderRoi)} on ${d.sample.trips} trades. Copying it 2 seconds late: ${pct(d.followerRoi[2])}. Species: ${d.verdict}${d.confidence === 'low' ? ' (thin read)' : ''}.`)}&url=${encodeURIComponent(location.origin + '/w/' + d.wallet)}">Post on X</a>
       <a class="btn" target="_blank" rel="noopener" href="${blink(d.wallet)}">Stamp it on Solana (Blink)</a>
     </div>
   </div>`;
   $('#card').onclick = () => shareCard(d);
+  requestAnimationFrame(() => window.ScrollTrigger?.refresh());
   $('#result').onclick = async e => {
     const o = e.target.closest('.open');
     if (o) { const box = $('#fills-' + o.dataset.k); box.hidden = !box.hidden; o.setAttribute('aria-expanded', String(!box.hidden)); return; }
@@ -174,7 +178,11 @@ function renderResult(d) {
     try {
       const [a, b] = await Promise.all([v.dataset.a, v.dataset.b].map(tx => fetch('/api/verify?tx=' + tx).then(r => r.json())));
       if (a.error || b.error) throw new Error(a.error || b.error);
-      out.innerHTML = `slot ${a.slot} → ${b.slot} (<b>+${b.slot - a.slot} slots</b>) · signed by ${short(a.signers[0])} → ${short(b.signers[0])} · both ${a.ok && b.ok ? 'succeeded' : 'checked'}`;
+      const net = (x, w) => (x.tokenChanges || []).find(c => c.owner === w);
+      const na = net(a, a.signers[0]), nb = net(b, b.signers[0]);
+      out.innerHTML = `slot ${a.slot} → ${b.slot} (<b>${b.slot - a.slot >= 0 ? '+' : ''}${b.slot - a.slot} slots</b>) · signed by ${short(a.signers[0])} → ${short(b.signers[0])}` +
+        `${na ? ` · wallet ${na.change > 0 ? '+' : ''}${Math.round(na.change).toLocaleString('en-US')} tokens` : ''}${nb ? ` · reference ${nb.change > 0 ? '+' : ''}${Math.round(nb.change).toLocaleString('en-US')}` : ''}` +
+        ` · fees ${a.feeLamports} + ${b.feeLamports} lamports · both ${a.ok && b.ok ? 'succeeded' : 'checked'}`;
       v.textContent = 'Checked on Solana ✓';
     } catch (err) { out.textContent = 'RPC said: ' + err.message; v.disabled = false; v.textContent = 'Check on Solana'; }
   };
@@ -198,6 +206,7 @@ async function shareCard(d) {
   x.drawImage(img, 640, 330, 500, 500 * img.height / img.width);
   x.fillStyle = '#e8e4da';
   x.font = '900 150px Archivo'; x.fillText(d.verdict, 56, 180);
+  if (d.confidence === 'low') { x.font = '700 26px Archivo'; x.fillText(`thin read: ${d.sample.trips} closed trip${d.sample.trips === 1 ? '' : 's'}`, 60, 276); }
   x.font = '600 30px Archivo'; x.fillText(short(d.wallet) + ' on Solana', 60, 236);
   x.font = '700 34px Archivo'; x.fillText('Them', 60, 330); x.fillText('You, 2s late', 60, 470);
   x.font = '900 110px Archivo'; x.fillText(pct(d.leaderRoi), 56, 430); x.fillStyle = '#ff5c14'; x.fillText(pct(d.followerRoi[2]), 56, 570); x.fillStyle = '#9fb0b4';

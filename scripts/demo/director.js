@@ -180,7 +180,7 @@
       <text x="${X(x.slot) + dx + (dx < 0 ? -8 : 8)}" y="${Y(x.p) + dy + 20}" text-anchor="${dx < 0 ? 'end' : 'start'}" fill="#c9d2d1" font-size="18" font-weight="600">${sub}</text></g>`;
     const f = p => '$' + p.toFixed(8);
     svg += lab(L, 'lme', 'THE WALLET BUYS', `slot ${L.slot} · ${f(L.p)}`, -70, 120);
-    svg += lab(you, 'lyou', `YOU, 2 S LATE: +${Math.round((you.p / L.p - 1) * 100)}%`, `slot ${you.slot} · ${f(you.p)} · ${you.slot - L.slot} slots later`, 60, 150);
+    svg += lab(you, 'lyou', `YOUR FILL: +${Math.round((you.p / L.p - 1) * 100)}%`, `+2 s target · lands +${you.t - L.t} s, ${you.slot - L.slot} slots later · ${f(you.p)}`, 60, 150);
     el.innerHTML = `<div class="slot">SLOT<b id="t-slot">${s0}</b></div><div class="pool"><b>${data.symbol} · METEORA DBC</b>every trade in the pool, from CoinGecko’s on-chain tape</div>
       <svg viewBox="0 0 ${W} ${H}">${svg}</svg><div class="cap" id="t-cap"></div>`;
     root.appendChild(el); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));

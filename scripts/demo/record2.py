@@ -7,7 +7,7 @@ from playwright.async_api import async_playwright
 OUT = sys.argv[1]
 os.makedirs(f'{OUT}/frames', exist_ok=True)
 BASE = 'http://localhost:4317'
-MOLT = 'HVCKSGqdg8RopqM6JeYQW2pq7CmnLeaQjJvFHr4DRSoj'
+MOLT = 'bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa'   # the plate wallet: a top Warren trader (DECOY)
 HERE = os.path.dirname(os.path.abspath(__file__))
 frames, cues = [], []
 TAPE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tape.json')))
@@ -32,7 +32,7 @@ async def main():
         await pg.add_script_tag(path=os.path.join(HERE, 'director.js'))
         await pg.evaluate("""() => { window.glide=(y,ms=1600)=>new Promise(res=>{const y0=scrollY,t0=performance.now();
           const e=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;(function f(n){const k=Math.min(1,(n-t0)/ms);scrollTo(0,y0+(y-y0)*e(k));k<1?requestAnimationFrame(f):res()})(t0)});
-          window.yOf=s=>document.querySelector(s).getBoundingClientRect().top+scrollY; }""")
+          window.yOf=s=>document.querySelector(s).getBoundingClientRect().top+scrollY; if (window.__lenis) window.__lenis.destroy(); }""")
         cdp = await ctx.new_cdp_session(pg)
         def on_frame(ev):
             i = len(frames); fn = f'{OUT}/frames/{i:06d}.jpg'
@@ -45,7 +45,7 @@ async def main():
         await pg.add_script_tag(path=os.path.join(HERE, 'director.js'))
         await pg.evaluate("""() => { window.glide=(y,ms=1600)=>new Promise(res=>{const y0=scrollY,t0=performance.now();
           const e=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;(function f(n){const k=Math.min(1,(n-t0)/ms);scrollTo(0,y0+(y-y0)*e(k));k<1?requestAnimationFrame(f):res()})(t0)});
-          window.yOf=s=>document.querySelector(s).getBoundingClientRect().top+scrollY; }""")
+          window.yOf=s=>document.querySelector(s).getBoundingClientRect().top+scrollY; if (window.__lenis) window.__lenis.destroy(); }""")
         await cdp.send('Page.startScreencast', {'format': 'jpeg', 'quality': 92, 'maxWidth': 1920, 'maxHeight': 1080, 'everyNthFrame': 1})
         T0 = time.time()
         cue = lambda name: cues.append((time.time(), name))
@@ -59,9 +59,9 @@ async def main():
         # ---- 1. the tape: one real copy, slot by slot
         await J("d => dir.tape(d, 9000)", TAPE); cue('tape')
         await w(1.2); await J("dir.tapeCap('Every dot is a real trade in one Solana memecoin pool.')")
-        await w(2.6); await J("dir.tapeCap('A wallet buys. Copy bots see it and fire.')")
-        await w(2.2); await J("dir.tapeCap('Two seconds later, the best price left is <em>16% higher</em>.')")
-        await w(3.0); await J("dir.tapeCap('And the wallets that got in first <em>sell to the copies</em>.')")
+        await w(2.6); await J("dir.tapeCap('A wallet buys. Anyone copying it is now racing.')")
+        await w(2.2); await J("dir.tapeCap('Aim two seconds behind: the next buy lands at +3 s, 16 slots later, <em>16% higher</em>.')")
+        await w(3.0); await J("dir.tapeCap('Then the wallets that bought before it <em>start selling</em>.')")
         await w(3.4); await J("dir.tapeOff()"); await w(.4)
         await J("dir.slab(['Leaderboards show what the wallet made.','<em>DECOY shows what the copy made.</em>'],{fs:92})"); cue('title')
         await w(3.8); await J("dir.clear()"); await w(.8); await J("dir.cursors(true)")
@@ -74,31 +74,31 @@ async def main():
         await pg.wait_for_selector('.species', timeout=90000); await w(.3)
         await J("glide(yOf('#result')-10,1300)"); await w(1.5)
         await J("dir.ring('.duel>div:first-child .num',{pad:22})")
-        await J("dir.note('.duel>div:first-child .num','Them: +365%','On 11 closed round trips. This is the number leaderboards rank.',{at:[.56,.13],bone:true,w:400})")
+        await J("dir.note('.duel>div:first-child .num','Them: +31.5%','A top Warren trader, 15 closed round trips, $9K. This is the number leaderboards rank.',{at:[.56,.13],bone:true,w:400})")
         await w(2.0)
         await J("dir.release('.duel .you .num, .duel .you .note')"); cue('late')
         await w(.6)
         await J("dir.ring('.duel .you .num',{pad:22})")
-        await J("dir.note('.duel .you .num','You, 2 s late: +13%','Same trips, same token amounts. +10% after a 1% copy fee.',{at:[.735,.50],w:400})")
+        await J("dir.note('.duel .you .num','You, 2 s late: −17%','Same trips, same token amounts. −18.5% after a 1% copy fee.',{at:[.735,.50],w:400})")
         await w(3.4)
-        await J("dir.stamp('LEAKY','the edge leaks out in two seconds',{x:'60vw',y:'14vh'})"); cue('stamp')
+        await J("dir.stamp('DECOY','wins on paper · its copiers lose',{x:'60vw',y:'14vh'})"); cue('stamp')
         await w(2.6); await J("dir.clear()")
 
         # ---- 3. the evidence: every fill, and Solana's own answer
         await J("glide(yOf('.trips')-60,1300)"); await w(1.5)
         x, y = await J("dir.moveTo('.trip .open')"); await w(.6); await J('dir.press()'); await pg.mouse.click(x, y); await w(.9)
         await J("dir.ring('.fill:first-child .arrow',{pad:12})")
-        await J("dir.note('.fill:first-child .arrow','16 slots','The wallet’s buy, then the first buy anyone could copy. Each fill is a real transaction.',{at:[.60,.62],bone:true,w:420})")
+        await J("dir.note('.fill:first-child .arrow', document.querySelector('.fill:first-child .arrow').textContent.replace(/[→]/g,'').trim(),'The wallet’s trade, then the first same-side trade anyone could copy. Each one is a real transaction.',{at:[.64,.80],bone:true,w:420})")
         await w(3.2); await J("dir.clear()")
         x, y = await J("dir.moveTo('.fill:first-child .verify')"); await w(.6); await J('dir.press()'); await pg.mouse.click(x, y)
         await pg.wait_for_function("document.querySelector('.fill .verify').textContent.includes('Checked')", timeout=30000); await w(.4)
         await J("dir.ring('.fill:first-child .vout b',{pad:14})")
-        await J("dir.note('.fill:first-child .vout','Don’t trust us. Ask Solana.','The check reads both transactions over RPC: slots, signers, success.',{at:[.60,.70],w:420})")
+        await J("dir.note('.fill:first-child .vout','Don’t trust us. Ask Solana.','The check reads both transactions over RPC: slots, signers, success.',{at:[.64,.80],w:420})")
         await w(3.8); await J("dir.clear()")
 
         # ---- 4. the study
         await J("glide(yOf('#finding')+30,1600)"); await w(1.4)
-        await J("dir.slab(['Then we copied the 167','top memecoin wallets on Solana.','~Every one of their trades, two seconds late.'],{fs:96})")
+        await J("dir.slab(['Then we copied the 184','top memecoin wallets on Solana.','~Every one of their trades, two seconds late.'],{fs:96})")
         await w(3.6); await J("dir.clear()"); await w(.5)
         await J("glide(yOf('#bigfacts')-160,1100)"); await w(1.3)
         await J("dir.ring('#bigfacts div:nth-child(2) .v',{pad:26})"); await w(2.4)
@@ -115,7 +115,7 @@ async def main():
         for i, k in enumerate(['DECOY', 'LEAKY', 'COPYABLE', 'LOSING']):
             x, y = await J(f"dir.moveTo('.plate:nth-child({i+1}) .call-duck img',.5,.5)"); await w(.5)
             await J('dir.press()'); await pg.mouse.click(x, y); cue('tier-' + k)
-            await w(2.0 if k != 'LOSING' else 2.8)
+            await w(1.5 if k != 'LOSING' else 2.2)
 
         # ---- 6. the lists traders copy from
         await J("glide(yOf('#tabs')-150,1700)"); await w(1.9)
@@ -128,7 +128,7 @@ async def main():
 
         # ---- 7. on-chain: the verdict as a Blink
         await J("glide(yOf('#method'),1600)"); await w(1.6)
-        await J("dir.veil(true)")
+        await J("dir.veil(true); document.querySelector('#dir .veil').style.background='rgba(8,13,16,.95)'")
         await J("d => dir.panel('Stamp it on Solana', 'Every plate is a Solana Action. Share it as a Blink; one click signs a memo with the verdict, so it lives on-chain. Simulated on mainnet:', d)", LOGS[:4])
         await J("dir.slab(['Every plate','<em>is a Blink.</em>'],{fs:110,veilOn:false,left:'6vw',top:'40%'})"); cue('blink')
         await w(5.6); await J("dir.panelOff()"); await J("dir.clear({keepVeil:true})"); await w(.7)

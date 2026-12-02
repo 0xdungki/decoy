@@ -1,7 +1,7 @@
 // Deploys DECOY to Vercel (project "decoy-solana") through the REST API.
 //   node scripts/deploy.mjs [--send]
 // web/** -> static files at the root, api/analyze.js -> serverless function (bundled to CJS with esbuild).
-// Needs VERCEL_TOKEN (and optional VERCEL_TEAM_ID) in D:/Claude/.env and COINGECKO_API_KEY in ./.env.
+// Needs VERCEL_TOKEN (optional VERCEL_TEAM_ID, SOLANA_RPC) and COINGECKO_API_KEY in ./.env, or in a file named by SECRETS_FILE.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -10,7 +10,7 @@ import { build } from 'file:///D:/Claude/six/node_modules/esbuild/lib/main.js';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1')), '..');
 const send = process.argv.includes('--send');
 const env = {};
-for (const f of ['D:/Claude/.env', path.join(ROOT, '.env')]) for (const l of fs.readFileSync(f, 'utf8').split(/\r?\n/)) { const m = /^([A-Z_]+)\s*=\s*(.*)$/.exec(l); if (m) env[m[1]] = m[2].trim().replace(/^["']|["']$/g, ''); }
+for (const f of [process.env.SECRETS_FILE, path.join(ROOT, '.env')].filter(f => f && fs.existsSync(f))) for (const l of fs.readFileSync(f, 'utf8').split(/\r?\n/)) { const m = /^([A-Z_]+)\s*=\s*(.*)$/.exec(l); if (m) env[m[1]] = m[2].trim().replace(/^["']|["']$/g, ''); }
 
 const files = [];
 const add = (file, buf) => files.push({ file, buf, sha: crypto.createHash('sha1').update(buf).digest('hex'), size: buf.length });
@@ -47,7 +47,7 @@ const pid = proj.data.id;
 if (proj.data.ssoProtection || proj.data.passwordProtection) await api(`/v9/projects/${pid}`, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ssoProtection: null, passwordProtection: null }) });
 await api(`/v10/projects/${pid}/env?upsert=true`, { method: 'POST', headers: { 'content-type': 'application/json' },
   body: JSON.stringify([{ key: 'COINGECKO_API_KEY', value: env.COINGECKO_API_KEY, type: 'encrypted', target: ['production', 'preview'] },
-    ...(env.HELIUS_RPC ? [{ key: 'SOLANA_RPC', value: env.HELIUS_RPC, type: 'encrypted', target: ['production', 'preview'] }] : [])]) });
+    ...((env.SOLANA_RPC || env.HELIUS_RPC) ? [{ key: 'SOLANA_RPC', value: env.SOLANA_RPC || env.HELIUS_RPC, type: 'encrypted', target: ['production', 'preview'] }] : [])]) });
 for (const f of files) await api('/v2/files', { method: 'POST', headers: { 'content-type': 'application/octet-stream', 'x-vercel-digest': f.sha }, body: f.buf });
 const created = await api('/v13/deployments?skipAutoDetectionConfirmation=1', { method: 'POST', headers: { 'content-type': 'application/json' },
   body: JSON.stringify({ name, project: pid, target: 'production', files: files.map(({ file, sha, size }) => ({ file, sha, size })),

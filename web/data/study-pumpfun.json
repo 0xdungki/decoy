@@ -4,45 +4,51 @@
   "title": "pump.fun traders",
   "note": "Top of the pump.fun leaderboard (Traders, 1D profit)",
   "listed": 25,
-  "builtAt": "2026-12-02T07:20:25.849Z",
+  "builtAt": "2026-12-02T10:20:16.732Z",
   "minTrips": 3,
   "coverage": {
    "attempted": 25,
    "failedAfterRetries": 0,
    "noClosedTrips": 12,
-   "fewerThanMinTrips": 4,
-   "counted": 9
+   "fewerThanMinTrips": 6,
+   "counted": 7
   },
-  "wallets": 9,
+  "wallets": 7,
   "verdicts": {
    "DECOY": 2,
-   "LEAKY": 0,
-   "COPYABLE": 2,
-   "LOSING": 5
+   "LEAKY": 1,
+   "COPYABLE": 1,
+   "LOSING": 3
   },
   "winners": 4,
   "winnersWhoseCopiersLost2s": 2,
   "winnersWhoseCopiersLost2sAfterFees": 2,
-  "medianLeaderRoi": 0.12653471784790526,
+  "medianLeaderRoi": 0.15974298137893517,
   "medianFollowerRoi": {
-   "2": 0.055949829317302024,
-   "5": 0.0696115331978473,
-   "10": 0.07749035622528477
+   "2": 0.015941586560554277,
+   "5": 0.02984288762871573,
+   "10": 0.06219757641106821
   },
-  "medianFollowerRoiAfterFees2s": 0.03503993170705849,
-  "medianGap2s": -0.1365598731348383,
-  "medianCapture2s": 0.5843533448274454,
+  "medianFollowerRoiAfterFees2s": -0.004176068618862605,
+  "medianGap2s": -0.17862594782070323,
+  "medianCapture2s": -0.11923827562595057,
+  "sameSideOnly": {
+   "winners": 3,
+   "winnersWhoseCopiersLost2s": 2,
+   "medianLeaderRoi": 0.1369841062511976,
+   "medianFollowerRoi2s": -0.07029679265027011
+  },
   "fills2s": {
-   "total": 320,
-   "sameSideShare": 0.765625,
-   "quietPoolShare": 0.171875
+   "total": 212,
+   "sameSideShare": 0.7830188679245284,
+   "quietPoolShare": 0.14150943396226415
   },
   "allMeasured": {
    "wallets": 13,
    "winners": 5,
    "winnersWhoseCopiersLost2s": 2
   },
-  "apiCalls": 737
+  "apiCalls": 544
  },
  "rows": [
   {
@@ -50,37 +56,42 @@
    "name": "killuacooks",
    "tag": null,
    "seenOn": [],
-   "verdict": "COPYABLE",
+   "verdict": "LEAKY",
    "confidence": "ok",
-   "realizedPnlUsd": 200814.8180679301,
-   "leaderRoi": 0.6656386837069959,
+   "realizedPnlUsd": 202316.78413436995,
+   "leaderRoi": 0.39079337317669416,
    "followerRoi": {
-    "2": 0.388968191270721,
-    "5": 0.4151127616546839,
-    "10": 0.3817168302509073
+    "2": 0.09959736641135919,
+    "5": 0.13109929134433185,
+    "10": 0.15802601191696009
    },
    "followerRoiAfterFees": {
-    "2": 0.36146387065149854,
-    "5": 0.38709072677043244,
-    "10": 0.35435610093900816
+    "2": 0.07782316113588683,
+    "5": 0.10870128557513725,
+    "10": 0.13509480376018868
    },
-   "gap2s": -0.27667049243627484,
-   "capture2s": 0.5843533448274454,
-   "quickDumpShare": 0.48148148148148145,
-   "trips": 7,
-   "sizeUsd": 4174.983292608857,
+   "gap2s": -0.29119600676533497,
+   "capture2s": 0.2548594046049164,
+   "quickDumpShare": 0.6842105263157895,
+   "trips": 6,
+   "sizeUsd": 2758.5966085552172,
    "tripsBusyExcluded": 0,
-   "positionsStillOpen": 0,
+   "positionsStillOpen": 1,
    "fills2s": {
-    "n": 42,
-    "sameSide": 40,
+    "n": 26,
+    "sameSide": 24,
     "quiet": 1,
-    "medianSlots": 9
+    "medianSlots": 10
    },
-   "crowdInflowUsd": 89962.40079473564,
-   "leaderSellUsd": 7969.946268563452,
+   "sameSideOnly2s": {
+    "followerRoi": -0.0033030239185344312,
+    "leaderRoi": -0.0025110455602029846,
+    "sizeUsd": 2030.9426687248629
+   },
+   "crowdInflowUsd": 14475.16231556152,
+   "leaderSellUsd": 4852.570475010035,
    "from": "2026-11-25T20:54:23Z",
-   "to": "2026-12-01T18:41:26Z"
+   "to": "2026-12-02T09:45:06Z"
   },
   {
    "wallet": "4UrFSCrGxgoCtCUBAEZq7ZmPK3Pczkxx7PwYnkBMi1KR",
@@ -90,32 +101,33 @@
    "verdict": "LEAKY",
    "confidence": "low",
    "realizedPnlUsd": 295573.4788443645,
-   "leaderRoi": 0.326253888380974,
+   "leaderRoi": 0.3358778846521444,
    "followerRoi": {
-    "2": 0.13412423474633828,
-    "5": 0.14010909566303886,
-    "10": 0.12552023688686664
+    "2": 0.13879061936304704,
+    "5": 0.14493245334940252,
+    "10": 0.12944937522480515
    },
    "followerRoiAfterFees": {
-    "2": 0.11166632910779706,
-    "5": 0.11753267792713684,
-    "10": 0.10323270744356217
+    "2": 0.11624031006872926,
+    "5": 0.1222605235801073,
+    "10": 0.10708404106193758
    },
-   "gap2s": -0.19212965363463574,
-   "capture2s": 0.411103865801956,
+   "gap2s": -0.19708726528909737,
+   "capture2s": 0.41321749869535784,
    "quickDumpShare": 0,
-   "trips": 2,
-   "sizeUsd": 1006.0521976690114,
+   "trips": 1,
+   "sizeUsd": 980.8240752655252,
    "tripsBusyExcluded": 0,
-   "positionsStillOpen": 1,
+   "positionsStillOpen": 2,
    "fills2s": {
-    "n": 6,
-    "sameSide": 3,
-    "quiet": 2,
-    "medianSlots": 15
+    "n": 4,
+    "sameSide": 2,
+    "quiet": 1,
+    "medianSlots": 25
    },
-   "crowdInflowUsd": 2372.578205621054,
-   "leaderSellUsd": 2429.3326008153995,
+   "sameSideOnly2s": null,
+   "crowdInflowUsd": 2115.430374770004,
+   "leaderSellUsd": 2405.313152624254,
    "from": "2026-11-25T16:04:48Z",
    "to": "2026-12-02T06:06:05Z"
   },
@@ -127,71 +139,39 @@
    "verdict": "COPYABLE",
    "confidence": "ok",
    "realizedPnlUsd": 13743.936992392588,
-   "leaderRoi": 0.19424684666347813,
+   "leaderRoi": 0.18222819249734723,
    "followerRoi": {
-    "2": 0.19193883890699737,
-    "5": 0.20680076886104604,
-    "10": 0.2176895244500221
+    "2": 0.1626481735533707,
+    "5": 0.18354104362026158,
+    "10": 0.19335910690472868
    },
    "followerRoiAfterFees": {
-    "2": 0.16833608962171054,
-    "5": 0.18290372393310417,
-    "10": 0.19357686059952628
+    "2": 0.1396254374434034,
+    "5": 0.1601045873109499,
+    "10": 0.16972823350067467
    },
-   "gap2s": -0.0023080077564807677,
-   "capture2s": 0.9881181713056106,
-   "quickDumpShare": 0.03225806451612903,
+   "gap2s": -0.01958001894397654,
+   "capture2s": 0.8925521969150763,
+   "quickDumpShare": 0.07142857142857142,
    "trips": 15,
-   "sizeUsd": 1971.338047772616,
+   "sizeUsd": 2056.4816679461305,
    "tripsBusyExcluded": 0,
-   "positionsStillOpen": 2,
+   "positionsStillOpen": 6,
    "fills2s": {
-    "n": 59,
-    "sameSide": 46,
-    "quiet": 8,
+    "n": 54,
+    "sameSide": 41,
+    "quiet": 7,
     "medianSlots": 10
    },
-   "crowdInflowUsd": 54795.129164469115,
-   "leaderSellUsd": 2384.9835447770724,
+   "sameSideOnly2s": {
+    "followerRoi": 0.26803730587271946,
+    "leaderRoi": 0.3097723087576316,
+    "sizeUsd": 944.7009267821679
+   },
+   "crowdInflowUsd": 54033.21746551374,
+   "leaderSellUsd": 2461.9499027167726,
    "from": "2026-11-25T13:33:28Z",
    "to": "2026-12-01T17:47:48Z"
-  },
-  {
-   "wallet": "2M2vLX34LXMg24dMEnjWHvRXS1tshpEDRWzmXgV8ENNZ",
-   "name": "SossaDotKek",
-   "tag": null,
-   "seenOn": [],
-   "verdict": "DECOY",
-   "confidence": "ok",
-   "realizedPnlUsd": 452656.76778981416,
-   "leaderRoi": 0.058822589032332395,
-   "followerRoi": {
-    "2": -0.08003918027239332,
-    "5": -0.06757770246535144,
-    "10": -0.06270881199945255
-   },
-   "followerRoiAfterFees": {
-    "2": -0.09825622620759356,
-    "5": -0.08604151033732488,
-    "10": -0.0812690335440176
-   },
-   "gap2s": -0.1388617693047257,
-   "capture2s": -1.360687817198917,
-   "quickDumpShare": 0.9444444444444444,
-   "trips": 15,
-   "sizeUsd": 4798.377454688526,
-   "tripsBusyExcluded": 0,
-   "positionsStillOpen": 3,
-   "fills2s": {
-    "n": 33,
-    "sameSide": 29,
-    "quiet": 1,
-    "medianSlots": 10
-   },
-   "crowdInflowUsd": 19777.589310194715,
-   "leaderSellUsd": 5582.463942512395,
-   "from": "2026-11-27T19:18:36Z",
-   "to": "2026-12-02T04:24:39Z"
   },
   {
    "wallet": "J23qr98GjGJJqKq9CBEnyRhHbmkaVxtTJNNxKu597wsA",
@@ -200,35 +180,82 @@
    "seenOn": [],
    "verdict": "DECOY",
    "confidence": "ok",
-   "realizedPnlUsd": 3210437.396406853,
-   "leaderRoi": 0.010288157811782384,
+   "realizedPnlUsd": 3210437.396406852,
+   "leaderRoi": 0.1372577702605231,
    "followerRoi": {
-    "2": -0.12396981915316851,
-    "5": -0.13365154615810204,
-    "10": -0.10384859033939997
+    "2": -0.06771419329025063,
+    "5": -0.07141351608690039,
+    "10": -0.03363085909482366
    },
    "followerRoiAfterFees": {
-    "2": -0.14131695144716472,
-    "5": -0.15080696108566405,
-    "10": -0.1215941628079269
+    "2": -0.08617529837361204,
+    "5": -0.08980136725349608,
+    "10": -0.052766881687005496
    },
-   "gap2s": -0.1342579769649509,
-   "capture2s": null,
-   "quickDumpShare": 0.22580645161290322,
+   "gap2s": -0.20497196355077374,
+   "capture2s": -0.49333595585681755,
+   "quickDumpShare": 0.4166666666666667,
    "trips": 15,
-   "sizeUsd": 10294.269285551729,
+   "sizeUsd": 5757.5546176145845,
    "tripsBusyExcluded": 0,
-   "positionsStillOpen": 14,
+   "positionsStillOpen": 19,
    "fills2s": {
-    "n": 68,
-    "sameSide": 62,
+    "n": 53,
+    "sameSide": 48,
     "quiet": 2,
-    "medianSlots": 9
+    "medianSlots": 8
    },
-   "crowdInflowUsd": 356507.02316519176,
-   "leaderSellUsd": 11465.277428898464,
+   "sameSideOnly2s": {
+    "followerRoi": -0.07029679265027011,
+    "leaderRoi": 0.1369841062511976,
+    "sizeUsd": 5364.868735465361
+   },
+   "crowdInflowUsd": 321238.4108731852,
+   "leaderSellUsd": 7612.922802961536,
    "from": "2026-11-25T11:53:11Z",
-   "to": "2026-12-02T03:02:46Z"
+   "to": "2026-12-02T10:00:08Z"
+  },
+  {
+   "wallet": "2M2vLX34LXMg24dMEnjWHvRXS1tshpEDRWzmXgV8ENNZ",
+   "name": "SossaDotKek",
+   "tag": null,
+   "seenOn": [],
+   "verdict": "DECOY",
+   "confidence": "ok",
+   "realizedPnlUsd": 452656.7677898141,
+   "leaderRoi": 0.058822589032332395,
+   "followerRoi": {
+    "2": -0.09345734305830034,
+    "5": -0.07426506298960989,
+    "10": -0.07346298029929477
+   },
+   "followerRoiAfterFees": {
+    "2": -0.11140868279971994,
+    "5": -0.09259644788090449,
+    "10": -0.09181024801614046
+   },
+   "gap2s": -0.15227993209063273,
+   "capture2s": -1.5888002312671177,
+   "quickDumpShare": 0.9444444444444444,
+   "trips": 15,
+   "sizeUsd": 4798.377454688526,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 5,
+   "fills2s": {
+    "n": 33,
+    "sameSide": 29,
+    "quiet": 1,
+    "medianSlots": 10
+   },
+   "sameSideOnly2s": {
+    "followerRoi": -0.0926369387317475,
+    "leaderRoi": 0.04075140046101078,
+    "sizeUsd": 3837.28286212665
+   },
+   "crowdInflowUsd": 19777.589310194715,
+   "leaderSellUsd": 5582.463942512395,
+   "from": "2026-11-27T19:18:36Z",
+   "to": "2026-12-02T04:24:39Z"
   },
   {
    "wallet": "2QrfK8gf3vBcFfuaCJbFxGk3w1JxwjamGE9aGwdQHFas",
@@ -237,17 +264,17 @@
    "seenOn": [],
    "verdict": "LOSING",
    "confidence": "low",
-   "realizedPnlUsd": 332892.34180720383,
+   "realizedPnlUsd": 332892.341807204,
    "leaderRoi": -0.008082992810527934,
    "followerRoi": {
     "2": -0.008640997291015862,
-    "5": -0.007793434716617309,
-    "10": -0.00865472214770846
+    "5": -0.007793434716617198,
+    "10": -0.008654722147708571
    },
    "followerRoiAfterFees": {
     "2": -0.028271868631787767,
     "5": -0.02744108947470414,
-    "10": -0.02828532170914
+    "10": -0.02828532170914011
    },
    "gap2s": -0.0005580044804879281,
    "capture2s": null,
@@ -262,6 +289,11 @@
     "quiet": 0,
     "medianSlots": 12
    },
+   "sameSideOnly2s": {
+    "followerRoi": -0.008640997291015862,
+    "leaderRoi": -0.008082992810527934,
+    "sizeUsd": 499.2612373272526
+   },
    "crowdInflowUsd": 3908.0029648498853,
    "leaderSellUsd": 604.3243628741612,
    "from": "2026-11-30T22:17:51Z",
@@ -273,34 +305,35 @@
    "tag": null,
    "seenOn": [],
    "verdict": "LOSING",
-   "confidence": "ok",
-   "realizedPnlUsd": 1744025.4779256617,
-   "leaderRoi": -0.015645199152901856,
+   "confidence": "low",
+   "realizedPnlUsd": 1744025.477925662,
+   "leaderRoi": -0.01914940012600297,
    "followerRoi": {
-    "2": -0.01564501741064861,
-    "5": -0.015645434272153258,
-    "10": -0.015644556119702724
+    "2": -0.019148780195687998,
+    "5": -0.019148158178119545,
+    "10": -0.01914774356482052
    },
    "followerRoiAfterFees": {
-    "2": -0.03513719528370507,
-    "5": -0.03513760389052645,
-    "10": -0.03513674312723325
+    "2": -0.03857157662745658,
+    "5": -0.03857096692706763,
+    "10": -0.03857056052393304
    },
-   "gap2s": 1.8174225324685267e-7,
+   "gap2s": 6.199303149712065e-7,
    "capture2s": null,
-   "quickDumpShare": 0.25,
-   "trips": 3,
-   "sizeUsd": 657.9974949341976,
+   "quickDumpShare": 0,
+   "trips": 1,
+   "sizeUsd": 174.20476304883877,
    "tripsBusyExcluded": 0,
-   "positionsStillOpen": 6,
+   "positionsStillOpen": 8,
    "fills2s": {
-    "n": 14,
-    "sameSide": 2,
-    "quiet": 12,
+    "n": 5,
+    "sameSide": 0,
+    "quiet": 5,
     "medianSlots": 0
    },
-   "crowdInflowUsd": 329.1094565295743,
-   "leaderSellUsd": 686.3033962143958,
+   "sameSideOnly2s": null,
+   "crowdInflowUsd": 180.670062231979,
+   "leaderSellUsd": 209.46924946791515,
    "from": "2026-11-25T16:27:23Z",
    "to": "2026-12-01T23:10:12Z"
   },
@@ -312,108 +345,35 @@
    "verdict": "LOSING",
    "confidence": "ok",
    "realizedPnlUsd": 300318.70209257776,
-   "leaderRoi": -0.14572842732333657,
+   "leaderRoi": -0.1814703029735676,
    "followerRoi": {
-    "2": -0.1598836458447832,
-    "5": -0.15980880692527555,
-    "10": -0.15962594151288922
+    "2": -0.19986118124956676,
+    "5": -0.19974645559220172,
+    "10": -0.19974729780330003
    },
    "followerRoiAfterFees": {
-    "2": -0.1765196132537975,
-    "5": -0.17644625629309185,
-    "10": -0.17626701197798067
+    "2": -0.21570551429412976,
+    "5": -0.21559306043196014,
+    "10": -0.2155938859656109
    },
-   "gap2s": -0.014155218521446633,
-   "capture2s": null,
-   "quickDumpShare": 0,
-   "trips": 5,
-   "sizeUsd": 256.93433142094864,
-   "tripsBusyExcluded": 0,
-   "positionsStillOpen": 5,
-   "fills2s": {
-    "n": 21,
-    "sameSide": 9,
-    "quiet": 10,
-    "medianSlots": 6
-   },
-   "crowdInflowUsd": 8903.836237144385,
-   "leaderSellUsd": 427.0891042905474,
-   "from": "2026-11-25T18:12:28Z",
-   "to": "2026-11-30T07:33:43Z"
-  },
-  {
-   "wallet": "HQn9ZTCxVWBeXPm7bHv8iNZB78c8MWp6QiuF8RJTH2cK",
-   "name": "rarety",
-   "tag": null,
-   "seenOn": [],
-   "verdict": "LOSING",
-   "confidence": "ok",
-   "realizedPnlUsd": 102723.89534464391,
-   "leaderRoi": -0.2510838609407696,
-   "followerRoi": {
-    "2": -0.2519117901848068,
-    "5": -0.2428562146529698,
-    "10": -0.24796515344895365
-   },
-   "followerRoiAfterFees": {
-    "2": -0.2667254181019393,
-    "5": -0.25784916089746546,
-    "10": -0.2628569325885781
-   },
-   "gap2s": -0.0008279292440371844,
-   "capture2s": null,
-   "quickDumpShare": 0,
-   "trips": 5,
-   "sizeUsd": 8934.230359938087,
-   "tripsBusyExcluded": 0,
-   "positionsStillOpen": 1,
-   "fills2s": {
-    "n": 31,
-    "sameSide": 13,
-    "quiet": 14,
-    "medianSlots": 6
-   },
-   "crowdInflowUsd": 87889.91408516417,
-   "leaderSellUsd": 9633.191310564369,
-   "from": "2026-11-26T01:06:08Z",
-   "to": "2026-12-02T02:17:13Z"
-  },
-  {
-   "wallet": "EVqxB3F6iUBeWsTpBFQqWwxpqUS8s4NrzgxBvQ2VRbTq",
-   "name": "boosteryting",
-   "tag": null,
-   "seenOn": [],
-   "verdict": "LOSING",
-   "confidence": "ok",
-   "realizedPnlUsd": 626066.2022846666,
-   "leaderRoi": -0.2801642819344644,
-   "followerRoi": {
-    "2": -0.27921070315228524,
-    "5": -0.26090487430197895,
-    "10": -0.27174254484788074
-   },
-   "followerRoiAfterFees": {
-    "2": -0.2934837585354082,
-    "5": -0.27554042134550427,
-    "10": -0.2861634845538633
-   },
-   "gap2s": 0.0009535787821791653,
+   "gap2s": -0.018390878275999167,
    "capture2s": null,
    "quickDumpShare": 0,
    "trips": 3,
-   "sizeUsd": 3879.0683018678565,
+   "sizeUsd": 204.195234647906,
    "tripsBusyExcluded": 0,
-   "positionsStillOpen": 6,
+   "positionsStillOpen": 7,
    "fills2s": {
-    "n": 26,
-    "sameSide": 22,
-    "quiet": 3,
-    "medianSlots": 11
+    "n": 10,
+    "sameSide": 1,
+    "quiet": 7,
+    "medianSlots": 0
    },
-   "crowdInflowUsd": 43573.45410640528,
-   "leaderSellUsd": 2792.2919165003063,
-   "from": "2026-11-25T14:03:43Z",
-   "to": "2026-12-02T01:01:42Z"
+   "sameSideOnly2s": null,
+   "crowdInflowUsd": 70.91853262482495,
+   "leaderSellUsd": 374.7372724635384,
+   "from": "2026-11-25T18:12:28Z",
+   "to": "2026-11-30T07:33:43Z"
   },
   {
    "wallet": "AH39BneW9UeWxQysUcwogQrYFdPvJuRVZ5w4ccq9SKfL",
@@ -422,7 +382,7 @@
    "seenOn": [],
    "verdict": "LOSING",
    "confidence": "low",
-   "realizedPnlUsd": 427496.2941231005,
+   "realizedPnlUsd": 427496.2941231008,
    "leaderRoi": -0.3000814736930495,
    "followerRoi": {
     "2": -0.4949094568292043,
@@ -430,7 +390,7 @@
     "10": -0.503637900950995
    },
    "followerRoiAfterFees": {
-    "2": -0.5049112497632795,
+    "2": -0.5049112497632794,
     "5": -0.5011750950462521,
     "10": -0.5134668534074109
    },
@@ -447,10 +407,95 @@
     "quiet": 1,
     "medianSlots": 5
    },
+   "sameSideOnly2s": null,
    "crowdInflowUsd": 5375.153790332227,
    "leaderSellUsd": 986.3474307020509,
    "from": "2026-11-25T21:03:03Z",
    "to": "2026-12-01T13:48:14Z"
+  },
+  {
+   "wallet": "EVqxB3F6iUBeWsTpBFQqWwxpqUS8s4NrzgxBvQ2VRbTq",
+   "name": "boosteryting",
+   "tag": null,
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "low",
+   "realizedPnlUsd": 626066.2022846665,
+   "leaderRoi": -0.3719222397824319,
+   "followerRoi": {
+    "2": -0.36291557048675294,
+    "5": -0.3482916702588098,
+    "10": -0.36498973824120085
+   },
+   "followerRoiAfterFees": {
+    "2": -0.375531103744441,
+    "5": -0.3611967856992293,
+    "10": -0.37756419887008785
+   },
+   "gap2s": 0.009006669295678948,
+   "capture2s": null,
+   "quickDumpShare": 0,
+   "trips": 1,
+   "sizeUsd": 2878.465810607585,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 8,
+   "fills2s": {
+    "n": 11,
+    "sameSide": 11,
+    "quiet": 0,
+    "medianSlots": 9
+   },
+   "sameSideOnly2s": {
+    "followerRoi": -0.36291557048675294,
+    "leaderRoi": -0.3719222397824319,
+    "sizeUsd": 2878.465810607585
+   },
+   "crowdInflowUsd": 40624.193674936265,
+   "leaderSellUsd": 1807.9003591892586,
+   "from": "2026-11-25T14:03:43Z",
+   "to": "2026-12-02T01:01:42Z"
+  },
+  {
+   "wallet": "HQn9ZTCxVWBeXPm7bHv8iNZB78c8MWp6QiuF8RJTH2cK",
+   "name": "rarety",
+   "tag": null,
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 102723.8953446439,
+   "leaderRoi": -0.5570967541203158,
+   "followerRoi": {
+    "2": -0.5553937698346478,
+    "5": -0.5153969046485769,
+    "10": -0.5370298955701356
+   },
+   "followerRoiAfterFees": {
+    "2": -0.5641978536002983,
+    "5": -0.5249930055466248,
+    "10": -0.5461976204103309
+   },
+   "gap2s": 0.0017029842856679522,
+   "capture2s": null,
+   "quickDumpShare": 0,
+   "trips": 3,
+   "sizeUsd": 4137.845464166493,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 3,
+   "fills2s": {
+    "n": 13,
+    "sameSide": 5,
+    "quiet": 7,
+    "medianSlots": 1
+   },
+   "sameSideOnly2s": {
+    "followerRoi": -0.7430411014923941,
+    "leaderRoi": -0.7468755601131748,
+    "sizeUsd": 3050.1766146100567
+   },
+   "crowdInflowUsd": 22292.32141445116,
+   "leaderSellUsd": 4774.867190961648,
+   "from": "2026-11-26T01:06:08Z",
+   "to": "2026-12-02T02:17:13Z"
   },
   {
    "wallet": "2zz8q3PsYeh8y2FNNb4ESW2HkcthhVvAHzLrhs4AAS7D",
@@ -459,35 +504,40 @@
    "seenOn": [],
    "verdict": "LOSING",
    "confidence": "ok",
-   "realizedPnlUsd": 295343.7203538644,
-   "leaderRoi": -0.41594776815351964,
+   "realizedPnlUsd": 295335.9070687243,
+   "leaderRoi": -0.6056636428547851,
    "followerRoi": {
-    "2": -0.4195162220049282,
-    "5": -0.4257184466227325,
-    "10": -0.4230841100806394
+    "2": -0.6094706894333676,
+    "5": -0.6189638686141392,
+    "10": -0.6156985213312502
    },
    "followerRoiAfterFees": {
-    "2": -0.43101095028205816,
-    "5": -0.43709035857079725,
-    "10": -0.4345081871087454
+    "2": -0.6172039431079543,
+    "5": -0.6265091385425722,
+    "10": -0.6233084516019185
    },
-   "gap2s": -0.0035684538514085817,
+   "gap2s": -0.0038070465785824403,
    "capture2s": null,
-   "quickDumpShare": 0.18181818181818182,
+   "quickDumpShare": 0.2222222222222222,
    "trips": 7,
-   "sizeUsd": 451.1018869480605,
+   "sizeUsd": 320.1600011230985,
    "tripsBusyExcluded": 0,
    "positionsStillOpen": 8,
    "fills2s": {
-    "n": 26,
-    "sameSide": 22,
-    "quiet": 4,
-    "medianSlots": 10
+    "n": 23,
+    "sameSide": 18,
+    "quiet": 5,
+    "medianSlots": 8
    },
-   "crowdInflowUsd": 96742.13406677346,
-   "leaderSellUsd": 288.03250398476683,
+   "sameSideOnly2s": {
+    "followerRoi": -0.6114813785856261,
+    "leaderRoi": -0.6077312327345178,
+    "sizeUsd": 297.3486886034068
+   },
+   "crowdInflowUsd": 86743.89684773305,
+   "leaderSellUsd": 150.816168669084,
    "from": "2026-11-25T15:54:32Z",
-   "to": "2026-12-02T07:03:49Z"
+   "to": "2026-12-02T07:29:16Z"
   },
   {
    "wallet": "EjhX8RakDRQzxg8YHAPDvVNPp2eog8bWX26KDmhivBhf",
@@ -496,33 +546,34 @@
    "seenOn": [],
    "verdict": "LOSING",
    "confidence": "low",
-   "realizedPnlUsd": 381031.1341953839,
-   "leaderRoi": -0.8063945165899844,
+   "realizedPnlUsd": 381031.13419538375,
+   "leaderRoi": -0.8231561546840656,
    "followerRoi": {
-    "2": -0.8126882654124744,
-    "5": -0.8211681359035492,
-    "10": -0.8235230640081133
+    "2": -0.8295701767980921,
+    "5": -0.8382150583596097,
+    "10": -0.8406173135291211
    },
    "followerRoiAfterFees": {
-    "2": -0.8163974086716332,
-    "5": -0.824709360935162,
-    "10": -0.8270176568000319
+    "2": -0.8329450247822883,
+    "5": -0.8414187205703105,
+    "10": -0.8437734063305246
    },
-   "gap2s": -0.0062937488224900084,
+   "gap2s": -0.00641402211402653,
    "capture2s": null,
    "quickDumpShare": 0,
-   "trips": 2,
-   "sizeUsd": 3718.5946246846993,
+   "trips": 1,
+   "sizeUsd": 3647.135485605927,
    "tripsBusyExcluded": 0,
-   "positionsStillOpen": 5,
+   "positionsStillOpen": 6,
    "fills2s": {
-    "n": 7,
-    "sameSide": 6,
+    "n": 3,
+    "sameSide": 2,
     "quiet": 1,
-    "medianSlots": 10
+    "medianSlots": 8
    },
-   "crowdInflowUsd": 18014.17980474642,
-   "leaderSellUsd": 719.9403099179667,
+   "sameSideOnly2s": null,
+   "crowdInflowUsd": 16275.84422366567,
+   "leaderSellUsd": 644.9734636627502,
    "from": "2026-11-25T12:23:07Z",
    "to": "2026-12-01T18:19:22Z"
   }

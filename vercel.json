@@ -1,6 +1,35 @@
 {
   "outputDirectory": "web",
   "buildCommand": "",
-  "functions": { "api/*.js": { "maxDuration": 60 } },
-  "headers": [{ "source": "/img/(.*)", "headers": [{ "key": "cache-control", "value": "public, max-age=31536000, immutable" }] }]
+  "functions": {
+    "api/*.js": {
+      "maxDuration": 60
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/w/:wallet",
+      "destination": "/?w=:wallet"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "cache-control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/actions.json",
+      "headers": [
+        {
+          "key": "access-control-allow-origin",
+          "value": "*"
+        }
+      ]
+    }
+  ]
 }

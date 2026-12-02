@@ -1,5 +1,7 @@
 // Solana Action (Blink): GET /api/actions?w=<wallet> describes the wallet's DECOY verdict; POST builds a
 // transaction that stamps that verdict on Solana as an SPL Memo signed by whoever clicks.
+import fs from 'node:fs';
+import path from 'node:path';
 import { makeClient, analyzeWallet, isAddress } from '../lib/engine.mjs';
 import { memoTx } from '../lib/solana.mjs';
 export const config = { maxDuration: 60 };
@@ -15,6 +17,11 @@ const cors = res => {
 };
 async function verdictOf(w) {
   const hit = memo.get(w); if (hit && Date.now() - hit.at < 10 * 60e3) return hit.d;
+  if (!process.env.COINGECKO_API_KEY) {                                 // demo mode: the bundled sample only
+    const f = path.join(process.cwd(), 'web', 'data', 'samples', `${w}.json`);
+    if (fs.existsSync(f)) return JSON.parse(fs.readFileSync(f, 'utf8'));
+    throw new Error('demo mode: no CoinGecko key, sample wallets only');
+  }
   const d = await analyzeWallet(makeClient({ key: process.env.COINGECKO_API_KEY }), w);
   memo.set(w, { at: Date.now(), d }); return d;
 }
@@ -33,7 +40,7 @@ export default async function handler(req, res) {
       const d = await verdictOf(w);
       const desc = d.leaderRoi == null ? 'Not enough closed round trips to measure a copy.' :
         `On ${d.sample.trips} closed trades this wallet made ${pct(d.leaderRoi)}. Copying it 2 s late: ${pct(d.followerRoi[2])} (${pct(d.followerRoiAfterFees[2])} after a 1% copy fee). Every trade is a Solana swap from CoinGecko's tape.`;
-      return res.status(200).json({ type: 'action', icon, title: `${d.verdict}: ${w.slice(0, 4)}…${w.slice(-4)}`, description: desc,
+      return res.status(200).json({ type: 'action', icon, title: `${d.verdict}${d.confidence === 'low' ? ' (thin read)' : ''}: ${w.slice(0, 4)}…${w.slice(-4)}`, description: desc,
         label: 'Stamp the verdict on Solana', links: { actions: [
           { type: 'transaction', label: 'Stamp the verdict on Solana', href: `${origin}/api/actions?w=${w}` },
           { type: 'external-link', label: 'Open the full plate', href: `${origin}/?w=${w}` }] } });
@@ -42,7 +49,7 @@ export default async function handler(req, res) {
       const { account } = await readBody(req);
       if (!isAddress(account || '') || !isAddress(w)) return res.status(400).json({ message: 'need a wallet and a signer account' });
       const d = await verdictOf(w);
-      const text = `DECOY ${w} ${d.verdict} them ${pct(d.leaderRoi)} copy+2s ${pct(d.followerRoi[2])} trips ${d.sample.trips} at ${d.analyzedAt.slice(0, 16)}Z data CoinGecko`;
+      const text = `DECOY ${w} ${d.verdict}${d.confidence === 'low' ? ' (thin read)' : ''} them ${pct(d.leaderRoi)} copy+2s ${pct(d.followerRoi[2])} trips ${d.sample.trips} at ${d.analyzedAt.slice(0, 16)}Z data CoinGecko`;
       return res.status(200).json({ type: 'transaction', transaction: await memoTx(account, text), message: `Stamped: ${d.verdict} for ${w.slice(0, 4)}…${w.slice(-4)}` });
     }
     res.status(405).json({ message: 'GET or POST' });
