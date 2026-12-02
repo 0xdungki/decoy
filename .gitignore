@@ -1,6 +1,6 @@
 .env
 node_modules/
-data/
+/data/
 art/raw/
 art/sheet.jpg
 art/check.jpg

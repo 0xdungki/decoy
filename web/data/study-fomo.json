@@ -1,0 +1,2551 @@
+{
+ "summary": {
+  "source": "fomo",
+  "title": "FOMO traders",
+  "note": "Top of the fomo app leaderboard by 30-day realized PnL (via Awaken), each trader’s linked Solana wallet, those trading on Solana",
+  "listed": 84,
+  "builtAt": "2026-12-02T07:30:53.528Z",
+  "minTrips": 3,
+  "coverage": {
+   "attempted": 84,
+   "failedAfterRetries": 0,
+   "noClosedTrips": 19,
+   "fewerThanMinTrips": 25,
+   "counted": 40
+  },
+  "wallets": 40,
+  "verdicts": {
+   "DECOY": 4,
+   "LEAKY": 2,
+   "COPYABLE": 2,
+   "LOSING": 32
+  },
+  "winners": 8,
+  "winnersWhoseCopiersLost2s": 4,
+  "winnersWhoseCopiersLost2sAfterFees": 5,
+  "medianLeaderRoi": 0.0730507905803548,
+  "medianFollowerRoi": {
+   "2": -0.003123940903153266,
+   "5": -0.0053599064136675145,
+   "10": 0.003343088543566519
+  },
+  "medianFollowerRoiAfterFees2s": -0.022864060885268878,
+  "medianGap2s": -0.07902985086085657,
+  "medianCapture2s": 0.13359455816860497,
+  "fills2s": {
+   "total": 1675,
+   "sameSideShare": 0.6776119402985075,
+   "quietPoolShare": 0.24955223880597016
+  },
+  "allMeasured": {
+   "wallets": 65,
+   "winners": 17,
+   "winnersWhoseCopiersLost2s": 6
+  },
+  "apiCalls": 3038
+ },
+ "rows": [
+  {
+   "wallet": "4RyxWgPdvxwyc2ibZSY1D1jUu3G8dEJfjmkDjQW85464",
+   "name": "@realred",
+   "tag": "Red · $37K realized in 30d · 15,533 followers",
+   "seenOn": [],
+   "verdict": "DECOY",
+   "confidence": "low",
+   "realizedPnlUsd": 46365.227601278966,
+   "leaderRoi": 0.6846926706369107,
+   "followerRoi": {
+    "2": -0.05764358248203738,
+    "5": 0.07531467971440042,
+    "10": 0.11102908163522951
+   },
+   "followerRoiAfterFees": {
+    "2": -0.07630410560120482,
+    "5": 0.05402131972005586,
+    "10": 0.08902850576126431
+   },
+   "gap2s": -0.7423362531189481,
+   "capture2s": -0.08418898719686382,
+   "quickDumpShare": 0,
+   "trips": 2,
+   "sizeUsd": 362.45127981705,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 4,
+   "fills2s": {
+    "n": 5,
+    "sameSide": 2,
+    "quiet": 1,
+    "medianSlots": 6
+   },
+   "crowdInflowUsd": 378.5726700615982,
+   "leaderSellUsd": 610.6190145707523,
+   "from": "2026-11-25T22:30:44Z",
+   "to": "2026-12-01T19:20:02Z"
+  },
+  {
+   "wallet": "AhGqJVLtm7ij9SX4a7mCdiLaaWf7R31dTRvhjzYtUvfB",
+   "name": "@thenextbigthing555",
+   "tag": "gz · $0K realized in 30d · 6,335 followers",
+   "seenOn": [],
+   "verdict": "COPYABLE",
+   "confidence": "low",
+   "realizedPnlUsd": 113411.81804094973,
+   "leaderRoi": 0.5307690212366829,
+   "followerRoi": {
+    "2": 0.3136986103245816,
+    "5": 0.3853153087630783,
+    "10": 0.3961396693433681
+   },
+   "followerRoiAfterFees": {
+    "2": 0.28768477645676804,
+    "5": 0.3578833224509381,
+    "10": 0.3684933392573606
+   },
+   "gap2s": -0.21707041091210133,
+   "capture2s": 0.5910266005986353,
+   "quickDumpShare": 0,
+   "trips": 1,
+   "sizeUsd": 288.3569544529053,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 0,
+   "fills2s": {
+    "n": 3,
+    "sameSide": 3,
+    "quiet": 0,
+    "medianSlots": 10
+   },
+   "crowdInflowUsd": 3786.369074240905,
+   "leaderSellUsd": 441.4078929346647,
+   "from": "2026-12-01T15:29:56Z",
+   "to": "2026-12-01T20:07:22Z"
+  },
+  {
+   "wallet": "7ue232hGguefpBaF6bwChSKoF57BFhQQdXNRGmt6AKJK",
+   "name": "@Sebawasd",
+   "tag": "Seba · $50K realized in 30d · 1,165 followers",
+   "seenOn": [],
+   "verdict": "COPYABLE",
+   "confidence": "ok",
+   "realizedPnlUsd": 95150.73527715672,
+   "leaderRoi": 0.35765217657375503,
+   "followerRoi": {
+    "2": 0.3283372686801058,
+    "5": 0.3252410897107392,
+    "10": 0.290400271664496
+   },
+   "followerRoiAfterFees": {
+    "2": 0.30203356038941065,
+    "5": 0.29899869189468475,
+    "10": 0.264847791037476
+   },
+   "gap2s": -0.02931490789364921,
+   "capture2s": 0.9180351475154412,
+   "quickDumpShare": 0.13043478260869565,
+   "trips": 9,
+   "sizeUsd": 1723.3778768557795,
+   "tripsBusyExcluded": 1,
+   "positionsStillOpen": 11,
+   "fills2s": {
+    "n": 41,
+    "sameSide": 24,
+    "quiet": 10,
+    "medianSlots": 10
+   },
+   "crowdInflowUsd": 3477.1340899230877,
+   "leaderSellUsd": 3023.8509983489453,
+   "from": "2026-11-25T09:14:11Z",
+   "to": "2026-12-02T05:34:05Z"
+  },
+  {
+   "wallet": "Fk4aTUwwPUUz2mAeeLqQcqejU7LNDrX4HHnBC6rV9BcE",
+   "name": "@GrandSafeAnt",
+   "tag": "$19K realized in 30d · 3,592 followers",
+   "seenOn": [],
+   "verdict": "COPYABLE",
+   "confidence": "low",
+   "realizedPnlUsd": 137825.38479049798,
+   "leaderRoi": 0.18244343682229403,
+   "followerRoi": {
+    "2": 0.1346592260493764,
+    "5": 0.14365625178422503,
+    "10": 0.1409155879617503
+   },
+   "followerRoiAfterFees": {
+    "2": 0.11219072652364592,
+    "5": 0.12100959333305217,
+    "10": 0.11832320008131947
+   },
+   "gap2s": -0.04778421077291761,
+   "capture2s": 0.738087532195192,
+   "quickDumpShare": 0,
+   "trips": 2,
+   "sizeUsd": 1684.606678396488,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 4,
+   "fills2s": {
+    "n": 9,
+    "sameSide": 7,
+    "quiet": 1,
+    "medianSlots": 16
+   },
+   "crowdInflowUsd": 2761.6675823071155,
+   "leaderSellUsd": 1991.9521104969317,
+   "from": "2026-11-25T10:22:00Z",
+   "to": "2026-12-01T06:25:06Z"
+  },
+  {
+   "wallet": "H7PKyDYaESrpuZEMcPv7wjCnSjYA5R3n4i11bRKZFB2E",
+   "name": "@31337___",
+   "tag": "31337 · $42K realized in 30d · 50,201 followers",
+   "seenOn": [],
+   "verdict": "DECOY",
+   "confidence": "low",
+   "realizedPnlUsd": 316313.44369740685,
+   "leaderRoi": 0.12985742560205749,
+   "followerRoi": {
+    "2": -0.12240822334994672,
+    "5": -0.12766638146960618,
+    "10": -0.13849637633751932
+   },
+   "followerRoiAfterFees": {
+    "2": -0.1397862783331162,
+    "5": -0.14494031450981204,
+    "10": -0.15555585403380612
+   },
+   "gap2s": -0.2522656489520042,
+   "capture2s": -0.9426355311020986,
+   "quickDumpShare": 0.5,
+   "trips": 2,
+   "sizeUsd": 320.15547689584645,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 7,
+   "fills2s": {
+    "n": 4,
+    "sameSide": 3,
+    "quiet": 0,
+    "medianSlots": 22
+   },
+   "crowdInflowUsd": 1020.7427133890178,
+   "leaderSellUsd": 361.73004291794007,
+   "from": "2026-11-25T07:42:45Z",
+   "to": "2026-12-02T06:49:17Z"
+  },
+  {
+   "wallet": "7XUAo3ugnHFtUgUamYB2rxhXPDCgz8zSbTausvriAs3p",
+   "name": "@Numerooo0",
+   "tag": "numero · $14K realized in 30d · 26,394 followers",
+   "seenOn": [],
+   "verdict": "LEAKY",
+   "confidence": "ok",
+   "realizedPnlUsd": 269404.1474320401,
+   "leaderRoi": 0.11387073322386332,
+   "followerRoi": {
+    "2": 0.02943977017879651,
+    "5": 0.08467551704173504,
+    "10": 0.08477411313617833
+   },
+   "followerRoiAfterFees": {
+    "2": 0.009054824234661751,
+    "5": 0.06319679393199795,
+    "10": 0.06329343762853101
+   },
+   "gap2s": -0.08443096304506681,
+   "capture2s": 0.25853675782450275,
+   "quickDumpShare": 0,
+   "trips": 5,
+   "sizeUsd": 3013.888576965571,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 7,
+   "fills2s": {
+    "n": 19,
+    "sameSide": 19,
+    "quiet": 0,
+    "medianSlots": 7
+   },
+   "crowdInflowUsd": 27246.94446999523,
+   "leaderSellUsd": 5198.891275946871,
+   "from": "2026-11-26T00:30:40Z",
+   "to": "2026-11-28T15:00:08Z"
+  },
+  {
+   "wallet": "B16rQvshabJ5f7x8afSwspdKbbWaoyotAVQRvo5gMfTY",
+   "name": "@artofprerun",
+   "tag": "Alen · $11K realized in 30d · 2,636 followers",
+   "seenOn": [],
+   "verdict": "DECOY",
+   "confidence": "ok",
+   "realizedPnlUsd": 192568.13626258372,
+   "leaderRoi": 0.09765425703468744,
+   "followerRoi": {
+    "2": -0.0068957996622796,
+    "5": -0.007516479233524165,
+    "10": 0.010609109847516507
+   },
+   "followerRoiAfterFees": {
+    "2": -0.02656122937193739,
+    "5": -0.0271696182586032,
+    "10": -0.009402951733622489
+   },
+   "gap2s": -0.10455005669696704,
+   "capture2s": -0.07061442963853759,
+   "quickDumpShare": 0.13513513513513514,
+   "trips": 15,
+   "sizeUsd": 3693.583093438695,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 45,
+   "fills2s": {
+    "n": 93,
+    "sameSide": 34,
+    "quiet": 49,
+    "medianSlots": 6
+   },
+   "crowdInflowUsd": 65791.14212834819,
+   "leaderSellUsd": 4413.213553798301,
+   "from": "2026-11-25T08:15:11Z",
+   "to": "2026-12-01T23:28:46Z"
+  },
+  {
+   "wallet": "4czhB1XjDCKeCj3ApuVMJPuF6DCnRh1i9RDopTdYTV2J",
+   "name": "@RussianKitty",
+   "tag": "RuKitty · $18K realized in 30d · 1,336 followers",
+   "seenOn": [],
+   "verdict": "LEAKY",
+   "confidence": "ok",
+   "realizedPnlUsd": 47293.42434119713,
+   "leaderRoi": 0.0748833806437299,
+   "followerRoi": {
+    "2": 0.0006479178559730681,
+    "5": -0.0032033335938108642,
+    "10": -0.0039229327603834685
+   },
+   "followerRoiAfterFees": {
+    "2": -0.019166892398600366,
+    "5": -0.02294188144343845,
+    "10": -0.023647231121563972
+   },
+   "gap2s": -0.07423546278775683,
+   "capture2s": 0.008652358512707174,
+   "quickDumpShare": 0.11764705882352941,
+   "trips": 13,
+   "sizeUsd": 1483.4888277659406,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 20,
+   "fills2s": {
+    "n": 58,
+    "sameSide": 21,
+    "quiet": 25,
+    "medianSlots": 8
+   },
+   "crowdInflowUsd": 5379.721747545768,
+   "leaderSellUsd": 2475.321567079543,
+   "from": "2026-11-25T08:19:39Z",
+   "to": "2026-12-01T22:03:59Z"
+  },
+  {
+   "wallet": "GbjYhc9qQHpyL2E8yMaqaa7XeNChhA86E7TxaYDxAHmA",
+   "name": "@nadomac",
+   "tag": "Nado · $68K realized in 30d · 6,245 followers",
+   "seenOn": [],
+   "verdict": "DECOY",
+   "confidence": "ok",
+   "realizedPnlUsd": 155045.36903872874,
+   "leaderRoi": 0.07121820051697969,
+   "followerRoi": {
+    "2": -0.13954541217504857,
+    "5": -0.12724241783316226,
+    "10": -0.10620923134799498
+   },
+   "followerRoiAfterFees": {
+    "2": -0.1565841168844534,
+    "5": -0.14452474619290157,
+    "10": -0.12390805845001496
+   },
+   "gap2s": -0.21076361269202826,
+   "capture2s": -1.959406600589107,
+   "quickDumpShare": 0.2692307692307692,
+   "trips": 15,
+   "sizeUsd": 3979.278311646029,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 25,
+   "fills2s": {
+    "n": 78,
+    "sameSide": 66,
+    "quiet": 9,
+    "medianSlots": 9
+   },
+   "crowdInflowUsd": 52176.529526203434,
+   "leaderSellUsd": 5392.5040051055885,
+   "from": "2026-11-25T15:13:54Z",
+   "to": "2026-12-02T04:11:35Z"
+  },
+  {
+   "wallet": "CJ7yAUC3Tf52WGrH8LvHzcnib6hGfmU9XDgGni7RDKZu",
+   "name": "@NicheQuantElsa",
+   "tag": "Playmaking Shot Creator · $30K realized in 30d · 6,246 followers",
+   "seenOn": [],
+   "verdict": "COPYABLE",
+   "confidence": "ok",
+   "realizedPnlUsd": 747353.4452015765,
+   "leaderRoi": 0.05666013263731351,
+   "followerRoi": {
+    "2": 0.0640352817978107,
+    "5": 0.06136145896763456,
+    "10": 0.04642864467564367
+   },
+   "followerRoiAfterFees": {
+    "2": 0.042965276217656,
+    "5": 0.04034440037421594,
+    "10": 0.025707285375136113
+   },
+   "gap2s": 0.007375149160497196,
+   "capture2s": 1.1301646998905945,
+   "quickDumpShare": 0.574468085106383,
+   "trips": 15,
+   "sizeUsd": 1720.760060862875,
+   "tripsBusyExcluded": 1,
+   "positionsStillOpen": 14,
+   "fills2s": {
+    "n": 74,
+    "sameSide": 60,
+    "quiet": 8,
+    "medianSlots": 10
+   },
+   "crowdInflowUsd": 25396.88827457227,
+   "leaderSellUsd": 2047.6169158609878,
+   "from": "2026-11-27T23:17:43Z",
+   "to": "2026-12-02T04:15:33Z"
+  },
+  {
+   "wallet": "2BjWbyCSd1hs4hycrP2DYfULQ4q4dDMVuKwW9ogSDHYv",
+   "name": "@sky_link",
+   "tag": "SkyLink · $0K realized in 30d · 4,611 followers",
+   "seenOn": [],
+   "verdict": "COPYABLE",
+   "confidence": "low",
+   "realizedPnlUsd": 56216.69935251717,
+   "leaderRoi": 0.03427498078654079,
+   "followerRoi": {
+    "2": 0.03427498078654079,
+    "5": 0.03427498078654079,
+    "10": 0.034323364207133666
+   },
+   "followerRoiAfterFees": {
+    "2": 0.013794288097698448,
+    "5": 0.013794288097698448,
+    "10": 0.01384171343075491
+   },
+   "gap2s": 0,
+   "capture2s": null,
+   "quickDumpShare": 0,
+   "trips": 1,
+   "sizeUsd": 10.170324045670087,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 1,
+   "fills2s": {
+    "n": 5,
+    "sameSide": 0,
+    "quiet": 5,
+    "medianSlots": 0
+   },
+   "crowdInflowUsd": 2708.8972734449926,
+   "leaderSellUsd": 10.5189117069283,
+   "from": "2026-11-25T13:59:12Z",
+   "to": "2026-12-02T07:15:39Z"
+  },
+  {
+   "wallet": "7c3YXAWJqsjtqB2u3piDWTQR9ZV6cc8RL9zojbryqqHh",
+   "name": "@fplix",
+   "tag": "$14K realized in 30d · 594 followers",
+   "seenOn": [],
+   "verdict": "COPYABLE",
+   "confidence": "low",
+   "realizedPnlUsd": 19311.049729139337,
+   "leaderRoi": 0.03228892528632121,
+   "followerRoi": {
+    "2": 0.03162393070424474,
+    "5": 0.03162393070424474,
+    "10": 0.03162393070424474
+   },
+   "followerRoiAfterFees": {
+    "2": 0.011195734056635986,
+    "5": 0.011195734056635986,
+    "10": 0.011195734056635986
+   },
+   "gap2s": -0.0006649945820764724,
+   "capture2s": null,
+   "quickDumpShare": 0,
+   "trips": 1,
+   "sizeUsd": 98.67509918231272,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 5,
+   "fills2s": {
+    "n": 4,
+    "sameSide": 1,
+    "quiet": 3,
+    "medianSlots": 0
+   },
+   "crowdInflowUsd": 2.9338969784334052,
+   "leaderSellUsd": 162.4481663905169,
+   "from": "2026-11-25T14:32:25Z",
+   "to": "2026-12-01T18:11:44Z"
+  },
+  {
+   "wallet": "7UtpbSJDWKYVbEAFcA4E4rdV9hdaN3Yf7QjrZ1StgCW5",
+   "name": "@CookedSayers",
+   "tag": "𝐒𝐚𝐲𝐞𝐫𝐬 · $29K realized in 30d · 996 followers",
+   "seenOn": [],
+   "verdict": "COPYABLE",
+   "confidence": "low",
+   "realizedPnlUsd": 45639.50820336506,
+   "leaderRoi": 0.03141191237042018,
+   "followerRoi": {
+    "2": 0.030116768261449378,
+    "5": 0.03266421877181047,
+    "10": 0.03160902379736519
+   },
+   "followerRoiAfterFees": {
+    "2": 0.009718416414687958,
+    "5": 0.012215422360487338,
+    "10": 0.011181122336031413
+   },
+   "gap2s": -0.0012951441089708027,
+   "capture2s": null,
+   "quickDumpShare": 0,
+   "trips": 2,
+   "sizeUsd": 959.8022908751012,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 6,
+   "fills2s": {
+    "n": 17,
+    "sameSide": 11,
+    "quiet": 4,
+    "medianSlots": 9
+   },
+   "crowdInflowUsd": 127.00334093794547,
+   "leaderSellUsd": 1707.5403396729428,
+   "from": "2026-11-25T18:41:06Z",
+   "to": "2026-12-02T00:19:19Z"
+  },
+  {
+   "wallet": "EdZGEmhMDApw5zTfYDRCjtHGhDSEGJcLnmmU3bM5SKoF",
+   "name": "@YoungCarti",
+   "tag": "YC always focused. · $0K realized in 30d · 471 followers",
+   "seenOn": [],
+   "verdict": "COPYABLE",
+   "confidence": "low",
+   "realizedPnlUsd": 52651.87717869495,
+   "leaderRoi": 0.018696725708617246,
+   "followerRoi": {
+    "2": 0.07472714545787462,
+    "5": 0.05405818698297593,
+    "10": -0.12953956703256142
+   },
+   "followerRoiAfterFees": {
+    "2": 0.05344541980524342,
+    "5": 0.033185747636778284,
+    "10": -0.14677640728934238
+   },
+   "gap2s": 0.056030419749257376,
+   "capture2s": null,
+   "quickDumpShare": 0,
+   "trips": 1,
+   "sizeUsd": 236.2812651074745,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 1,
+   "fills2s": {
+    "n": 4,
+    "sameSide": 3,
+    "quiet": 1,
+    "medianSlots": 8
+   },
+   "crowdInflowUsd": 91851.29130810677,
+   "leaderSellUsd": 240.69895111127403,
+   "from": "2026-11-25T19:25:01Z",
+   "to": "2026-12-01T23:30:07Z"
+  },
+  {
+   "wallet": "EhEnLhoCKLdptxQub2nGLWiyhdWifkzBLSzDr2sBvGY7",
+   "name": "@Giann2K",
+   "tag": "Giann · $16K realized in 30d · 2,935 followers",
+   "seenOn": [],
+   "verdict": "DECOY",
+   "confidence": "ok",
+   "realizedPnlUsd": 37435.37332902915,
+   "leaderRoi": 0.017400869054494672,
+   "followerRoi": {
+    "2": -0.012207728258519346,
+    "5": -0.03419389643701509,
+    "10": -0.04151496450569658
+   },
+   "followerRoiAfterFees": {
+    "2": -0.03176797126330133,
+    "5": -0.053318769774896024,
+    "10": -0.060494866198653074
+   },
+   "gap2s": -0.029608597313014018,
+   "capture2s": null,
+   "quickDumpShare": 0.5454545454545454,
+   "trips": 4,
+   "sizeUsd": 4345.082122684785,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 0,
+   "fills2s": {
+    "n": 19,
+    "sameSide": 16,
+    "quiet": 1,
+    "medianSlots": 8
+   },
+   "crowdInflowUsd": 78056.32815545765,
+   "leaderSellUsd": 5742.986419188895,
+   "from": "2026-11-27T21:07:52Z",
+   "to": "2026-12-02T00:12:41Z"
+  },
+  {
+   "wallet": "Bnt7mVFv3jKtJsrjBShLNQfqHUKW7EfNjYnrRUbqGrss",
+   "name": "@0xFMS",
+   "tag": "FMS · $1K realized in 30d · 1,909 followers",
+   "seenOn": [],
+   "verdict": "DECOY",
+   "confidence": "ok",
+   "realizedPnlUsd": 201775.71818172972,
+   "leaderRoi": 0.012689577698301813,
+   "followerRoi": {
+    "2": -0.07113466123565448,
+    "5": -0.08070303458357109,
+    "10": -0.07905272072861669
+   },
+   "followerRoiAfterFees": {
+    "2": -0.08952803428049283,
+    "5": -0.09890693488884661,
+    "10": -0.09728930051616902
+   },
+   "gap2s": -0.0838242389339563,
+   "capture2s": null,
+   "quickDumpShare": 0.42105263157894735,
+   "trips": 15,
+   "sizeUsd": 664.2722734990406,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 1,
+   "fills2s": {
+    "n": 38,
+    "sameSide": 16,
+    "quiet": 19,
+    "medianSlots": 7
+   },
+   "crowdInflowUsd": 2457.977656766697,
+   "leaderSellUsd": 672.7016081264344,
+   "from": "2026-11-27T02:21:54Z",
+   "to": "2026-11-30T04:38:27Z"
+  },
+  {
+   "wallet": "wwcoyMvQucHLmbbwQhuNWs4dgAB7sfKtQnTLL1SzKf5",
+   "name": "@healthysmilee",
+   "tag": "healthysmile · $24K realized in 30d · 3,165 followers",
+   "seenOn": [],
+   "verdict": "COPYABLE",
+   "confidence": "low",
+   "realizedPnlUsd": 53136.04813911491,
+   "leaderRoi": 0.010170261087924626,
+   "followerRoi": {
+    "2": 0.01002302277478706,
+    "5": 0.010451661849898652,
+    "10": 0.009661366613695321
+   },
+   "followerRoiAfterFees": {
+    "2": -0.009977433121743373,
+    "5": -0.009557281949109209,
+    "10": -0.010331927774694716
+   },
+   "gap2s": -0.0001472383131375654,
+   "capture2s": null,
+   "quickDumpShare": 0,
+   "trips": 1,
+   "sizeUsd": 45.08645722780958,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 2,
+   "fills2s": {
+    "n": 3,
+    "sameSide": 3,
+    "quiet": 0,
+    "medianSlots": 7
+   },
+   "crowdInflowUsd": 573.9365858324469,
+   "leaderSellUsd": 45.54499826934596,
+   "from": "2026-11-25T19:02:11Z",
+   "to": "2026-11-29T22:03:21Z"
+  },
+  {
+   "wallet": "FgmeuG1aAhQsNWUr9fab9pmb8n2rKSM3z8r3FgfQ8DjQ",
+   "name": "@AMGD",
+   "tag": "$0K realized in 30d · 1,381 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "low",
+   "realizedPnlUsd": 3232.9622454060163,
+   "leaderRoi": 0.008778574788786297,
+   "followerRoi": {
+    "2": 0.029516738137224774,
+    "5": 0.030264546647683188,
+    "10": 0.030264546647683188
+   },
+   "followerRoiAfterFees": {
+    "2": 0.009130268075101533,
+    "5": 0.009863268496244082,
+    "10": 0.009863268496244082
+   },
+   "gap2s": 0.020738163348438476,
+   "capture2s": null,
+   "quickDumpShare": 0,
+   "trips": 1,
+   "sizeUsd": 1.9994056866924457,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 2,
+   "fills2s": {
+    "n": 2,
+    "sameSide": 0,
+    "quiet": 2,
+    "medianSlots": 2
+   },
+   "crowdInflowUsd": 2.9025021896789576,
+   "leaderSellUsd": 32.12080757134414,
+   "from": "2026-11-25T19:20:35Z",
+   "to": "2026-12-01T20:15:38Z"
+  },
+  {
+   "wallet": "Ei1dmgYK1av31iuQHzpTx4e7vAg5nXxA9mE7x1Gr34Ao",
+   "name": "@SoftMereElk",
+   "tag": "$199K realized in 30d · 9,419 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "low",
+   "realizedPnlUsd": 120442.92793038995,
+   "leaderRoi": 0.004361426862210305,
+   "followerRoi": {
+    "2": 0.004663139737641986,
+    "5": 0.004210634388540413,
+    "10": 0.0030006199270333767
+   },
+   "followerRoiAfterFees": {
+    "2": -0.015231179861123212,
+    "5": -0.015674724708262366,
+    "10": -0.016860778487363226
+   },
+   "gap2s": 0.0003017128754316811,
+   "capture2s": null,
+   "quickDumpShare": 0,
+   "trips": 1,
+   "sizeUsd": 22.08921108924778,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 6,
+   "fills2s": {
+    "n": 3,
+    "sameSide": 3,
+    "quiet": 0,
+    "medianSlots": 20
+   },
+   "crowdInflowUsd": 505.35153445413494,
+   "leaderSellUsd": 22.18555156785746,
+   "from": "2026-11-25T21:52:08Z",
+   "to": "2026-12-02T03:47:40Z"
+  },
+  {
+   "wallet": "HGkXLtT4BXZt3oq2Db6RpR9MyuWCs9imtZuUGwnyBsvN",
+   "name": "@CFA_",
+   "tag": "CFA · $14K realized in 30d · 2,205 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "low",
+   "realizedPnlUsd": 60217.2476882606,
+   "leaderRoi": 0.002472073702720401,
+   "followerRoi": {
+    "2": 0.002486113515076438,
+    "5": 0.0024387242558407962,
+    "10": 0.0018576685092910328
+   },
+   "followerRoiAfterFees": {
+    "2": -0.017365096653538914,
+    "5": -0.017411547511601455,
+    "10": -0.017981097203764063
+   },
+   "gap2s": 0.000014039812356037018,
+   "capture2s": null,
+   "quickDumpShare": 0,
+   "trips": 1,
+   "sizeUsd": 2.7152961613397095,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 0,
+   "fills2s": {
+    "n": 4,
+    "sameSide": 2,
+    "quiet": 2,
+    "medianSlots": 8
+   },
+   "crowdInflowUsd": 756.3579999862534,
+   "leaderSellUsd": 2.722008573575255,
+   "from": "2026-11-28T23:41:31Z",
+   "to": "2026-12-01T13:45:29Z"
+  },
+  {
+   "wallet": "J9WiAZKf8JnCkHFL8fLCCXdEgdoLjLRqU2EGsDjdqYga",
+   "name": "@change",
+   "tag": "$0K realized in 30d · 367,501 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "low",
+   "realizedPnlUsd": 274874.9905103114,
+   "leaderRoi": 0.0003131056754612782,
+   "followerRoi": {
+    "2": -0.000026889921295736308,
+    "5": -0.0011530420973238087,
+    "10": -0.000682615529156605
+   },
+   "followerRoiAfterFees": {
+    "2": -0.019828337645626526,
+    "5": -0.020932189778564814,
+    "10": -0.020471078587985247
+   },
+   "gap2s": -0.0003399955967570145,
+   "capture2s": null,
+   "quickDumpShare": 1,
+   "trips": 1,
+   "sizeUsd": 3.2020036973237174,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 0,
+   "fills2s": {
+    "n": 3,
+    "sameSide": 1,
+    "quiet": 2,
+    "medianSlots": 6
+   },
+   "crowdInflowUsd": 11.61986838817656,
+   "leaderSellUsd": 3.2030062628541973,
+   "from": "2026-11-27T15:10:22Z",
+   "to": "2026-12-01T22:59:49Z"
+  },
+  {
+   "wallet": "BPjuxgARGFgBoMwJrMrhEmYat4TavCjW9wG9i3UZ1dbZ",
+   "name": "@valueandtime",
+   "tag": "Value · $4K realized in 30d · 19,656 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "low",
+   "realizedPnlUsd": 333583.5586598689,
+   "leaderRoi": 0.00017369198973282707,
+   "followerRoi": {
+    "2": 0.00010564389617373493,
+    "5": -0.000058862483036103974,
+    "10": -0.00006131361815375769
+   },
+   "followerRoiAfterFees": {
+    "2": -0.019698428260186196,
+    "5": -0.019859677087332384,
+    "10": -0.019862079685121214
+   },
+   "gap2s": -0.00006804809355909214,
+   "capture2s": null,
+   "quickDumpShare": 1,
+   "trips": 1,
+   "sizeUsd": 11.957736374042138,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 2,
+   "fills2s": {
+    "n": 2,
+    "sameSide": 0,
+    "quiet": 2,
+    "medianSlots": 1
+   },
+   "crowdInflowUsd": 46.720578338059056,
+   "leaderSellUsd": 11.959813337065645,
+   "from": "2026-11-28T22:03:11Z",
+   "to": "2026-12-02T02:19:38Z"
+  },
+  {
+   "wallet": "EXaEiYhku3ggMVK9QtxUkRXFXuAmoR2gaxPvDF5HtMAK",
+   "name": "@Starting",
+   "tag": "$2K realized in 30d · 281 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "low",
+   "realizedPnlUsd": 125278.14143441604,
+   "leaderRoi": 0.00015390073329912823,
+   "followerRoi": {
+    "2": 0.00010166161371238935,
+    "5": -0.0010293437978071696,
+    "10": -0.0010293437978071696
+   },
+   "followerRoiAfterFees": {
+    "2": -0.01970233168556912,
+    "5": -0.020810940950325985,
+    "10": -0.020810940950325985
+   },
+   "gap2s": -0.00005223911958673888,
+   "capture2s": null,
+   "quickDumpShare": 1,
+   "trips": 1,
+   "sizeUsd": 24.4316067552294,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 1,
+   "fills2s": {
+    "n": 2,
+    "sameSide": 2,
+    "quiet": 0,
+    "medianSlots": 10
+   },
+   "crowdInflowUsd": 27.57644413668965,
+   "leaderSellUsd": 24.435366797424706,
+   "from": "2026-11-27T07:36:59Z",
+   "to": "2026-12-01T15:48:12Z"
+  },
+  {
+   "wallet": "GkppTxihoHLNug82HFRyH4mC1ReECgmf2qu3UxufNM7B",
+   "name": "@eyezenhour",
+   "tag": "eye zen hour 🥶 · $2K realized in 30d · 15,413 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "low",
+   "realizedPnlUsd": 25628.433179959622,
+   "leaderRoi": -0.004493567136386489,
+   "followerRoi": {
+    "2": -0.004752779692376863,
+    "5": -0.009651240685724538,
+    "10": -0.004632531298863429
+   },
+   "followerRoiAfterFees": {
+    "2": -0.024460645441042872,
+    "5": -0.02926210720679956,
+    "10": -0.024342778203836568
+   },
+   "gap2s": -0.0002592125559903735,
+   "capture2s": null,
+   "quickDumpShare": 0,
+   "trips": 1,
+   "sizeUsd": 315.9717621019372,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 3,
+   "fills2s": {
+    "n": 5,
+    "sameSide": 4,
+    "quiet": 1,
+    "medianSlots": 8
+   },
+   "crowdInflowUsd": 6274.249759690731,
+   "leaderSellUsd": 314.55192177572974,
+   "from": "2026-11-26T19:13:01Z",
+   "to": "2026-12-02T03:25:29Z"
+  },
+  {
+   "wallet": "5NCW48pyffaU2bjGULYjLcGsgRB3WwgC1Pr1xtNjykeJ",
+   "name": "@WagyuA5inu",
+   "tag": "$12K realized in 30d · 216 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 12272.825041366617,
+   "leaderRoi": -0.005174248997887543,
+   "followerRoi": {
+    "2": -0.01852132975364429,
+    "5": -0.02509489748832583,
+    "10": 0.007213558904437312
+   },
+   "followerRoiAfterFees": {
+    "2": -0.03795655094664152,
+    "5": -0.04439994902321065,
+    "10": -0.012731264044165469
+   },
+   "gap2s": -0.013347080755756746,
+   "capture2s": null,
+   "quickDumpShare": 0.18181818181818182,
+   "trips": 6,
+   "sizeUsd": 804.3917228854718,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 2,
+   "fills2s": {
+    "n": 21,
+    "sameSide": 8,
+    "quiet": 12,
+    "medianSlots": 2
+   },
+   "crowdInflowUsd": 2460.5800233785044,
+   "leaderSellUsd": 820.0590843928883,
+   "from": "2026-11-25T11:40:18Z",
+   "to": "2026-12-01T10:24:09Z"
+  },
+  {
+   "wallet": "CrvMqFndK6En7DiWvdnCdrt3A4ZJfBwMH3Y9URBRkCjm",
+   "name": "@CrypticJavi",
+   "tag": "$26K realized in 30d · 16,303 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 264373.70227015583,
+   "leaderRoi": -0.0136310998297422,
+   "followerRoi": {
+    "2": -0.015322176013742972,
+    "5": -0.015596786004573149,
+    "10": -0.015683248598791444
+   },
+   "followerRoiAfterFees": {
+    "2": -0.03482074678574798,
+    "5": -0.035089918954977595,
+    "10": -0.035174669418617244
+   },
+   "gap2s": -0.0016910761840007726,
+   "capture2s": null,
+   "quickDumpShare": 0.6666666666666666,
+   "trips": 3,
+   "sizeUsd": 72.88140957081792,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 2,
+   "fills2s": {
+    "n": 7,
+    "sameSide": 1,
+    "quiet": 6,
+    "medianSlots": 0
+   },
+   "crowdInflowUsd": 427.9701795520468,
+   "leaderSellUsd": 94.26922613307035,
+   "from": "2026-11-26T05:20:09Z",
+   "to": "2026-12-01T23:50:20Z"
+  },
+  {
+   "wallet": "FRT8YuLJ9q8PPX2o4RUiJ9hWL427hNmMJ2M6JdgGgzwK",
+   "name": "@bigwarzeth",
+   "tag": "BIGWARZ · $32K realized in 30d · 50,778 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 297409.3485342508,
+   "leaderRoi": -0.013959047407880232,
+   "followerRoi": {
+    "2": -0.21337142145473398,
+    "5": -0.20096476432159094,
+    "10": -0.21337922688551025
+   },
+   "followerRoiAfterFees": {
+    "2": -0.22894822499028378,
+    "5": -0.2167872442360148,
+    "10": -0.22895587585807442
+   },
+   "gap2s": -0.19941237404685375,
+   "capture2s": null,
+   "quickDumpShare": 0.2903225806451613,
+   "trips": 15,
+   "sizeUsd": 8052.623268646834,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 11,
+   "fills2s": {
+    "n": 89,
+    "sameSide": 78,
+    "quiet": 9,
+    "medianSlots": 10
+   },
+   "crowdInflowUsd": 102792.53126581477,
+   "leaderSellUsd": 11344.500570907336,
+   "from": "2026-11-25T12:44:09Z",
+   "to": "2026-12-02T00:17:45Z"
+  },
+  {
+   "wallet": "7zyowp3jJHuVTm5VBkht21EgZHmbFTZR3edTAeqcy8Da",
+   "name": "@tontheneko",
+   "tag": "ton · $2K realized in 30d · 11,660 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 552092.811619182,
+   "leaderRoi": -0.025127392814257465,
+   "followerRoi": {
+    "2": -0.03809704737311559,
+    "5": -0.046267196581643244,
+    "10": -0.05945895211403818
+   },
+   "followerRoiAfterFees": {
+    "2": -0.05714463059345021,
+    "5": -0.06515299466913527,
+    "10": -0.07808352731970081
+   },
+   "gap2s": -0.012969654558858124,
+   "capture2s": null,
+   "quickDumpShare": 0.06451612903225806,
+   "trips": 15,
+   "sizeUsd": 12625.7573917831,
+   "tripsBusyExcluded": 2,
+   "positionsStillOpen": 12,
+   "fills2s": {
+    "n": 70,
+    "sameSide": 64,
+    "quiet": 4,
+    "medianSlots": 10
+   },
+   "crowdInflowUsd": 267343.76977878786,
+   "leaderSellUsd": 17051.787371004204,
+   "from": "2026-11-29T16:12:50Z",
+   "to": "2026-12-02T01:19:55Z"
+  },
+  {
+   "wallet": "HRTrN6ebeR5AoCXuQwcMRDtEczri6QQDUoJ8qj756YJf",
+   "name": "@Kyr0hh",
+   "tag": "$0K realized in 30d · 1,512 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "low",
+   "realizedPnlUsd": 120957.08188450798,
+   "leaderRoi": -0.03031553924514674,
+   "followerRoi": {
+    "2": -0.03471508519593658,
+    "5": -0.036753396744384936,
+    "10": -0.025419438441563802
+   },
+   "followerRoiAfterFees": {
+    "2": -0.05382963796433393,
+    "5": -0.0558275869078626,
+    "10": -0.04471806342291884
+   },
+   "gap2s": -0.0043995459507898405,
+   "capture2s": null,
+   "quickDumpShare": 0,
+   "trips": 2,
+   "sizeUsd": 1405.7890740859195,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 1,
+   "fills2s": {
+    "n": 9,
+    "sameSide": 9,
+    "quiet": 0,
+    "medianSlots": 9
+   },
+   "crowdInflowUsd": 11360.508590015435,
+   "leaderSellUsd": 1430.5817640349715,
+   "from": "2026-11-30T07:52:20Z",
+   "to": "2026-12-02T02:38:04Z"
+  },
+  {
+   "wallet": "Beqv6dzTcjV2eodo8RRXCiCcnSYrS1vkQKhfqwHXqeit",
+   "name": "@pointfarmcap",
+   "tag": "point farm capital · $117K realized in 30d · 574,649 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 2070937.3644756854,
+   "leaderRoi": -0.030328748068022104,
+   "followerRoi": {
+    "2": -0.030041711088265033,
+    "5": -0.030471227342391494,
+    "10": -0.030008999759762123
+   },
+   "followerRoiAfterFees": {
+    "2": -0.049248805918200356,
+    "5": -0.049669816899967856,
+    "10": -0.0492167423387766
+   },
+   "gap2s": 0.00028703697975707154,
+   "capture2s": null,
+   "quickDumpShare": 0.14285714285714285,
+   "trips": 3,
+   "sizeUsd": 3094.536358330581,
+   "tripsBusyExcluded": 1,
+   "positionsStillOpen": 6,
+   "fills2s": {
+    "n": 14,
+    "sameSide": 6,
+    "quiet": 8,
+    "medianSlots": 1
+   },
+   "crowdInflowUsd": 19978.936933661367,
+   "leaderSellUsd": 3565.8563517158623,
+   "from": "2026-11-26T23:15:01Z",
+   "to": "2026-12-02T03:34:04Z"
+  },
+  {
+   "wallet": "5S8izhtVDvrr25hHWWnrhQNDBJscmUhXfH1K2xUSMF6G",
+   "name": "@its_phobia",
+   "tag": "Phobia · $1K realized in 30d · 2,725 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 231368.36627772608,
+   "leaderRoi": -0.03233070770907076,
+   "followerRoi": {
+    "2": -0.057444531541610666,
+    "5": -0.03463960578467118,
+    "10": -0.06064483279874511
+   },
+   "followerRoiAfterFees": {
+    "2": -0.07610899626355916,
+    "5": -0.05375565319487552,
+    "10": -0.0792459252185721
+   },
+   "gap2s": -0.025113823832539905,
+   "capture2s": null,
+   "quickDumpShare": 0.15384615384615385,
+   "trips": 7,
+   "sizeUsd": 1554.5423937807411,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 6,
+   "fills2s": {
+    "n": 24,
+    "sameSide": 12,
+    "quiet": 7,
+    "medianSlots": 8
+   },
+   "crowdInflowUsd": 4283.172563705875,
+   "leaderSellUsd": 2737.919238721625,
+   "from": "2026-11-25T21:39:08Z",
+   "to": "2026-12-01T22:34:53Z"
+  },
+  {
+   "wallet": "2egjBpxdEHygAxQGUvZByPJ8cjWgppxGhTKZdDxG3kaG",
+   "name": "@Jebbas",
+   "tag": "$22K realized in 30d · 5,589 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 476970.3051162719,
+   "leaderRoi": -0.04399803143429848,
+   "followerRoi": {
+    "2": -0.051567912553798,
+    "5": -0.031861960199909944,
+    "10": -0.020027924369998562
+   },
+   "followerRoiAfterFees": {
+    "2": -0.07034874596857421,
+    "5": -0.05103301049298081,
+    "10": -0.03943331200623634
+   },
+   "gap2s": -0.007569881119499522,
+   "capture2s": null,
+   "quickDumpShare": 0.23076923076923078,
+   "trips": 15,
+   "sizeUsd": 3973.5707267274806,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 16,
+   "fills2s": {
+    "n": 82,
+    "sameSide": 64,
+    "quiet": 15,
+    "medianSlots": 9
+   },
+   "crowdInflowUsd": 200775.05120051836,
+   "leaderSellUsd": 4038.7500935411535,
+   "from": "2026-11-25T17:14:00Z",
+   "to": "2026-12-02T06:06:15Z"
+  },
+  {
+   "wallet": "CjcQxhrq8vgWrt4nKavSfv4t5gQKA6F1SSxvwAeEygbS",
+   "name": "@WatermelonDaddy",
+   "tag": "Gho$t Rid€r · $8K realized in 30d · 1,726 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 20473.370923364862,
+   "leaderRoi": -0.044026355299058184,
+   "followerRoi": {
+    "2": -0.05700332647838813,
+    "5": -0.05833807335506058,
+    "10": -0.0673843293808507
+   },
+   "followerRoiAfterFees": {
+    "2": -0.07567652793426172,
+    "5": -0.07698484417971274,
+    "10": -0.08585196642281412
+   },
+   "gap2s": -0.012976971179329944,
+   "capture2s": null,
+   "quickDumpShare": 0.4,
+   "trips": 5,
+   "sizeUsd": 1293.1601895001345,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 1,
+   "fills2s": {
+    "n": 13,
+    "sameSide": 8,
+    "quiet": 5,
+    "medianSlots": 7
+   },
+   "crowdInflowUsd": 1525.3398491804849,
+   "leaderSellUsd": 1237.3639968654322,
+   "from": "2026-11-26T02:39:15Z",
+   "to": "2026-12-02T02:49:23Z"
+  },
+  {
+   "wallet": "GgDAijkjPdaXNdiPQyqKZuTDE6DeTXSYxrfvCjBorZst",
+   "name": "@hihi33",
+   "tag": "$23K realized in 30d · 16,162 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "low",
+   "realizedPnlUsd": 316686.69642331376,
+   "leaderRoi": -0.05834343830210664,
+   "followerRoi": {
+    "2": -0.3454640127267731,
+    "5": -0.3513010533523563,
+    "10": -0.36700835084278505
+   },
+   "followerRoiAfterFees": {
+    "2": -0.35842512138564897,
+    "5": -0.3641465770483493,
+    "10": -0.37954283894490803
+   },
+   "gap2s": -0.28712057442466643,
+   "capture2s": null,
+   "quickDumpShare": 0,
+   "trips": 2,
+   "sizeUsd": 903.2055326863874,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 0,
+   "fills2s": {
+    "n": 4,
+    "sameSide": 4,
+    "quiet": 0,
+    "medianSlots": 13
+   },
+   "crowdInflowUsd": 709.8458451648465,
+   "leaderSellUsd": 850.5094164159779,
+   "from": "2026-11-26T12:20:42Z",
+   "to": "2026-12-01T14:05:14Z"
+  },
+  {
+   "wallet": "2YZ56B6bH1oqUgpEZvWiakkdSVt27n3hLtP5VFfNUKeG",
+   "name": "@xbox360npc",
+   "tag": "xbox · $70K realized in 30d · 3,719 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 155813.62607868985,
+   "leaderRoi": -0.0592388946948037,
+   "followerRoi": {
+    "2": -0.09120717488932939,
+    "5": -0.09688163299335029,
+    "10": -0.09918462290928631
+   },
+   "followerRoiAfterFees": {
+    "2": -0.10920307241627347,
+    "5": -0.11476516501328393,
+    "10": -0.11702255116850835
+   },
+   "gap2s": -0.03196828019452569,
+   "capture2s": null,
+   "quickDumpShare": 0.1,
+   "trips": 7,
+   "sizeUsd": 1075.7347823331486,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 1,
+   "fills2s": {
+    "n": 23,
+    "sameSide": 19,
+    "quiet": 3,
+    "medianSlots": 10
+   },
+   "crowdInflowUsd": 19212.39777979039,
+   "leaderSellUsd": 2727.9766497341443,
+   "from": "2026-11-25T14:52:53Z",
+   "to": "2026-11-29T18:25:48Z"
+  },
+  {
+   "wallet": "Hy9nGD51dgCterYWBetfrEnBxd5uqueYxpxyEZxVYemE",
+   "name": "@Keraunos",
+   "tag": "$2K realized in 30d · 5,235 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 401390.184000297,
+   "leaderRoi": -0.06083461016469971,
+   "followerRoi": {
+    "2": -0.198196477904099,
+    "5": -0.16883714088318025,
+    "10": -0.14863937306178465
+   },
+   "followerRoiAfterFees": {
+    "2": -0.21407377537134464,
+    "5": -0.18529581136074103,
+    "10": -0.16549799933778886
+   },
+   "gap2s": -0.1373618677393993,
+   "capture2s": null,
+   "quickDumpShare": 0.3888888888888889,
+   "trips": 15,
+   "sizeUsd": 6782.810435379361,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 7,
+   "fills2s": {
+    "n": 38,
+    "sameSide": 31,
+    "quiet": 5,
+    "medianSlots": 11
+   },
+   "crowdInflowUsd": 42858.741350249154,
+   "leaderSellUsd": 6786.046297405451,
+   "from": "2026-11-25T16:39:18Z",
+   "to": "2026-12-02T06:06:28Z"
+  },
+  {
+   "wallet": "EzKDs32Qd396gg48HZKGibvfAdS27KTmcCfdEp6euSLt",
+   "name": "@prevaile",
+   "tag": "$56K realized in 30d · 8,862 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 920587.2982450179,
+   "leaderRoi": -0.06791020869030573,
+   "followerRoi": {
+    "2": -0.09579670040251431,
+    "5": -0.09965801986900935,
+    "10": -0.09363945197182633
+   },
+   "followerRoiAfterFees": {
+    "2": -0.1137017162361279,
+    "5": -0.11748657393100892,
+    "10": -0.11158718559614678
+   },
+   "gap2s": -0.027886491712208583,
+   "capture2s": null,
+   "quickDumpShare": 0.3409090909090909,
+   "trips": 15,
+   "sizeUsd": 20601.023589869576,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 28,
+   "fills2s": {
+    "n": 113,
+    "sameSide": 97,
+    "quiet": 12,
+    "medianSlots": 9
+   },
+   "crowdInflowUsd": 243316.55973952138,
+   "leaderSellUsd": 26749.958661809203,
+   "from": "2026-11-28T17:37:38Z",
+   "to": "2026-12-02T02:24:35Z"
+  },
+  {
+   "wallet": "JDFDma1TMb1tWNFY1pruwCsHBybMdzwxveythZB2dcaG",
+   "name": "@loganlim_x",
+   "tag": "Logan Lim · $21K realized in 30d · 132,308 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 604267.9103005789,
+   "leaderRoi": -0.0712208257067718,
+   "followerRoi": {
+    "2": -0.22420798218401894,
+    "5": -0.22450919325295737,
+    "10": -0.18790211604247653
+   },
+   "followerRoiAfterFees": {
+    "2": -0.2395702003585929,
+    "5": -0.23986544685190858,
+    "10": -0.20398326225945707
+   },
+   "gap2s": -0.15298715647724714,
+   "capture2s": null,
+   "quickDumpShare": 0.42105263157894735,
+   "trips": 15,
+   "sizeUsd": 7360.499225513298,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 15,
+   "fills2s": {
+    "n": 53,
+    "sameSide": 48,
+    "quiet": 4,
+    "medianSlots": 8
+   },
+   "crowdInflowUsd": 66124.86837553524,
+   "leaderSellUsd": 8739.577219609437,
+   "from": "2026-11-25T08:40:45Z",
+   "to": "2026-11-30T16:42:44Z"
+  },
+  {
+   "wallet": "Di1qh14j2uZzNY6HcPCGd1tLLbBZmfimvMUUBMQ4sbTj",
+   "name": "@SaulBadman",
+   "tag": "saul · $30K realized in 30d · 692 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 33485.040107997826,
+   "leaderRoi": -0.08698850473606357,
+   "followerRoi": {
+    "2": -0.08929718141991572,
+    "5": -0.10478546290632462,
+    "10": -0.12085408048043278
+   },
+   "followerRoiAfterFees": {
+    "2": -0.10733090059971928,
+    "5": -0.12251248344283316,
+    "10": -0.13826291056992934
+   },
+   "gap2s": -0.002308676683852151,
+   "capture2s": null,
+   "quickDumpShare": 0.07142857142857142,
+   "trips": 7,
+   "sizeUsd": 2107.4690277050513,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 4,
+   "fills2s": {
+    "n": 44,
+    "sameSide": 34,
+    "quiet": 6,
+    "medianSlots": 10
+   },
+   "crowdInflowUsd": 30563.047789554377,
+   "leaderSellUsd": 2097.125675275049,
+   "from": "2026-11-25T08:59:58Z",
+   "to": "2026-11-30T12:08:28Z"
+  },
+  {
+   "wallet": "G2ifD7CHfurNdFcUj5hqerKdAtU9f79xZnbNEmMaihgs",
+   "name": "@NinjaTradeCr",
+   "tag": "Ninja Trade · $10K realized in 30d · 4,622 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 116704.04586093748,
+   "leaderRoi": -0.09020161857829545,
+   "followerRoi": {
+    "2": -0.29185730913245467,
+    "5": -0.30586304219983507,
+    "10": -0.3133239724430461
+   },
+   "followerRoiAfterFees": {
+    "2": -0.3058799366743862,
+    "5": -0.31960832849290743,
+    "10": -0.32692151754318355
+   },
+   "gap2s": -0.20165569055415922,
+   "capture2s": null,
+   "quickDumpShare": 0.125,
+   "trips": 15,
+   "sizeUsd": 2567.1923554536024,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 15,
+   "fills2s": {
+    "n": 37,
+    "sameSide": 31,
+    "quiet": 5,
+    "medianSlots": 9
+   },
+   "crowdInflowUsd": 15866.554740417268,
+   "leaderSellUsd": 3251.769282785317,
+   "from": "2026-11-25T09:06:36Z",
+   "to": "2026-12-01T16:31:01Z"
+  },
+  {
+   "wallet": "GD9A7ihU5wMNb2HstTNza5qYSzah5uoBpg9Qmp2huiB6",
+   "name": "@abbcdefg",
+   "tag": "$0K realized in 30d · 1,402 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 33477.02864181246,
+   "leaderRoi": -0.0976390330064495,
+   "followerRoi": {
+    "2": -0.09576046484905198,
+    "5": -0.09539845635624777,
+    "10": -0.09478693769144642
+   },
+   "followerRoiAfterFees": {
+    "2": -0.11366619821837776,
+    "5": -0.11331135821057947,
+    "10": -0.11271194882626934
+   },
+   "gap2s": 0.0018785681573975088,
+   "capture2s": null,
+   "quickDumpShare": 0.06,
+   "trips": 15,
+   "sizeUsd": 4650.832212978862,
+   "tripsBusyExcluded": 1,
+   "positionsStillOpen": 8,
+   "fills2s": {
+    "n": 87,
+    "sameSide": 13,
+    "quiet": 59,
+    "medianSlots": 0
+   },
+   "crowdInflowUsd": 7656.332752746281,
+   "leaderSellUsd": 14457.368668355137,
+   "from": "2026-11-25T08:11:34Z",
+   "to": "2026-12-02T00:42:48Z"
+  },
+  {
+   "wallet": "2d52oi2TpKNQ8yb2a7iQwWtPgPsmdjdy61KFxaii2hXj",
+   "name": "@michael67",
+   "tag": "$21K realized in 30d · 369 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 42825.75220772769,
+   "leaderRoi": -0.0997086681792756,
+   "followerRoi": {
+    "2": -0.09447711721961738,
+    "5": -0.09515458946501887,
+    "10": -0.09348054843889564
+   },
+   "followerRoiAfterFees": {
+    "2": -0.11240826341328847,
+    "5": -0.11307232036670167,
+    "10": -0.1114314286678284
+   },
+   "gap2s": 0.0052315509596582155,
+   "capture2s": null,
+   "quickDumpShare": 0.06666666666666667,
+   "trips": 5,
+   "sizeUsd": 11464.786758402935,
+   "tripsBusyExcluded": 2,
+   "positionsStillOpen": 2,
+   "fills2s": {
+    "n": 44,
+    "sameSide": 7,
+    "quiet": 28,
+    "medianSlots": 1
+   },
+   "crowdInflowUsd": 906.1528500964238,
+   "leaderSellUsd": 17586.804892766526,
+   "from": "2026-11-25T14:37:27Z",
+   "to": "2026-12-02T04:11:49Z"
+  },
+  {
+   "wallet": "FS6zZg5zHTfwhwdqWBx7tmhZFmVnU8fAu9TYBFYoMGBg",
+   "name": "@Samisa_btc",
+   "tag": "samisa · $3K realized in 30d · 36,280 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 76949.98899081055,
+   "leaderRoi": -0.11242159221828807,
+   "followerRoi": {
+    "2": -0.1817632840583986,
+    "5": -0.17661638261820978,
+    "10": -0.1734130890879645
+   },
+   "followerRoiAfterFees": {
+    "2": -0.1979659913047671,
+    "5": -0.19292100870497786,
+    "10": -0.18978114672978674
+   },
+   "gap2s": -0.06934169184011052,
+   "capture2s": null,
+   "quickDumpShare": 0.16666666666666666,
+   "trips": 6,
+   "sizeUsd": 1785.640792787075,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 4,
+   "fills2s": {
+    "n": 19,
+    "sameSide": 10,
+    "quiet": 7,
+    "medianSlots": 7
+   },
+   "crowdInflowUsd": 44381.69450328922,
+   "leaderSellUsd": 1584.896211732026,
+   "from": "2026-11-25T16:27:06Z",
+   "to": "2026-12-01T21:47:07Z"
+  },
+  {
+   "wallet": "CsHwxY4VXGiRoDy3pQAFVzAcvTNxEzCoCGATiNCx7oE5",
+   "name": "@wells215",
+   "tag": "$11K realized in 30d · 892 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "low",
+   "realizedPnlUsd": 61018.401943610465,
+   "leaderRoi": -0.11398340118344374,
+   "followerRoi": {
+    "2": -0.1355804917952279,
+    "5": -0.12264597241104092,
+    "10": -0.10949542298295878
+   },
+   "followerRoiAfterFees": {
+    "2": -0.15269770977948083,
+    "5": -0.1400193194920104,
+    "10": -0.12712917698329618
+   },
+   "gap2s": -0.021597090611784164,
+   "capture2s": null,
+   "quickDumpShare": 0,
+   "trips": 1,
+   "sizeUsd": 3460.462471837837,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 1,
+   "fills2s": {
+    "n": 3,
+    "sameSide": 2,
+    "quiet": 1,
+    "medianSlots": 7
+   },
+   "crowdInflowUsd": 2410.719770804137,
+   "leaderSellUsd": 4702.054728961979,
+   "from": "2026-11-30T00:53:34Z",
+   "to": "2026-12-02T02:52:46Z"
+  },
+  {
+   "wallet": "DEeeL1KbNNBvJo8yMmsR3dThPZRqCDRj4cq3RxdFj5PL",
+   "name": "@Cryptofcompany",
+   "tag": "Crypto Of Bank · $10K realized in 30d · 160 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 32587.45917077508,
+   "leaderRoi": -0.11772215007395148,
+   "followerRoi": {
+    "2": -0.12510122452855088,
+    "5": -0.14265005134291775,
+    "10": -0.11611901854855233
+   },
+   "followerRoiAfterFees": {
+    "2": -0.14242595275570857,
+    "5": -0.15962727804899846,
+    "10": -0.13362161224066027
+   },
+   "gap2s": -0.007379074454599399,
+   "capture2s": null,
+   "quickDumpShare": 0.38461538461538464,
+   "trips": 8,
+   "sizeUsd": 3220.7152612663267,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 4,
+   "fills2s": {
+    "n": 28,
+    "sameSide": 19,
+    "quiet": 5,
+    "medianSlots": 10
+   },
+   "crowdInflowUsd": 6897.787711047361,
+   "leaderSellUsd": 3920.9484855586493,
+   "from": "2026-11-25T22:10:21Z",
+   "to": "2026-12-01T17:51:19Z"
+  },
+  {
+   "wallet": "6sEjKGnzcDXZeTa1eHZf59HRZ5E3vNy8xbQhSSA6M7mL",
+   "name": "@sahrawi7",
+   "tag": "sahrawi · $19K realized in 30d · 2,008 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 136091.42395820562,
+   "leaderRoi": -0.13458108603167995,
+   "followerRoi": {
+    "2": -0.21589462280438132,
+    "5": -0.1895598806242168,
+    "10": -0.19393918930506127
+   },
+   "followerRoiAfterFees": {
+    "2": -0.23142146195676983,
+    "5": -0.20560819981977674,
+    "10": -0.2099007895168421
+   },
+   "gap2s": -0.08131353677270137,
+   "capture2s": null,
+   "quickDumpShare": 0.3333333333333333,
+   "trips": 5,
+   "sizeUsd": 1276.621362722655,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 7,
+   "fills2s": {
+    "n": 14,
+    "sameSide": 9,
+    "quiet": 3,
+    "medianSlots": 17
+   },
+   "crowdInflowUsd": 9919.035092410662,
+   "leaderSellUsd": 1371.0098885939624,
+   "from": "2026-11-25T08:15:10Z",
+   "to": "2026-12-01T21:12:48Z"
+  },
+  {
+   "wallet": "8xL8S7P4QLdTGRquHas8NP5EVjp2qUGbmSgrkh97mvmq",
+   "name": "@0xAvast",
+   "tag": "Avast · $34K realized in 30d · 378,179 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "low",
+   "realizedPnlUsd": 129381.17782794662,
+   "leaderRoi": -0.13680650599266664,
+   "followerRoi": {
+    "2": -0.2528551200650372,
+    "5": -0.2591176759537639,
+    "10": -0.267662753747277
+   },
+   "followerRoiAfterFees": {
+    "2": -0.2676500681825612,
+    "5": -0.2737886130635905,
+    "10": -0.2821644813958458
+   },
+   "gap2s": -0.11604861407237055,
+   "capture2s": null,
+   "quickDumpShare": 0,
+   "trips": 2,
+   "sizeUsd": 1334.6884865315599,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 3,
+   "fills2s": {
+    "n": 7,
+    "sameSide": 7,
+    "quiet": 0,
+    "medianSlots": 10
+   },
+   "crowdInflowUsd": 7716.030695427446,
+   "leaderSellUsd": 1332.969009270551,
+   "from": "2026-11-26T01:06:11Z",
+   "to": "2026-12-01T16:22:15Z"
+  },
+  {
+   "wallet": "9xoW7tmArozmTicuWeQybc9XyYHot8efMECgCDDZAPyF",
+   "name": "@EarlyBurry",
+   "tag": "Burry · $1K realized in 30d · 18,428 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 201144.84065012098,
+   "leaderRoi": -0.14444341602993804,
+   "followerRoi": {
+    "2": -0.26222340285359436,
+    "5": -0.25768669623236007,
+    "10": -0.24674728486540987
+   },
+   "followerRoiAfterFees": {
+    "2": -0.2768328404208499,
+    "5": -0.2723859695742935,
+    "10": -0.26166318021460966
+   },
+   "gap2s": -0.11777998682365631,
+   "capture2s": null,
+   "quickDumpShare": 0.22727272727272727,
+   "trips": 15,
+   "sizeUsd": 2971.2000465571364,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 1,
+   "fills2s": {
+    "n": 82,
+    "sameSide": 74,
+    "quiet": 2,
+    "medianSlots": 10
+   },
+   "crowdInflowUsd": 70881.5732952417,
+   "leaderSellUsd": 2542.0297621241125,
+   "from": "2026-11-25T15:49:00Z",
+   "to": "2026-12-02T04:50:43Z"
+  },
+  {
+   "wallet": "FfztZq1outrYfyYbKw5P4LGo4xUc4XYEdf7o91UdS7qu",
+   "name": "@0xsneakky",
+   "tag": "Sneaky · $0K realized in 30d · 49,043 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 1067981.4266605622,
+   "leaderRoi": -0.15857242314745756,
+   "followerRoi": {
+    "2": -0.2279534488599375,
+    "5": -0.24044852464713418,
+    "10": -0.23437993571166715
+   },
+   "followerRoiAfterFees": {
+    "2": -0.24324149937756245,
+    "5": -0.2554891479214486,
+    "10": -0.24954072906391167
+   },
+   "gap2s": -0.06938102571247995,
+   "capture2s": null,
+   "quickDumpShare": 0.14285714285714285,
+   "trips": 15,
+   "sizeUsd": 13103.65669468329,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 18,
+   "fills2s": {
+    "n": 64,
+    "sameSide": 53,
+    "quiet": 8,
+    "medianSlots": 9
+   },
+   "crowdInflowUsd": 151379.67092926177,
+   "leaderSellUsd": 11687.962508497481,
+   "from": "2026-11-25T13:41:53Z",
+   "to": "2026-12-02T03:17:31Z"
+  },
+  {
+   "wallet": "SoREJz7BSYAjMjcmyU2FUhaREkBmYMKW41N2eHk5GpD",
+   "name": "@trenches_eth",
+   "tag": "trenches.eth · $39K realized in 30d · 4,908 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "low",
+   "realizedPnlUsd": 80183.05831090853,
+   "leaderRoi": -0.16014915349090764,
+   "followerRoi": {
+    "2": -0.15090138535595454,
+    "5": -0.14506322002596217,
+    "10": -0.15045346617286204
+   },
+   "followerRoiAfterFees": {
+    "2": -0.1677152193093021,
+    "5": -0.16199266121356704,
+    "10": -0.1672761698130033
+   },
+   "gap2s": 0.009247768134953094,
+   "capture2s": null,
+   "quickDumpShare": 0,
+   "trips": 2,
+   "sizeUsd": 2669.6797292086103,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 0,
+   "fills2s": {
+    "n": 20,
+    "sameSide": 14,
+    "quiet": 6,
+    "medianSlots": 9
+   },
+   "crowdInflowUsd": 11673.390390375669,
+   "leaderSellUsd": 3095.5864220425815,
+   "from": "2026-11-29T03:37:58Z",
+   "to": "2026-12-01T20:00:43Z"
+  },
+  {
+   "wallet": "DxM1hfY8FQ8dNGrucuJzhJcF8KRbjk8WBwrgKvQ9spPv",
+   "name": "@ResellCalendar",
+   "tag": "RC · $18K realized in 30d · 119,832 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 484381.7527733869,
+   "leaderRoi": -0.1724912130837234,
+   "followerRoi": {
+    "2": -0.21691557270027506,
+    "5": -0.22499735486067507,
+    "10": -0.22319051690104197
+   },
+   "followerRoiAfterFees": {
+    "2": -0.23242219502304196,
+    "5": -0.24034394189313701,
+    "10": -0.2385728829030016
+   },
+   "gap2s": -0.04442435961655167,
+   "capture2s": null,
+   "quickDumpShare": 0.3333333333333333,
+   "trips": 4,
+   "sizeUsd": 5999.757566975669,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 0,
+   "fills2s": {
+    "n": 11,
+    "sameSide": 11,
+    "quiet": 0,
+    "medianSlots": 9
+   },
+   "crowdInflowUsd": 44544.935750832905,
+   "leaderSellUsd": 5766.005720235545,
+   "from": "2026-11-26T23:37:58Z",
+   "to": "2026-12-02T03:37:41Z"
+  },
+  {
+   "wallet": "H11BgsE5NTW4bJhTyCSvFZ5KJcf3yadGUofH8vSiCRHi",
+   "name": "@mowtari",
+   "tag": "Mow · $21K realized in 30d · 2,138 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 64676.52745127499,
+   "leaderRoi": -0.1812521033164025,
+   "followerRoi": {
+    "2": -0.19511532141197396,
+    "5": -0.19465736011413992,
+    "10": -0.19999059460151414
+   },
+   "followerRoiAfterFees": {
+    "2": -0.21105363187906345,
+    "5": -0.21060473912178068,
+    "10": -0.21583236500544445
+   },
+   "gap2s": -0.01386321809557145,
+   "capture2s": null,
+   "quickDumpShare": 0.2857142857142857,
+   "trips": 7,
+   "sizeUsd": 2613.7289649469003,
+   "tripsBusyExcluded": 3,
+   "positionsStillOpen": 3,
+   "fills2s": {
+    "n": 70,
+    "sameSide": 46,
+    "quiet": 22,
+    "medianSlots": 8
+   },
+   "crowdInflowUsd": 96400.84165820804,
+   "leaderSellUsd": 3040.747685801037,
+   "from": "2026-11-25T12:15:01Z",
+   "to": "2026-12-02T02:00:04Z"
+  },
+  {
+   "wallet": "6YRrTsawrWmurMRkAHFREgVz1XyEAbp9QE6SNDNAGzE1",
+   "name": "@plaque",
+   "tag": "sayso · $6K realized in 30d · 1,832 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 563638.0688169015,
+   "leaderRoi": -0.19427182637694607,
+   "followerRoi": {
+    "2": -0.20222483958197024,
+    "5": -0.2679023281291625,
+    "10": -0.262082310719129
+   },
+   "followerRoiAfterFees": {
+    "2": -0.21802236751103987,
+    "5": -0.2823993117305653,
+    "10": -0.27669454219003764
+   },
+   "gap2s": -0.007953013205024173,
+   "capture2s": null,
+   "quickDumpShare": 0.6666666666666666,
+   "trips": 15,
+   "sizeUsd": 6196.289044603854,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 13,
+   "fills2s": {
+    "n": 44,
+    "sameSide": 36,
+    "quiet": 7,
+    "medianSlots": 8
+   },
+   "crowdInflowUsd": 859071.4261014631,
+   "leaderSellUsd": 6113.570832496747,
+   "from": "2026-11-25T15:07:14Z",
+   "to": "2026-12-02T04:49:03Z"
+  },
+  {
+   "wallet": "G38FKWiXpHTftkZGSAT82HvrLzjrXZhKRKSLfWue2AQL",
+   "name": "@KWA_",
+   "tag": "KWA · $0K realized in 30d · 1,011 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "low",
+   "realizedPnlUsd": 5767.513610736907,
+   "leaderRoi": -0.21145579265903125,
+   "followerRoi": {
+    "2": -0.21457650749765889,
+    "5": -0.22397513875410568,
+    "10": -0.2316160964207351
+   },
+   "followerRoiAfterFees": {
+    "2": -0.23012944794324985,
+    "5": -0.23934196768966798,
+    "10": -0.24683161926388886
+   },
+   "gap2s": -0.003120714838627636,
+   "capture2s": null,
+   "quickDumpShare": 0,
+   "trips": 1,
+   "sizeUsd": 973.6963786346403,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 0,
+   "fills2s": {
+    "n": 3,
+    "sameSide": 2,
+    "quiet": 1,
+    "medianSlots": 8
+   },
+   "crowdInflowUsd": 4381.657939385236,
+   "leaderSellUsd": 767.802639081224,
+   "from": "2026-11-28T18:45:40Z",
+   "to": "2026-12-01T22:03:48Z"
+  },
+  {
+   "wallet": "7zs3Cda5C8XWadmFKKfuPyXpo78F5AFY6RXQ3Ec5p9k7",
+   "name": "@awtorkowski7",
+   "tag": "Polish Batman · $38K realized in 30d · 31,617 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 65549.37141736472,
+   "leaderRoi": -0.21243062951589453,
+   "followerRoi": {
+    "2": -0.2214693127510443,
+    "5": -0.21637545638600864,
+    "10": -0.21599895260240787
+   },
+   "followerRoiAfterFees": {
+    "2": -0.23688576200349898,
+    "5": -0.23189277408133524,
+    "10": -0.2315237258182019
+   },
+   "gap2s": -0.00903868323514978,
+   "capture2s": null,
+   "quickDumpShare": 0,
+   "trips": 3,
+   "sizeUsd": 715.4436575533408,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 1,
+   "fills2s": {
+    "n": 8,
+    "sameSide": 6,
+    "quiet": 1,
+    "medianSlots": 9
+   },
+   "crowdInflowUsd": 1768.8298178495056,
+   "leaderSellUsd": 563.4615109961305,
+   "from": "2026-11-30T02:20:39Z",
+   "to": "2026-12-01T17:24:56Z"
+  },
+  {
+   "wallet": "7ypsqMyhGPZNXyQKnf4UtUKeymKWofg6kTGs2uVziC6y",
+   "name": "@BasedShillBH",
+   "tag": "R28 · $34K realized in 30d · 12,038 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 83361.62117312265,
+   "leaderRoi": -0.22864276977014997,
+   "followerRoi": {
+    "2": -0.23635851915315642,
+    "5": -0.22307518208744748,
+    "10": -0.28100277254539285
+   },
+   "followerRoiAfterFees": {
+    "2": -0.25148013263527236,
+    "5": -0.23845983194710196,
+    "10": -0.2952403414058802
+   },
+   "gap2s": -0.007715749383006454,
+   "capture2s": null,
+   "quickDumpShare": 0,
+   "trips": 5,
+   "sizeUsd": 11061.780809235384,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 4,
+   "fills2s": {
+    "n": 12,
+    "sameSide": 9,
+    "quiet": 2,
+    "medianSlots": 8
+   },
+   "crowdInflowUsd": 285471.53845972306,
+   "leaderSellUsd": 8532.584606421513,
+   "from": "2026-11-25T20:10:01Z",
+   "to": "2026-12-02T04:20:55Z"
+  },
+  {
+   "wallet": "AH75Bn6QHSt5K2Ad4p1otns3JTwpSJWZTwiwKWNhmnKx",
+   "name": "@bystevenr",
+   "tag": "$2K realized in 30d · 102,387 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 434731.118578388,
+   "leaderRoi": -0.23112817344120662,
+   "followerRoi": {
+    "2": -0.3171821216241625,
+    "5": -0.32476782975188156,
+    "10": -0.33913545213428553
+   },
+   "followerRoiAfterFees": {
+    "2": -0.33070326773061487,
+    "5": -0.3381387638162008,
+    "10": -0.3522218788246958
+   },
+   "gap2s": -0.08605394818295586,
+   "capture2s": null,
+   "quickDumpShare": 0.08333333333333333,
+   "trips": 10,
+   "sizeUsd": 8639.95376903022,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 7,
+   "fills2s": {
+    "n": 43,
+    "sameSide": 33,
+    "quiet": 8,
+    "medianSlots": 10
+   },
+   "crowdInflowUsd": 93547.75125136969,
+   "leaderSellUsd": 8962.996669824448,
+   "from": "2026-11-25T18:23:54Z",
+   "to": "2026-12-02T03:39:15Z"
+  },
+  {
+   "wallet": "DNEZYWcqJs9zas47NJuYmp4zraPNAAaTk8uVUqSFzqEj",
+   "name": "@OLedsed",
+   "tag": "oled · $16K realized in 30d · 5,229 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "low",
+   "realizedPnlUsd": 85205.57592862975,
+   "leaderRoi": -0.3042151777269304,
+   "followerRoi": {
+    "2": -0.34173180296589833,
+    "5": -0.31596648023266727,
+    "10": -0.2673627097916852
+   },
+   "followerRoiAfterFees": {
+    "2": -0.3547668167685538,
+    "5": -0.3295116984458818,
+    "10": -0.2818703789047211
+   },
+   "gap2s": -0.03751662523896793,
+   "capture2s": null,
+   "quickDumpShare": 0,
+   "trips": 1,
+   "sizeUsd": 330.7519589236918,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 0,
+   "fills2s": {
+    "n": 3,
+    "sameSide": 3,
+    "quiet": 0,
+    "medianSlots": 10
+   },
+   "crowdInflowUsd": 1600.4831780140732,
+   "leaderSellUsd": 230.13219295619052,
+   "from": "2026-11-25T13:58:42Z",
+   "to": "2026-11-25T14:31:44Z"
+  },
+  {
+   "wallet": "DEDaJj62nskqReL9HY8jAdPa3WzRtAZiWpu6ohnkNr5Z",
+   "name": "@Dug7",
+   "tag": "$34K realized in 30d · 1,696 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 44146.903122434065,
+   "leaderRoi": -0.40310173661726734,
+   "followerRoi": {
+    "2": -0.40813403810398596,
+    "5": -0.39534815709174687,
+    "10": -0.40173077135810487
+   },
+   "followerRoiAfterFees": {
+    "2": -0.4198541561613328,
+    "5": -0.4073214609117123,
+    "10": -0.41357768677675655
+   },
+   "gap2s": -0.005032301486718627,
+   "capture2s": null,
+   "quickDumpShare": 0.2,
+   "trips": 5,
+   "sizeUsd": 563.2896829032921,
+   "tripsBusyExcluded": 1,
+   "positionsStillOpen": 3,
+   "fills2s": {
+    "n": 36,
+    "sameSide": 9,
+    "quiet": 26,
+    "medianSlots": 0
+   },
+   "crowdInflowUsd": 18227.88275407724,
+   "leaderSellUsd": 343.4598837861824,
+   "from": "2026-11-25T13:31:38Z",
+   "to": "2026-12-02T04:08:11Z"
+  },
+  {
+   "wallet": "4hwPamSooBr5JhxHdcEC21HoxN5HUwYR2hGucLPyZAi8",
+   "name": "@jotagezin",
+   "tag": "jg · $4K realized in 30d · 137,432 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 472640.8966735219,
+   "leaderRoi": -0.4205366104453806,
+   "followerRoi": {
+    "2": -0.49281199732511605,
+    "5": -0.48667832256316657,
+    "10": -0.4835579920829228
+   },
+   "followerRoiAfterFees": {
+    "2": -0.5028553241107574,
+    "5": -0.496843108254985,
+    "10": -0.4937845664971223
+   },
+   "gap2s": -0.07227538687973545,
+   "capture2s": null,
+   "quickDumpShare": 0.15384615384615385,
+   "trips": 9,
+   "sizeUsd": 6649.583819396974,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 6,
+   "fills2s": {
+    "n": 25,
+    "sameSide": 17,
+    "quiet": 7,
+    "medianSlots": 9
+   },
+   "crowdInflowUsd": 68733.02566795127,
+   "leaderSellUsd": 4928.4014376171235,
+   "from": "2026-11-25T18:07:22Z",
+   "to": "2026-12-01T23:06:57Z"
+  },
+  {
+   "wallet": "GGQoAEjV1Cn7YHksVgt2ofSn6yJqcayLVLEUE6mCANGN",
+   "name": "@RichardStark",
+   "tag": "YUSUKE · $5K realized in 30d · 3,637 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 122015.8092798732,
+   "leaderRoi": -0.4608979367902595,
+   "followerRoi": {
+    "2": -0.4881456185320666,
+    "5": -0.4823571877088155,
+    "10": -0.5267319328842935
+   },
+   "followerRoiAfterFees": {
+    "2": -0.49828134885816433,
+    "5": -0.4926075404274529,
+    "10": -0.5361035777776739
+   },
+   "gap2s": -0.02724768174180714,
+   "capture2s": null,
+   "quickDumpShare": 0,
+   "trips": 3,
+   "sizeUsd": 1812.7781147047435,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 7,
+   "fills2s": {
+    "n": 9,
+    "sameSide": 9,
+    "quiet": 0,
+    "medianSlots": 10
+   },
+   "crowdInflowUsd": 15064.089815580257,
+   "leaderSellUsd": 1054.361825115176,
+   "from": "2026-11-29T11:15:54Z",
+   "to": "2026-12-02T03:57:33Z"
+  },
+  {
+   "wallet": "2Lp2JUex2oSHUjsVmkpGvRf3SNXksFZbLLtjJZv6FuTY",
+   "name": "@LucaApes_",
+   "tag": "LucaApes · $2K realized in 30d · 4,375 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 126530.65856084035,
+   "leaderRoi": -0.4677537699928813,
+   "followerRoi": {
+    "2": -0.5468670587786805,
+    "5": -0.5488811244552396,
+    "10": -0.5465827367220004
+   },
+   "followerRoiAfterFees": {
+    "2": -0.5558399883078156,
+    "5": -0.5578141714957299,
+    "10": -0.5555612963908718
+   },
+   "gap2s": -0.07911328878579915,
+   "capture2s": null,
+   "quickDumpShare": 0,
+   "trips": 4,
+   "sizeUsd": 1298.6237786584575,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 2,
+   "fills2s": {
+    "n": 17,
+    "sameSide": 5,
+    "quiet": 10,
+    "medianSlots": 4
+   },
+   "crowdInflowUsd": 2769.4886946732886,
+   "leaderSellUsd": 755.6507904576106,
+   "from": "2026-11-25T15:21:03Z",
+   "to": "2026-12-01T10:37:00Z"
+  },
+  {
+   "wallet": "HvkYZwMmcy81aX2RKo7qz4zWp7XNCyZpdyrvLqTvasmB",
+   "name": "@lightningrat",
+   "tag": "lightning rat · $26K realized in 30d · 1,313 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "low",
+   "realizedPnlUsd": 55389.92136759617,
+   "leaderRoi": -0.5682726546435531,
+   "followerRoi": {
+    "2": -0.5734606242556892,
+    "5": -0.5665973765915175,
+    "10": -0.5613986699640601
+   },
+   "followerRoiAfterFees": {
+    "2": -0.5819069485278539,
+    "5": -0.5751796067580222,
+    "10": -0.570083844816257
+   },
+   "gap2s": -0.0051879696121360785,
+   "capture2s": null,
+   "quickDumpShare": 0,
+   "trips": 1,
+   "sizeUsd": 1286.9476354826402,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 0,
+   "fills2s": {
+    "n": 8,
+    "sameSide": 5,
+    "quiet": 2,
+    "medianSlots": 11
+   },
+   "crowdInflowUsd": 2579.826552703629,
+   "leaderSellUsd": 865.7522213931759,
+   "from": "2026-11-26T04:08:05Z",
+   "to": "2026-11-26T21:34:40Z"
+  },
+  {
+   "wallet": "9MDujULGXoY4gux9dqRDy5wi7pn6ekuunsq97VFqXMuR",
+   "name": "@ozi_chain",
+   "tag": "Ozi 🐦‍⬛ · $16K realized in 30d · 2,053 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "ok",
+   "realizedPnlUsd": 144034.7529530663,
+   "leaderRoi": -0.6905347316850114,
+   "followerRoi": {
+    "2": -0.700247788846111,
+    "5": -0.7330522411811643,
+    "10": -0.737336189904559
+   },
+   "followerRoiAfterFees": {
+    "2": -0.7061834761956931,
+    "5": -0.7383383354152007,
+    "10": -0.7425374534708054
+   },
+   "gap2s": -0.009713057161099603,
+   "capture2s": null,
+   "quickDumpShare": 0,
+   "trips": 3,
+   "sizeUsd": 530.3004408405229,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 1,
+   "fills2s": {
+    "n": 14,
+    "sameSide": 12,
+    "quiet": 1,
+    "medianSlots": 9
+   },
+   "crowdInflowUsd": 38259.068769133475,
+   "leaderSellUsd": 435.06242260963,
+   "from": "2026-11-26T17:49:18Z",
+   "to": "2026-12-02T01:35:31Z"
+  },
+  {
+   "wallet": "23cKMyD5BLnSyy7riTCjgbNj4sTbPQrC1Ei69X6HuAea",
+   "name": "@pikachu34",
+   "tag": "$237K realized in 30d · 76,241 followers",
+   "seenOn": [],
+   "verdict": "LOSING",
+   "confidence": "low",
+   "realizedPnlUsd": 235170.1918973168,
+   "leaderRoi": -0.7706425117456809,
+   "followerRoi": {
+    "2": -0.7707021814232197,
+    "5": -0.7706515302813,
+    "10": -0.7709714148224286
+   },
+   "followerRoiAfterFees": {
+    "2": -0.7752427322861262,
+    "5": -0.775193084137116,
+    "10": -0.7755066343308953
+   },
+   "gap2s": -0.00005966967753878727,
+   "capture2s": null,
+   "quickDumpShare": 0.3333333333333333,
+   "trips": 2,
+   "sizeUsd": 129.4695977497331,
+   "tripsBusyExcluded": 0,
+   "positionsStillOpen": 0,
+   "fills2s": {
+    "n": 6,
+    "sameSide": 2,
+    "quiet": 4,
+    "medianSlots": 5
+   },
+   "crowdInflowUsd": 311.80621421669963,
+   "leaderSellUsd": 1062.6281527940023,
+   "from": "2026-11-25T10:54:56Z",
+   "to": "2026-12-01T10:50:24Z"
+  }
+ ],
+ "unmeasured": [
+  {
+   "wallet": "4hMB9bjcmyhpVdTmZQFPBwFCP2JmK2ChFmLCZCrNb3Gt",
+   "name": "@maxpain",
+   "verdict": "NOT ENOUGH DATA"
+  },
+  {
+   "wallet": "CFJr1M2z3SZpQpBMoY3nagpafvS7Uzanq4L7KVXVKi22",
+   "name": "@horseimnot",
+   "verdict": "NOT ENOUGH DATA"
+  },
+  {
+   "wallet": "8trkddz4yGMcr5uwFHza9x5fHoZneAqN9jqENypZHLaK",
+   "name": "@FernandoGo70623",
+   "verdict": "NOT ENOUGH DATA"
+  },
+  {
+   "wallet": "BgGcLYSfUPq9R9JSCKniMqNakSpzh3Eg7j9G38dCPZTS",
+   "name": "@midas",
+   "verdict": "NOT ENOUGH DATA"
+  },
+  {
+   "wallet": "33qkCrKgTSittYJrbJK3vK8inJ3gWU4zVCiGdYQytTUj",
+   "name": "@kv4rl",
+   "verdict": "NOT ENOUGH DATA"
+  },
+  {
+   "wallet": "DtybVdRTabMktWr72nKJfawiufbd5BbVUH3GpQrERYpg",
+   "name": "@tikoxbt",
+   "verdict": "NOT ENOUGH DATA"
+  },
+  {
+   "wallet": "7jNRZuKsEXBEp8JSBbEKHsL42mw8WxveriEBthURg3oF",
+   "name": "@CryptoTalkMan",
+   "verdict": "NOT ENOUGH DATA"
+  },
+  {
+   "wallet": "CnRCZKkk6EWp1JVtDCBaefFrswBDafvQp5uNhXQDecEM",
+   "name": "@ashitaka",
+   "verdict": "NOT ENOUGH DATA"
+  },
+  {
+   "wallet": "7MjWHGVQNo9SAsAQqK2rAjoeCjefhwYQEy3UhggxakTU",
+   "name": "@0xnobi",
+   "verdict": "NOT ENOUGH DATA"
+  },
+  {
+   "wallet": "D7RsPj1Hq8Xp619ZqCFQTCxNhQXas5N3KJSoEPkgUo3x",
+   "name": "@CryptoKaleo",
+   "verdict": "NOT ENOUGH DATA"
+  },
+  {
+   "wallet": "9y4poQCnxVTv5wGiKukK5QpqMGdyAVtgVYNAhnDoKaqL",
+   "name": "@cheekssss",
+   "verdict": "NOT ENOUGH DATA"
+  },
+  {
+   "wallet": "GXQaAt1GcU9exkavK9GfKABipRkm7L1bVs8mrBXzdhUK",
+   "name": "@quinn",
+   "verdict": "NOT ENOUGH DATA"
+  },
+  {
+   "wallet": "5e8R87WwpvFj2VdbKvnGo48ZV8YPRhsgS5So4Ho6BcVw",
+   "name": "@NoGiOlMoKiNi",
+   "verdict": "NOT ENOUGH DATA"
+  },
+  {
+   "wallet": "FjC6L4aoBgqUpihguCWxcUgM7TCPj7Tvcr7iioSfkp6u",
+   "name": "@PhoenixPlays",
+   "verdict": "NOT ENOUGH DATA"
+  },
+  {
+   "wallet": "7QXzPazqBDauzav3HtrE5Q4hyrKuEZyzLGEv6zUfwNiY",
+   "name": "@drvibeking",
+   "verdict": "NOT ENOUGH DATA"
+  },
+  {
+   "wallet": "2Zyd2M65hKkua8u6rS5dbMFLQUiM4LAd2WnzSQ18ZR2k",
+   "name": "@EAZY_",
+   "verdict": "NOT ENOUGH DATA"
+  },
+  {
+   "wallet": "EDaeKceLxTqTFFsSURLyKia2EWWLHzpZNg92nbGRK9Dh",
+   "name": "@mdpl",
+   "verdict": "NOT ENOUGH DATA"
+  },
+  {
+   "wallet": "vLXPEm3DYX2kMhrukhAcPMVhjmi9X56x3CtnGXRzBYm",
+   "name": "@lluuvr",
+   "verdict": "NOT ENOUGH DATA"
+  },
+  {
+   "wallet": "GZE4VvzaALNcQDJXS9J7vNmPhwPqyQttGjyd4kEavSQo",
+   "name": "@curies",
+   "verdict": "NOT ENOUGH DATA"
+  }
+ ]
+}
