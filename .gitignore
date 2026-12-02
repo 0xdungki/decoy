@@ -8,3 +8,4 @@ debate/
 .vercel/
 scripts/scan-killswitch.mjs
 scripts/authority-owners.mjs
+media/
