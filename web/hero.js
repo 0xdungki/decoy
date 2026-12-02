@@ -1,22 +1,9 @@
+import { quack, warm } from './quack.js';
 // DECOY hero: a blue-hour marsh rendered in one WebGL pass.
 // The word stands on the horizon; its reflection in the water is the copy: late, orange, and never quite the same shape.
 // The decoy floats in front, bobbing; the cursor drags ripples across the water.
 const canvas = document.getElementById('marsh');
 
-// a real mallard: a hen's call recorded by Jonathon Jongsma (xeno-canto XC62258, CC BY-SA 3.0), cut into three takes
-let actx = null, takes = null;
-const TAKES = [['/audio/quack1.mp3', .4], ['/audio/quack2.mp3', .35], ['/audio/quack4.mp3', .25]];
-const loadTakes = () => takes ??= Promise.all(TAKES.map(([u]) => fetch(u).then(r => r.arrayBuffer()).then(b => actx.decodeAudioData(b))));
-async function quack() {
-  actx ??= new (window.AudioContext || window.webkitAudioContext)();
-  if (actx.state === 'suspended') actx.resume();
-  const bufs = await loadTakes();
-  let r = Math.random(), i = 0; while (i < TAKES.length - 1 && (r -= TAKES[i][1]) > 0) i++;
-  const src = actx.createBufferSource(); src.buffer = bufs[i];
-  src.playbackRate.value = .94 + Math.random() * .14;
-  const g = actx.createGain(); g.gain.value = .9;
-  src.connect(g); g.connect(actx.destination); src.start();
-}
 const gl = canvas && canvas.getContext('webgl', { antialias: false, premultipliedAlpha: false, alpha: false });
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -230,7 +217,7 @@ async function start() {
   canvas.parentElement.addEventListener('pointermove', e => {
     if (e.target.closest('form,a,button,input')) return;
     const on = onDuck(e); canvas.parentElement.style.cursor = on ? 'pointer' : '';
-    if (on && !takes) fetch(TAKES[0][0]);
+    if (on) warm();
   });
 
   let visible = true, scroll = 0, duckDrop = 0;

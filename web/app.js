@@ -1,3 +1,4 @@
+import { quack, warm } from './quack.js';
 // DECOY front end
 const $ = s => document.querySelector(s);
 const pct = (x, d) => { if (x == null) return '—'; const a = Math.abs(x * 100); d ??= a < 9.95 ? 1 : 0; const v = a.toFixed(d); return (+v === 0 ? '' : x > 0 ? '+' : '−') + v + '%'; };
@@ -26,7 +27,7 @@ async function loadStudy() {
   $('#plates').innerHTML = ['DECOY', 'LEAKY', 'COPYABLE', 'LOSING'].map((k, i) => `
     <article class="plate rv ${k.toLowerCase()}">
       <span class="no">PLATE ${'I II III IV'.split(' ')[i]}</span>
-      <figure><img src="/img/sp${SPECIES[k].img}.webp" alt=""></figure>
+      <figure><button class="call-duck" data-sp="${k}" aria-label="Hear the ${k.toLowerCase()} call"><img src="/img/sp${SPECIES[k].img}.webp" alt=""></button></figure>
       <h3>${k}</h3><p class="lat">${SPECIES[k].latin}</p>
       <p>${SPECIES[k].long}</p>
       <p class="cnt">${s.verdicts[k]}<small>of ${tot} wallets in the study</small></p>
@@ -179,6 +180,8 @@ watch();
 // ---------- wiring
 $('#ask').addEventListener('submit', e => { e.preventDefault(); const w = $('#wallet').value.trim(); if (w) analyze(w); });
 document.addEventListener('click', e => {
+  const cd = e.target.closest('.call-duck');
+  if (cd) { quack(cd.dataset.sp); cd.classList.remove('hop'); void cd.offsetWidth; cd.classList.add('hop'); return; }
   const a = e.target.closest('[data-w]'); if (!a) return;
   e.preventDefault(); $('#wallet').value = a.dataset.w; analyze(a.dataset.w);
 });
@@ -194,6 +197,7 @@ $('#connect').addEventListener('click', async e => {
   } catch { /* user closed the wallet popup */ }
 });
 $('#showall').addEventListener('click', () => { $('.tablewrap').classList.remove('clip'); $('#showall').hidden = true; });
+$('#plates').addEventListener('pointerover', e => { if (e.target.closest('.call-duck')) warm(); });
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showTab(b.dataset.src); });
 loadStudy();
 const q = new URLSearchParams(location.search).get('w');
