@@ -10,12 +10,12 @@ Live: https://decoy-solana.vercel.app · Track: **Analytics, Data & Media** · L
 
 ## The finding
 
-We took the wallets topping the realized-PnL lists of 308 busy Solana memecoins and copied each of them two seconds late, comparing the wallet and the copy on exactly the same round trips and the same token amounts. Headline numbers only count wallets with at least 3 closed round trips.
+We took the wallets topping the realized-PnL lists of 309 busy Solana memecoins and copied each of them two seconds late, comparing the wallet and the copy on exactly the same round trips and the same token amounts. Headline numbers only count wallets with at least 3 closed round trips. Snapshot built 2 Dec 2026 from each wallet's last 500 swaps; rebuilding later gives a new snapshot.
 
-- **44 of 102** wallets made more than +1% on their own closed trades. The rest made nothing or lost money, whatever their lifetime PnL says.
-- **17 of those 44 winners** lost money for anyone copying them 2 seconds behind. After a 1% copy-tool fee, **22 of 44: half**.
-- The median winning wallet made **+16.4%**. The median copier behind it made **+3.0%**, **+1.0%** after fees.
-- Robustness: pricing the copy only off same-side trades (dropping every "quiet pool" fill) leaves 35 winners; 14 of them still lose money for the copier, and the median goes +14.6% → +6.0%.
+- **44 of 103** wallets made more than +1% on their own closed trades. The rest made +1% or less, or lost money, whatever their lifetime PnL says.
+- **14 of those 44 winners** lost money for anyone copying them 2 seconds behind; **19 of 44** after a 1% copy-tool fee.
+- The median winning wallet made **+20.1%**. The median copier behind it made **+4.9%**, **+2.8%** after fees.
+- Robustness: pricing the copy only off same-side trades (no "quiet pool" fills), among wallets that still have 3+ such trips, 16 of 39 winners lose money for the copier and the medians are +14.9% → +5.0%.
 
 Copy-trading tools (Kolscan, GMGN, Axiom, KOL Explorer…) rank wallets by the wallet's own PnL. That is exactly the number a follower can't get: the wallet's buy moves the price before the copy lands, and the copies themselves become the wallet's exit liquidity. DECOY measures the follower's side instead.
 
@@ -23,12 +23,12 @@ Copy-trading tools (Kolscan, GMGN, Axiom, KOL Explorer…) rank wallets by the w
 
 | Wallet list | Analysed | Counted (3+ trips) | Profitable | Copiers lose at +2s | Median wallet → median copier (+2s) |
 |---|---|---|---|---|---|
-| Top memecoin traders (CoinGecko top_traders) | 184 | 102 | 44 | 17 | +16.4% → +3.0% |
-| GMGN traders (KOL + Smart Money, GMGN OpenAPI) | 54 | 49 | 27 | 8 | +7.2% → +3.3% |
+| Top memecoin traders (CoinGecko top_traders) | 191 | 103 | 44 | 14 | +20.1% → +4.9% |
+| GMGN traders (KOL + Smart Money, GMGN OpenAPI) | 56 | 50 | 23 | 11 | +5.0% → +0.2% |
 | pump.fun traders (pump.fun leaderboard, 1D; small sample) | 25 | 7 | 4 | 2 | +16.0% → +1.6% |
 | FOMO traders (fomo app leaderboard, by handle) | 84 | 33 | 4 | 3 | +5.7% → −9.4% |
 
-Across the four lists, 30 of 79 profitable wallets lose money for a two-second copier. Every tab says how many wallets were analysed, how many had too few closed trips (shown, marked "1 trip" etc.) and how many had no closed trips at all.
+Across the four lists, 30 of 75 profitable wallets lose money for a two-second copier. Every tab says how many wallets were analysed, how many had too few closed trips (shown, marked "1 trip" etc.) and how many had no closed round trip we could replay (none in the window, or no usable pool tape).
 
 **How the FOMO list is built.** fomo has no public API, and its leaderboard lives in the app. Awaken publishes it (awaken.tax/leaderboard/fomo): each ranked trader's handle, followers, PnL and linked Solana wallet. `scripts/sources/fomo.mjs` takes the top 300 by 30-day realized PnL and keeps those whose Solana wallet has swaps on CoinGecko (many top fomo traders trade on Base, BNB or Robinhood Chain instead); wallets whose check hit a rate limit are retried, not dropped. Every trade in the app is co-signed by fomo's relayer (`AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51`) and the user, so CoinGecko attributes it to the user's own wallet. `scripts/sources/fomo-onchain.mjs` is the nameless alternative: app users read from fomo's USDC fee account over Solana RPC.
 

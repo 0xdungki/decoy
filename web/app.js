@@ -178,10 +178,10 @@ function renderResult(d) {
     try {
       const [a, b] = await Promise.all([v.dataset.a, v.dataset.b].map(tx => fetch('/api/verify?tx=' + tx).then(r => r.json())));
       if (a.error || b.error) throw new Error(a.error || b.error);
-      const net = (x, w) => (x.tokenChanges || []).find(c => c.owner === w);
+      const net = (x, w) => (x.tokenChanges || []).filter(c => c.owner === w).sort((p, q) => Math.abs(q.change) - Math.abs(p.change))[0];
       const na = net(a, a.signers[0]), nb = net(b, b.signers[0]);
       out.innerHTML = `slot ${a.slot} → ${b.slot} (<b>${b.slot - a.slot >= 0 ? '+' : ''}${b.slot - a.slot} slots</b>) · signed by ${short(a.signers[0])} → ${short(b.signers[0])}` +
-        `${na ? ` · wallet ${na.change > 0 ? '+' : ''}${Math.round(na.change).toLocaleString('en-US')} tokens` : ''}${nb ? ` · reference ${nb.change > 0 ? '+' : ''}${Math.round(nb.change).toLocaleString('en-US')}` : ''}` +
+        `${na ? ` · wallet ${na.change > 0 ? '+' : ''}${Math.round(na.change).toLocaleString('en-US')} of ${short(na.mint)}` : ''}${nb ? ` · reference ${nb.change > 0 ? '+' : ''}${Math.round(nb.change).toLocaleString('en-US')} of ${short(nb.mint)}` : ''}` +
         ` · fees ${a.feeLamports} + ${b.feeLamports} lamports · both ${a.ok && b.ok ? 'succeeded' : 'checked'}`;
       v.textContent = 'Checked on Solana ✓';
     } catch (err) { out.textContent = 'RPC said: ' + err.message; v.disabled = false; v.textContent = 'Check on Solana'; }

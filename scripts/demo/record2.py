@@ -99,7 +99,7 @@ async def main():
 
         # ---- 4. the study
         await J("glide(yOf('#finding')+30,1600)"); await w(1.4)
-        await J("dir.slab(['Then we copied the 184','top memecoin wallets on Solana.','~Every one of their trades, two seconds late.'],{fs:96})")
+        await J("dir.slab(['Then we copied the 191','top memecoin wallets on Solana.','~Every one of their trades, two seconds late.'],{fs:96})")
         await w(3.6); await J("dir.clear()"); await w(.5)
         await J("glide(yOf('#bigfacts')-160,1100)"); await w(1.3)
         await J("dir.ring('#bigfacts div:nth-child(2) .v',{pad:26})"); await w(2.4)
