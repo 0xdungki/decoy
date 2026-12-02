@@ -10,11 +10,11 @@ Live: https://decoy-solana.vercel.app · Track: **Analytics, Data & Media** · L
 
 ## The finding
 
-We took the wallets topping the realized-PnL lists of 311 busy Solana memecoins and copied each of them two seconds late.
+We took the wallets topping the realized-PnL lists of 309 busy Solana memecoins and copied each of them two seconds late, comparing the wallet and the copy on exactly the same round trips.
 
-- **80 of 103** wallets closed their trades in profit.
-- **26 of those 80 winners** lost money for anyone copying them 2 seconds behind.
-- The median winning wallet made **+51%**. The median copier behind it made **+11%**, keeping **35%** of the return. Before fees.
+- **77 of 103** wallets closed their trades in profit.
+- **31 of those 77 winners** lost money for anyone copying them 2 seconds behind.
+- The median winning wallet made **+26%**. The median copier behind it keeps **8%** of that. Before fees.
 
 Copy-trading tools (Kolscan, GMGN, Axiom, KOL Explorer…) rank wallets by the wallet's own PnL. That is exactly the number a follower can't get: the wallet's buy moves the price before the copy lands, and the copies themselves become the wallet's exit liquidity. DECOY measures the follower's side instead.
 
@@ -24,12 +24,12 @@ Copy-trading tools (Kolscan, GMGN, Axiom, KOL Explorer…) rank wallets by the w
 
 | Wallet list | Measurable | Profitable | Copiers lose at +2s | Median copier keeps |
 |---|---|---|---|---|
-| Top memecoin traders (CoinGecko top_traders) | 103 | 80 | 26 | 35% |
-| GMGN traders (KOL + Smart Money, GMGN OpenAPI) | 49 | 39 | 10 | 73% |
-| pump.fun traders (pump.fun leaderboard, 1D) | 8 | 5 | 1 | 79% |
-| FOMO traders (fomo app users, found on-chain) | 108 | 45 | 10 | 89% |
+| Top memecoin traders (CoinGecko top_traders) | 103 | 77 | 31 | 8% |
+| GMGN traders (KOL + Smart Money, GMGN OpenAPI) | 54 | 30 | 3 | 78% |
+| pump.fun traders (pump.fun leaderboard, 1D) | 12 | 7 | 2 | 46% |
+| FOMO traders (fomo app users, found on-chain) | 115 | 48 | 5 | 89% |
 
-The gap is widest for the wallets that top memecoin PnL lists (mostly early buyers and snipers). KOL and smart-money wallets are more copyable, but a quarter of the profitable ones still lose money for anyone two seconds behind.
+The gap is widest for the wallets that top memecoin PnL lists, mostly early buyers and snipers: copy them and you keep a sliver. KOL, smart-money and fomo wallets are far more copyable; most fomo users simply lose money on their own trades.
 
 **How the FOMO list is built.** fomo has no public leaderboard API. Every trade in the fomo app is co-signed by fomo's relayer (`AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51`) and the app user, and pays a USDC fee to fomo's fee account (`HrTf9CzXR1dRH4Sof5QrpmGWwpwAf3qZzwCsEjQpXcSq`). `scripts/sources/fomo.mjs` reads that fee account's recent transactions over Solana RPC, takes the co-signing user wallet, and ranks users by USDC volume.
 
