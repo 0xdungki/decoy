@@ -6,7 +6,7 @@ Paste any Solana wallet. DECOY shows what the wallet made on its own trades, and
 
 Live: https://decoy-solana.vercel.app · Track: **Analytics, Data & Media** · Long Tail, the CoinGecko API hackathon on Solana
 
-![DECOY hero](docs/hero.png)
+![DECOY hero](docs/hero.jpg)
 
 ## The finding
 
