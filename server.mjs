@@ -16,7 +16,7 @@ http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://x');
   if (u.pathname.startsWith('/api/')) {
     const name = u.pathname.slice(5).replace(/[^a-z0-9-]/gi, '');
-    const mod = await import(`./api/${name}.js?t=${Date.now()}`).catch(() => null);
+    const mod = await import(`./api/${name}.js`).catch(() => null);   // cached: keeps each API's warm memo between requests
     if (!mod) { res.writeHead(404); return res.end(); }
     res.status = c => { res.statusCode = c; return res; };
     res.json = o => { res.setHeader('content-type', 'application/json'); res.end(JSON.stringify(o)); };

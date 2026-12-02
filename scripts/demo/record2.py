@@ -13,7 +13,8 @@ frames, cues = [], []
 TAPE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tape.json')))
 
 async def main():
-    urllib.request.urlopen(f'{BASE}/api/analyze?wallet={MOLT}', timeout=120).read()   # warm the server memo
+    for _ in range(4):                                                                  # warm the server memo until it answers
+        if b'verdict' in urllib.request.urlopen(f'{BASE}/api/analyze?wallet={MOLT}', timeout=180).read(): break
     # the Blink's transaction, simulated on mainnet: the logs shown in the stamp scene are real
     req = urllib.request.Request(f'{BASE}/api/actions?w={MOLT}', data=json.dumps({'account': MOLT}).encode(), headers={'content-type': 'application/json'})
     txb = json.loads(urllib.request.urlopen(req, timeout=120).read())['transaction']
