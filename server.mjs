@@ -14,6 +14,11 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/ja
 
 http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://x');
+  if (u.pathname.startsWith('/w/')) { req.url = '/api/w?wallet=' + u.pathname.slice(3); return handle(req, res, new URL(req.url, 'http://x')); }
+  return handle(req, res, u);
+}).listen(process.env.PORT || 4317, () => console.log('decoy on http://localhost:' + (process.env.PORT || 4317)));
+
+async function handle(req, res, u) {
   if (u.pathname.startsWith('/api/')) {
     const name = u.pathname.slice(5).replace(/[^a-z0-9-]/gi, '');
     const mod = await import(`./api/${name}.js`).catch(() => null);   // cached: keeps each API's warm memo between requests
@@ -28,4 +33,4 @@ http.createServer(async (req, res) => {
   const cors = u.pathname === '/actions.json' ? { 'access-control-allow-origin': '*' } : {};
   res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream', ...cors });
   fs.createReadStream(f).pipe(res);
-}).listen(process.env.PORT || 4317, () => console.log('decoy on http://localhost:' + (process.env.PORT || 4317)));
+}

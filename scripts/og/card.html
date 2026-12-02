@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:630px;overflow:hidden;font-family:Archivo;color:#e8e4da;background:#0b1216}
+.bg{position:absolute;inset:0;background:url(/img/marsh.jpg) center 58%/cover;filter:brightness(.42) saturate(.8)}
+.fade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,13,16,.96) 0%,rgba(8,13,16,.75) 55%,rgba(8,13,16,.2) 100%)}
+.duck{position:absolute;right:40px;bottom:70px;width:400px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
+.wrap{position:absolute;left:64px;top:52px;right:64px}
+.who{font-size:24px;font-weight:700;color:#c9d2d1}
+.who b{color:#e8e4da}
+.sp{font-weight:900;font-variation-settings:"wdth" 62;font-size:170px;line-height:.82;margin:18px 0 8px;letter-spacing:-.01em}
+.sp.DECOY{color:#ff5c14}
+.duel{display:flex;gap:56px;margin-top:36px}
+.duel p{font-size:22px;font-weight:700;color:#9fb0b4}
+.duel b{display:block;font-weight:900;font-variation-settings:"wdth" 62;font-size:96px;line-height:.95;color:#e8e4da}
+.duel .you b{color:#ff5c14}
+.foot{position:absolute;left:64px;bottom:40px;font-size:20px;font-weight:700;color:#9fb0b4;letter-spacing:.02em}
+.foot b{font-weight:900;font-variation-settings:"wdth" 62;color:#e8e4da;font-size:26px;margin-right:12px;letter-spacing:.04em}
+</style></head><body>
+<div class="bg"></div><div class="fade"></div><img class="duck" src="/img/duck-night.webp" alt="">
+<div class="wrap"><p class="who" id="who"></p><p class="sp" id="sp"></p>
+<div class="duel"><div><p>Them</p><b id="them"></b></div><div class="you"><p>You, copying 2 s late</p><b id="you"></b></div></div></div>
+<p class="foot"><b>DECOY</b> what copying a Solana wallet really pays · data by CoinGecko</p>
+<script>
+const pct = x => x == null ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x * 100).toFixed(Math.abs(x) < .1 ? 1 : 0) + '%';
+window.paint = r => {
+  document.getElementById('who').innerHTML = (r.name ? `<b>${r.name}</b> · ` : '') + r.wallet.slice(0, 4) + '…' + r.wallet.slice(-4) + ` · ${r.trips} closed trips`;
+  const sp = document.getElementById('sp'); sp.textContent = r.verdict; sp.className = 'sp ' + r.verdict;
+  document.getElementById('them').textContent = pct(r.leaderRoi);
+  document.getElementById('you').textContent = pct(r.f2);
+};
+</script></body></html>

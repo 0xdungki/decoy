@@ -23,8 +23,8 @@ for (const fn of fs.readdirSync(path.join(ROOT, 'api')).filter(f => f.endsWith('
 add('api/package.json', Buffer.from('{"private":true,"type":"commonjs"}\n'));
 add('package.json', Buffer.from('{"name":"decoy-solana","private":true}\n'));
 add('vercel.json', Buffer.from(JSON.stringify({ functions: { 'api/*.js': { maxDuration: 60 } },
-  rewrites: [{ source: '/w/:wallet', destination: '/?w=:wallet' }],
-  headers: [{ source: '/img/(.*)', headers: [{ key: 'cache-control', value: 'public, max-age=31536000, immutable' }] },
+  rewrites: [{ source: '/w/:wallet', destination: '/api/w?wallet=:wallet' }],
+  headers: [{ source: '/og/(.*).jpg', headers: [{ key: 'cache-control', value: 'public, max-age=86400' }] }, { source: '/img/(.*)', headers: [{ key: 'cache-control', value: 'public, max-age=31536000, immutable' }] },
     { source: '/actions.json', headers: [{ key: 'access-control-allow-origin', value: '*' }] }] })));
 console.log(JSON.stringify({ files: files.length, bytes: files.reduce((a, f) => a + f.size, 0) }));
 if (!send) process.exit(0);

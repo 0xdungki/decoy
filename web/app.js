@@ -130,7 +130,7 @@ async function analyze(w) {
   window.ScrollTrigger?.refresh();
   window.__lenis ? window.__lenis.scrollTo(box, { offset: -10 }) : box.scrollIntoView({ behavior: 'smooth' });
   $('.call').disabled = true;
-  history.replaceState(null, '', '?w=' + w);
+  history.replaceState(null, '', '/w/' + w);
   try {
     const r = await fetch('/api/analyze?wallet=' + encodeURIComponent(w), { cache: 'no-cache' });
     const d = await r.json();
@@ -291,5 +291,5 @@ $('#showall').addEventListener('click', () => { $('.tablewrap').classList.remove
 $('#plates').addEventListener('pointerover', e => { if (e.target.closest('.call-duck')) warm(); });
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showTab(b.dataset.src); });
 loadStudy();
-const q = new URLSearchParams(location.search).get('w');
+const q = new URLSearchParams(location.search).get('w') || (location.pathname.match(/^\/w\/([1-9A-HJ-NP-Za-km-z]{32,44})/) || [])[1];
 if (q) { $('#wallet').value = q; analyze(q); }

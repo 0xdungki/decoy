@@ -9,7 +9,7 @@
   "rewrites": [
     {
       "source": "/w/:wallet",
-      "destination": "/?w=:wallet"
+      "destination": "/api/w?wallet=:wallet"
     }
   ],
   "headers": [
