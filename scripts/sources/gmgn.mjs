@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 
 const env = {};
-for (const f of ['D:/Claude/.env', new URL('../../.env', import.meta.url)]) {
+for (const f of [new URL('../../.env', import.meta.url)]) {
   try { for (const l of fs.readFileSync(f, 'utf8').split(/\r?\n/)) { const m = /^([A-Z_]+)\s*=\s*(.*)$/.exec(l); if (m) env[m[1]] ??= m[2].trim().replace(/^["']|["']$/g, ''); } } catch {}
 }
 const KEY = process.env.GMGN_API_KEY || env.GMGN_API_KEY;

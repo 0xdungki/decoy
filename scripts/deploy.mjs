@@ -16,12 +16,16 @@ const files = [];
 const add = (file, buf) => files.push({ file, buf, sha: crypto.createHash('sha1').update(buf).digest('hex'), size: buf.length });
 const walk = (dir, base = '') => { for (const n of fs.readdirSync(dir)) { const f = path.join(dir, n), rel = base ? `${base}/${n}` : n; if (fs.statSync(f).isDirectory()) walk(f, rel); else add(rel, fs.readFileSync(f)); } };
 walk(path.join(ROOT, 'web'));
-const r = await build({ entryPoints: [path.join(ROOT, 'api/analyze.js')], bundle: true, platform: 'node', format: 'cjs', target: 'node20', write: false, logLevel: 'silent' });
-add('api/analyze.js', Buffer.from(r.outputFiles[0].contents));
+for (const fn of fs.readdirSync(path.join(ROOT, 'api')).filter(f => f.endsWith('.js'))) {
+  const r = await build({ entryPoints: [path.join(ROOT, 'api', fn)], bundle: true, platform: 'node', format: 'cjs', target: 'node20', write: false, logLevel: 'silent' });
+  add('api/' + fn, Buffer.from(r.outputFiles[0].contents));
+}
 add('api/package.json', Buffer.from('{"private":true,"type":"commonjs"}\n'));
 add('package.json', Buffer.from('{"name":"decoy-solana","private":true}\n'));
-add('vercel.json', Buffer.from(JSON.stringify({ functions: { 'api/analyze.js': { maxDuration: 60 } },
-  headers: [{ source: '/img/(.*)', headers: [{ key: 'cache-control', value: 'public, max-age=31536000, immutable' }] }] })));
+add('vercel.json', Buffer.from(JSON.stringify({ functions: { 'api/*.js': { maxDuration: 60 } },
+  rewrites: [{ source: '/w/:wallet', destination: '/?w=:wallet' }],
+  headers: [{ source: '/img/(.*)', headers: [{ key: 'cache-control', value: 'public, max-age=31536000, immutable' }] },
+    { source: '/actions.json', headers: [{ key: 'access-control-allow-origin', value: '*' }] }] })));
 console.log(JSON.stringify({ files: files.length, bytes: files.reduce((a, f) => a + f.size, 0) }));
 if (!send) process.exit(0);
 
@@ -42,7 +46,8 @@ if (proj.status === 404) proj = await api('/v10/projects', { method: 'POST', hea
 const pid = proj.data.id;
 if (proj.data.ssoProtection || proj.data.passwordProtection) await api(`/v9/projects/${pid}`, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ssoProtection: null, passwordProtection: null }) });
 await api(`/v10/projects/${pid}/env?upsert=true`, { method: 'POST', headers: { 'content-type': 'application/json' },
-  body: JSON.stringify([{ key: 'COINGECKO_API_KEY', value: env.COINGECKO_API_KEY, type: 'encrypted', target: ['production', 'preview'] }]) });
+  body: JSON.stringify([{ key: 'COINGECKO_API_KEY', value: env.COINGECKO_API_KEY, type: 'encrypted', target: ['production', 'preview'] },
+    ...(env.HELIUS_RPC ? [{ key: 'SOLANA_RPC', value: env.HELIUS_RPC, type: 'encrypted', target: ['production', 'preview'] }] : [])]) });
 for (const f of files) await api('/v2/files', { method: 'POST', headers: { 'content-type': 'application/octet-stream', 'x-vercel-digest': f.sha }, body: f.buf });
 const created = await api('/v13/deployments?skipAutoDetectionConfirmation=1', { method: 'POST', headers: { 'content-type': 'application/json' },
   body: JSON.stringify({ name, project: pid, target: 'production', files: files.map(({ file, sha, size }) => ({ file, sha, size })),

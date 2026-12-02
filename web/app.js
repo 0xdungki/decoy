@@ -10,7 +10,7 @@ const SPECIES = {
   DECOY: { latin: 'Anas illusoria', img: 1, line: 'Wins on paper. Everyone two seconds behind it loses.', long: 'Flawless on the leaderboard. Its own trades are profitable, yet a follower copying every buy and sell two seconds late ends up negative. It eats the move its copiers create.' },
   LEAKY: { latin: 'Anas perforata', img: 2, line: 'Profitable, but most of the edge leaks before you arrive.', long: 'Copiers still make money, but less than half of what the wallet makes. The edge lives in the first second.' },
   COPYABLE: { latin: 'Anas sincera', img: 3, line: 'What you see is roughly what you get.', long: 'A two-second copier keeps at least half of the wallet’s return. Rare. Still before fees.' },
-  LOSING: { latin: 'Anas perdita', img: 4, line: 'Loses money itself. Nothing to copy.', long: 'The wallet’s own closed trades in the window lost money, whatever a leaderboard says about its lifetime PnL.' },
+  LOSING: { latin: 'Anas perdita', img: 4, line: 'No edge of its own. Nothing to copy.', long: 'The wallet’s own closed trades in the window made +1% or less, whatever a leaderboard says about its lifetime PnL.' },
 };
 
 // ---------- study (precomputed)
@@ -19,10 +19,10 @@ async function loadStudy() {
   try { study = await (await fetch('/data/study.json', { cache: 'no-cache' })).json(); } catch { return; }
   const s = study.summary, rows = study.rows;
   $('#bigfacts').innerHTML = `
-    <div><p class="v">${s.winners}</p><p class="t">of ${s.wallets} top wallets closed their trades in profit.</p></div>
-    <div><p class="v">${s.winnersWhoseCopiersLost2s}</p><p class="t">of those winners lost money for anyone copying them 2 seconds late.</p></div>
-    <div><p class="v">${s.medianCapture2s == null ? '—' : Math.round(s.medianCapture2s * 100) + '%'}</p><p class="t">of the wallet’s return is what the median copier keeps. Before fees.</p></div>`;
-  drawSlope(rows.filter(r => r.leaderRoi > 0 && r.followerRoi[2] != null));
+    <div><p class="v">${s.winners}</p><p class="t">of ${s.wallets} top wallets closed their trades in profit (each with ${s.minTrips}+ closed round trips).</p></div>
+    <div><p class="v">${s.winnersWhoseCopiersLost2s}</p><p class="t">of those winners lost money for anyone copying them 2 seconds late. ${s.winnersWhoseCopiersLost2sAfterFees} after a 1% copy fee.</p></div>
+    <div><p class="v">${pct(s.medianFollowerRoiAfterFees2s)}</p><p class="t">is what the median copier of a winning wallet makes after fees. The wallet itself: ${pct(s.medianLeaderRoi)}.</p></div>`;
+  drawSlope(rows.filter(r => r.leaderRoi > 0 && r.followerRoi[2] != null && r.confidence !== 'low'));
   const tot = Object.values(s.verdicts).reduce((a, b) => a + b, 0);
   $('#plates').innerHTML = ['DECOY', 'LEAKY', 'COPYABLE', 'LOSING'].map((k, i) => `
     <article class="plate rv ${k.toLowerCase()}">
@@ -30,7 +30,7 @@ async function loadStudy() {
       <figure><button class="call-duck" data-sp="${k}" aria-label="Hear the ${k.toLowerCase()} call"><img src="/img/sp${SPECIES[k].img}.webp" alt=""></button></figure>
       <h3>${k}</h3><p class="lat">${SPECIES[k].latin}</p>
       <p>${SPECIES[k].long}</p>
-      <p class="cnt">${s.verdicts[k]}<small>of ${tot} wallets in the study</small></p>
+      <p class="cnt">${s.verdicts[k]}<small>of ${tot} wallets in the study (${s.minTrips}+ trips)</small></p>
     </article>`).join('');
   renderBoard(study, '');
   watch();
@@ -50,10 +50,14 @@ function renderBoard(data, src) {
     $('#blindSub').textContent = ''; $('#board tbody').innerHTML = ''; return;
   }
   const s = data.summary, rows = data.rows;
-  $('#tabSum').innerHTML = `${s.winners} of ${s.wallets} made money on their own trades. Copying them 2s late, <b>${s.winnersWhoseCopiersLost2s} of those ${s.winners}</b> lost money. Median copier keeps <b>${s.medianCapture2s == null ? '—' : Math.round(s.medianCapture2s * 100) + '%'}</b>.`;
-  $('#blindSub').textContent = src
-    ? `${s.note}. ${s.listed} listed, ${s.wallets} with closed round trips we could replay${s.listed - s.wallets ? ` (the other ${s.listed - s.wallets} only hold, or traded before our window)` : ''}. Built ${new Date(s.builtAt).toUTCString().slice(5, 22)} UTC. Click a row to open its plate.`
-    : `${s.wallets} wallets that topped the realized-PnL lists of ${s.tokensScanned} busy Solana memecoins (pump.fun, PumpSwap, LaunchLab, Meteora, Bonk, Bags). Built ${new Date(s.builtAt).toUTCString().slice(5, 22)} UTC. Click a row to open its plate.`;
+  $('#tabSum').innerHTML = s.winners
+    ? `${s.winners} of ${s.wallets} made money on their own trades. Copying them 2s late, <b>${s.winnersWhoseCopiersLost2s} of those ${s.winners}</b> lost money. The median copier makes <b>${pct(s.medianFollowerRoi[2])}</b> while the wallet makes <b>${pct(s.medianLeaderRoi)}</b>.`
+    : `None of the ${s.wallets} made money on their own closed trades.`;
+  const c = s.coverage || {};
+  const cov = `Counted: wallets with ${s.minTrips}+ closed round trips (${c.counted}). Also analysed: ${c.fewerThanMinTrips} with fewer trips (shown, marked), ${c.noClosedTrips} with no closed trips in their last 500 swaps${c.failedAfterRetries ? `, ${c.failedAfterRetries} failed on rate limits` : ''}.`;
+  $('#blindSub').textContent = (src
+    ? `${s.note}. ${s.listed} listed. `
+    : `Wallets topping the realized-PnL lists of ${s.tokensScanned} busy Solana memecoins (pump.fun, PumpSwap, LaunchLab, Meteora, Bonk, Bags). `) + cov + ` Built ${new Date(s.builtAt).toUTCString().slice(5, 22)} UTC. Click a row to open its plate.`;
   $('#board thead th:nth-child(2)').textContent = src ? 'Known as' : 'Seen on';
   const more = rows.length > 15;
   $('#board tbody').innerHTML = rows.map((r, i) => `
@@ -63,8 +67,8 @@ function renderBoard(data, src) {
       <td class="n">${pct(r.leaderRoi)}</td>
       <td class="n ${r.followerRoi[2] < 0 ? 'neg' : ''}">${pct(r.followerRoi[2])}</td>
       <td class="n">${pct(r.followerRoi[5])}</td><td class="n">${pct(r.followerRoi[10])}</td>
-      <td class="n">${r.capture2s == null ? '—' : pct(r.capture2s)}</td>
-      <td><span class="sp ${r.verdict}">${r.verdict}</span></td>
+      <td class="n">${r.gap2s == null ? '—' : pct(r.gap2s)}</td>
+      <td><span class="sp ${r.verdict}">${r.verdict}</span>${r.confidence === 'low' ? `<span class="thinrow" title="fewer than 3 closed trips">${r.trips} trip${r.trips === 1 ? '' : 's'}</span>` : ''}</td>
     </tr>`).join('');
   const tw = $('.tablewrap'); tw.classList.toggle('clip', more);
   $('#showall').hidden = !more; $('#showall').textContent = `Show all ${rows.length} wallets`;
@@ -83,10 +87,11 @@ function drawSlope(rows) {
   let out = ticks.map(t => `<text x="${xL - 14}" y="${y(t) + 4}" text-anchor="end">${pct(t, 0)}</text><text x="${xR + 14}" y="${y(t) + 4}">${pct(t, 0)}</text>`).join('');
   out += `<line class="ax" x1="${xL}" x2="${xL}" y1="20" y2="${H - 20}"/><line class="ax" x1="${xR}" x2="${xR}" y1="20" y2="${H - 20}"/>`;
   out += `<line class="zero" x1="${xL}" x2="${xR}" y1="${y(0)}" y2="${y(0)}"/>`;
+  out += rows.map((r, i) => `<path class="hit" data-i="${i}" d="M${xL} ${y(r.leaderRoi)} C ${xL + (xR - xL) * .4} ${y(r.leaderRoi)}, ${xL + (xR - xL) * .6} ${y(r.followerRoi[2])}, ${xR} ${y(r.followerRoi[2])}"/>`).join('');
   out += rows.map((r, i) => `<path class="ln ${r.followerRoi[2] < r.leaderRoi * 0.5 ? 'down' : ''}" data-i="${i}" d="M${xL} ${y(r.leaderRoi)} C ${xL + (xR - xL) * .4} ${y(r.leaderRoi)}, ${xL + (xR - xL) * .6} ${y(r.followerRoi[2])}, ${xR} ${y(r.followerRoi[2])}"/>`).join('');
   svg.innerHTML = out;
   svg.onmousemove = e => {
-    const p = e.target.closest('.ln'); svg.querySelectorAll('.ln.on').forEach(n => n.classList.remove('on'));
+    const h = e.target.closest('.ln,.hit'); const p = h && svg.querySelector(`.ln[data-i="${h.dataset.i}"]`); svg.querySelectorAll('.ln.on').forEach(n => n.classList.remove('on'));
     if (!p) return;
     p.classList.add('on'); p.parentNode.appendChild(p);
     const r = rows[p.dataset.i];
@@ -111,39 +116,70 @@ async function analyze(w) {
   } finally { $('.call').disabled = false; }
 }
 
+const plain = x => x == null ? '—' : Math.round(x * 100) + '%';
+const blink = w => `https://dial.to/?action=${encodeURIComponent('solana-action:' + location.origin + '/api/actions?w=' + w)}`;
 function renderResult(d) {
   const sp = SPECIES[d.verdict];
   const trips = d.trips.filter(t => t.follower[2]);
   const max = Math.max(1, ...trips.flatMap(t => [Math.abs(t.leader.roi), Math.abs(t.follower[2].roi)]));
+  const f2 = d.fills2s || {};
   $('#result').innerHTML = `<div class="inner">
-    <p class="who">${d.wallet} · ${d.sample.trades} trades · ${d.sample.from ? new Date(d.sample.from).toUTCString().slice(5, 16) : ''} → ${d.sample.to ? new Date(d.sample.to).toUTCString().slice(5, 16) : ''}</p>
+    <p class="who">${d.wallet} · ${d.sample.trades} swaps · ${d.sample.from ? new Date(d.sample.from).toUTCString().slice(5, 16) : ''} → ${d.sample.to ? new Date(d.sample.to).toUTCString().slice(5, 16) : ''}${d.demo ? ' · <b>sample snapshot</b>' : ''}</p>
     <p class="species">${sp ? d.verdict : 'NO READ'}</p>
+    ${sp && d.confidence === 'low' ? `<p class="thin">Thin read: ${d.sample.trips} closed round trip${d.sample.trips === 1 ? '' : 's'}. A hint, not a verdict.</p>` : ''}
     <p class="latin">${sp ? sp.latin + ' — ' + sp.line : d.sample.trades ? 'Not enough closed round trips in its last ' + d.sample.trades + ' swaps to measure a copy.' : 'No Solana swaps found for this wallet.'}</p>
     <div class="duel">
-      <div><p class="lab">Them</p><p class="num">${pct(d.leaderRoi)}</p><p class="note">return on ${d.sample.trips} closed round trips, ${usd(d.sample.sizeUsd)} in size</p></div>
-      <div class="you"><p class="lab">You, copying 2 seconds late</p><p class="num">${pct(d.followerRoi[2])}</p><p class="note">5s late ${pct(d.followerRoi[5])} · 10s late ${pct(d.followerRoi[10])}</p></div>
+      <div><p class="lab">Them</p><p class="num">${pct(d.leaderRoi)}</p><p class="note">on ${d.sample.trips} closed round trips, ${usd(d.sample.sizeUsd)} in size</p></div>
+      <div class="you"><p class="lab">You, copying 2 seconds late</p><p class="num">${pct(d.followerRoi[2])}</p><p class="note">${pct(d.followerRoiAfterFees?.[2])} after a 1% copy fee · 5s late ${pct(d.followerRoi[5])} · 10s late ${pct(d.followerRoi[10])}</p></div>
     </div>
     <div class="facts">
       <span>Lifetime realized PnL on CoinGecko: <b>${usd(d.headline.realizedPnlUsd)}</b></span>
-      <span>Sells within 2 min of entry: <b>${pct(d.quickDumpShare)}</b></span>
+      <span>Sells within 2 min of entry: <b>${plain(d.quickDumpShare)}</b></span>
       <span>Other buyers in the 20s after its entries: <b>${usd(d.crowdInflowUsd)}</b> · it sold <b>${usd(d.leaderSellUsd)}</b></span>
+      ${f2.n ? `<span>Your fills landed a median <b>${f2.medianSlots} slots</b> after the wallet · ${f2.sameSide} of ${f2.n} at the next same-side trade${f2.quiet ? `, ${f2.quiet} at the pool's last price (quiet pool)` : ''}</span>` : ''}
     </div>
     <div class="trips"><h3>Trade by trade</h3>
-      ${trips.map(t => `<div class="trip">
+      ${trips.map((t, k) => `<div class="trip">
         <span class="sym">${esc(t.symbol)}<br><span class="dim">${t.dex}</span></span>
         <svg class="bars" viewBox="0 0 200 22" preserveAspectRatio="none">${bar(t.leader.roi, max, 2)}${bar(t.follower[2].roi, max, 13)}</svg>
         <span class="n">${pct(t.leader.roi)}</span><span class="n y">${pct(t.follower[2].roi)}</span>
-        <span class="links"><a href="${solscan(t.events[0].tx)}" target="_blank" rel="noopener">entry tx</a> · <a href="${solscan(t.events.at(-1).tx)}" target="_blank" rel="noopener">exit tx</a> · <a href="${solscan(t.follower[2].fills[0].fillTx)}" target="_blank" rel="noopener">your fill</a></span>
+        <button class="open" data-k="${k}" aria-expanded="false">${t.events.length} fills ↓</button>
+      </div>
+      <div class="fills" id="fills-${k}" hidden>
+        ${t.follower[2].fills.map((f, j) => `<div class="fill">
+          <span class="side ${f.side}">${f.side}</span>
+          <a href="${solscan(f.leaderTx)}" target="_blank" rel="noopener">wallet · slot ${f.leaderSlot ?? '—'}</a>
+          <span class="arrow">→ +${f.lag}s · ${f.slots ?? '?'} slots →</span>
+          <a href="${solscan(f.fillTx)}" target="_blank" rel="noopener">your fill · ${f.kind}</a>
+          <span class="px">${fmtP(f.leaderP)} → ${fmtP(f.fillP)}</span>
+          <button class="verify" data-a="${f.leaderTx}" data-b="${f.fillTx}">Check on Solana</button>
+          <span class="vout"></span>
+        </div>`).join('')}
       </div>`).join('')}
       <p class="dim" style="margin-top:12px">Bars: top = them, bottom = you at +2s. ${esc(d.method)}</p>
     </div>
     <div class="actions">
       <button class="btn solid" id="card">Download share card</button>
-      <a class="btn" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${encodeURIComponent(`${short(d.wallet)} shows ${pct(d.leaderRoi)} on its trades. Copying it 2 seconds late: ${pct(d.followerRoi[2])}. Species: ${d.verdict}.`)}&url=${encodeURIComponent(location.origin + '/?w=' + d.wallet)}">Post on X</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${encodeURIComponent(`${short(d.wallet)} made ${pct(d.leaderRoi)} on ${d.sample.trips} trades. Copying it 2 seconds late: ${pct(d.followerRoi[2])}. Species: ${d.verdict}.`)}&url=${encodeURIComponent(location.origin + '/?w=' + d.wallet)}">Post on X</a>
+      <a class="btn" target="_blank" rel="noopener" href="${blink(d.wallet)}">Stamp it on Solana (Blink)</a>
     </div>
   </div>`;
   $('#card').onclick = () => shareCard(d);
+  $('#result').onclick = async e => {
+    const o = e.target.closest('.open');
+    if (o) { const box = $('#fills-' + o.dataset.k); box.hidden = !box.hidden; o.setAttribute('aria-expanded', String(!box.hidden)); return; }
+    const v = e.target.closest('.verify'); if (!v) return;
+    e.stopPropagation(); v.disabled = true; v.textContent = 'Asking Solana…';
+    const out = v.nextElementSibling;
+    try {
+      const [a, b] = await Promise.all([v.dataset.a, v.dataset.b].map(tx => fetch('/api/verify?tx=' + tx).then(r => r.json())));
+      if (a.error || b.error) throw new Error(a.error || b.error);
+      out.innerHTML = `slot ${a.slot} → ${b.slot} (<b>+${b.slot - a.slot} slots</b>) · signed by ${short(a.signers[0])} → ${short(b.signers[0])} · both ${a.ok && b.ok ? 'succeeded' : 'checked'}`;
+      v.textContent = 'Checked on Solana ✓';
+    } catch (err) { out.textContent = 'RPC said: ' + err.message; v.disabled = false; v.textContent = 'Check on Solana'; }
+  };
 }
+const fmtP = p => p >= 1 ? '$' + p.toFixed(2) : '$' + p.toPrecision(3);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function bar(v, max, y) {
   const lg = x => Math.log10(1 + Math.abs(x) * 10);
@@ -174,7 +210,7 @@ const topbar = $('.bar');
 addEventListener('scroll', () => topbar.classList.toggle('solid', scrollY > innerHeight * .8), { passive: true });
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
 const watch = () => document.querySelectorAll('.rv:not(.in)').forEach(n => io.observe(n));
-document.querySelectorAll('.kicker-line,.bigfacts,.slope,.ghead,.bhead,.tabs,.method ol,.method h2').forEach(n => n.classList.add('rv'));
+document.querySelectorAll('.kicker-line,.bigfacts,.slope,.ghead,.bhead').forEach(n => n.classList.add('rv'));
 watch();
 
 // ---------- wiring

@@ -5,6 +5,7 @@
 //   fomo    -> data/sources/fomo.json (fomo app leaderboard)
 import fs from 'node:fs';
 import { makeClient, analyzeWallet } from '../lib/engine.mjs';
+import { toRow, summarize } from '../lib/summarize.mjs';
 import { gmgnWallets } from './sources/gmgn.mjs';
 
 const SRC = process.argv[2];
@@ -31,10 +32,7 @@ for (let pass = 1; pass <= 3 && queue.length; pass++) {
       const w = queue[i++];
       try {
         const r = await analyzeWallet(client, w.address, { concurrency: 5 });
-      rows.push({ wallet: w.address, name: w.name || null, tag: w.tag || null, verdict: r.verdict,
-        realizedPnlUsd: r.headline.realizedPnlUsd, leaderRoi: r.leaderRoi, followerRoi: r.followerRoi,
-        capture2s: r.capture2s, quickDumpShare: r.quickDumpShare, trips: r.sample.trips, sizeUsd: r.sample.sizeUsd,
-        from: r.sample.from, to: r.sample.to, seenOn: [] });
+      rows.push(toRow(r, { name: w.name || null, tag: w.tag || null, seenOn: [] }));
       console.error(rows.length, (w.name || w.address.slice(0, 6)).padEnd(18), r.verdict, r.leaderRoi == null ? '' : (100 * r.leaderRoi).toFixed(0) + '% → ' + (r.followerRoi[2] == null ? '-' : (100 * r.followerRoi[2]).toFixed(0) + '%'));
       } catch (e) { failed.push(w); console.error('retry later', w.address, e.message); }
     }
@@ -45,14 +43,7 @@ for (let pass = 1; pass <= 3 && queue.length; pass++) {
 if (queue.length) console.error('skipped after 3 passes', queue.length);
 
 const valid = rows.filter(r => r.leaderRoi != null && r.followerRoi[2] != null);
-const med = a => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : null; };
-const winners = valid.filter(r => r.leaderRoi > 0);
-const count = v => valid.filter(r => r.verdict === v).length;
-const summary = { source: SRC, ...META[SRC], builtAt: new Date().toISOString(), listed: list.length, wallets: valid.length,
-  verdicts: { DECOY: count('DECOY'), LEAKY: count('LEAKY'), COPYABLE: count('COPYABLE'), LOSING: count('LOSING') },
-  winners: winners.length, winnersWhoseCopiersLost2s: winners.filter(r => r.followerRoi[2] < 0).length,
-  medianLeaderRoi: med(winners.map(r => r.leaderRoi)), medianCapture2s: med(winners.map(r => r.capture2s).filter(x => x != null)),
-  apiCalls: client.calls };
+const summary = { source: SRC, ...META[SRC], listed: list.length, ...summarize(rows, { attempted: list.length, failed: queue.length }), apiCalls: client.calls };
 // keep unmeasurable wallets in the file too, so the tab can say how many had no closed trades
 fs.writeFileSync(new URL(`../web/data/study-${SRC}.json`, import.meta.url), JSON.stringify({ summary,
   rows: valid.sort((a, b) => b.leaderRoi - a.leaderRoi),

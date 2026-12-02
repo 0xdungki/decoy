@@ -75,6 +75,17 @@ em{font-style:italic;color:var(--blaze)}
 .trip a{color:var(--fog);font-size:13px}
 .trip a:hover{color:var(--bone)}
 .trip .dim,.dim{color:var(--fog);font-size:13px}
+.thin{display:inline-block;font-size:15px;font-weight:700;color:var(--night);background:var(--mist);padding:4px 10px;margin:-2px 0 14px}
+.trip .open{font:inherit;font-size:13px;font-weight:700;background:none;border:1px solid var(--line);color:var(--mist);padding:6px 10px;cursor:pointer;justify-self:start}
+.trip .open:hover{border-color:var(--bone);color:var(--bone)}
+.fills{padding:6px 0 16px 130px;border-top:1px dashed var(--line)}
+.fill{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:13px;color:var(--mist);padding:7px 0}
+.fill a{color:var(--bone)} .fill .arrow{color:var(--blaze);font-weight:700} .fill .px{color:var(--fog);font-variant-numeric:tabular-nums}
+.fill .side{font-weight:900;font-variation-settings:var(--cond);font-size:15px;text-transform:uppercase;width:34px} .fill .side.sell{color:var(--blaze)}
+.fill .verify{font:inherit;font-size:12px;font-weight:700;background:var(--slate);border:0;color:var(--bone);padding:5px 9px;cursor:pointer}
+.fill .verify:disabled{opacity:.7;cursor:default} .fill .vout{flex-basis:100%;color:var(--mist);font-size:12.5px} .fill .vout b{color:var(--blaze)}
+td .thinrow{font-size:11px;color:var(--fog);margin-left:8px;border:1px solid var(--line);padding:1px 5px}
+#slope .hit{fill:none;stroke:transparent;stroke-width:9;cursor:pointer}
 .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
 .btn{font:inherit;font-weight:800;font-size:15px;border:1px solid rgba(232,228,218,.4);background:transparent;color:var(--bone);padding:14px 22px;cursor:pointer;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
 .btn:hover{border-color:var(--bone)}
@@ -196,7 +207,7 @@ td .sp.DECOY{color:var(--blaze)} td .sp.LOSING{color:var(--fog)}
   .duel{grid-template-columns:1fr}
   .duel>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
   .trip{grid-template-columns:90px 1fr 70px 70px}
-  .trip .links{display:none}
+  .fills{padding-left:0}
   #slope{height:480px}
   .method{grid-template-columns:1fr}
   .method h2{position:static}

@@ -82,7 +82,7 @@
   <p class="tabsum" id="tabSum"></p>
   <p class="sub" id="blindSub"></p>
   <div class="tablewrap"><table id="board"><thead><tr>
-    <th>Wallet</th><th>Seen on</th><th class="n">Realized PnL</th><th class="n">Them</th><th class="n">You +2s</th><th class="n">+5s</th><th class="n">+10s</th><th class="n">You keep</th><th>Species</th>
+    <th>Wallet</th><th>Seen on</th><th class="n">Realized PnL</th><th class="n">Them</th><th class="n">You +2s</th><th class="n">+5s</th><th class="n">+10s</th><th class="n">Gap</th><th>Species</th>
   </tr></thead><tbody></tbody></table></div>
   <button class="showall" id="showall" hidden>Show all</button>
 </section>
@@ -92,9 +92,9 @@
   <h2>How the copy<br>is measured</h2>
   <ol>
     <li><b>The wallet’s trades.</b> Its last 500 swaps across every Solana DEX and aggregator route, from CoinGecko’s on-chain wallet trades.</li>
-    <li><b>A round trip per token.</b> Tokens the wallet both bought and sold inside that window, sized like its closed position.</li>
-    <li><b>The follower.</b> Every buy and every sell fills at the first trade by another wallet in the same pool 2, 5 or 10 seconds later, read from CoinGecko’s pool trades by time range. Both sides are compared on the same trips.</li>
-    <li><b>What it leaves out.</b> Fees, priority tips and the follower’s own price impact. Real copy-trading does worse than these numbers, never better.</li>
+    <li><b>Round trips, in token amounts.</b> A trip opens on a buy and closes once the position is sold back down; a rebuy starts a new one. Bot churn (24+ swaps) is left out, not trimmed.</li>
+    <li><b>The copy.</b> Every buy and sell is mirrored 2, 5 or 10 seconds later with the same token amount, at the next same-side trade by another wallet in that pool within five seconds (or the pool’s last price if nobody traded), from CoinGecko’s pool trades by time range. Each fill shows its lag in Solana slots, and any of them can be checked against Solana itself.</li>
+    <li><b>Fees and limits.</b> “After fees” adds a 1% copy-tool fee per side. Priority tips and the copy’s own price impact are not modelled, so real copies do worse. A verdict needs three closed trips; fewer is marked as a thin read.</li>
   </ol>
   <p class="cred">On-chain trade, wallet and pool data: <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko</a>. Every number links to its Solana transaction.</p>
 </section>
