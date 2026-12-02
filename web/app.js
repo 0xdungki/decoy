@@ -33,7 +33,27 @@ async function loadStudy() {
       <p class="cnt">${s.verdicts[k]}<small>of ${tot} wallets in the study (${s.minTrips}+ trips)</small></p>
     </article>`).join('');
   renderBoard(study, '');
+  if (s.delayCurve?.length && s.byVenue?.length) { $('#more2').hidden = false; drawCurve(s.delayCurve); drawVenues(s.byVenue); }
   watch();
+}
+
+// the price of each second: x = how late, y = median return (the wallet itself at 0)
+function drawCurve(c) {
+  const svg = $('#curve'), W = 560, H = 300, pts = [{ d: 0, v: c[0].medianLeaderRoi, lab: 'the wallet' }, ...c.map(p => ({ d: p.d, v: p.medianFollowerRoi, lose: p.copiersLose, n: p.wallets }))];
+  const vmax = Math.max(...pts.map(p => p.v)) * 1.15, vmin = Math.min(0, ...pts.map(p => p.v)) - .02;
+  const ix = d => pts.findIndex(p => p.d === d), X = d => 40 + ix(d) / (pts.length - 1) * (W - 80), Y = v => 20 + (H - 60) * (1 - (v - vmin) / (vmax - vmin));
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  let o = `<line class="zero" x1="30" x2="${W - 20}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+  o += `<path class="cl" d="${pts.map((p, i) => (i ? 'L' : 'M') + X(p.d) + ' ' + Y(p.v)).join('')}"/>`;
+  o += pts.map((p, i) => `<circle class="${i ? 'cp' : 'wp'}" cx="${X(p.d)}" cy="${Y(p.v)}" r="${i ? 6 : 8}"/>
+    <text class="cv ${i ? 'y' : ''}" x="${X(p.d)}" y="${Y(p.v) - 14}" text-anchor="middle">${pct(p.v)}</text>
+    <text class="cx" x="${X(p.d)}" y="${H - 14}" text-anchor="middle">${i ? '+' + p.d + ' s' : 'wallet'}</text>`).join('');
+  svg.innerHTML = o;
+}
+function drawVenues(v) {
+  const names = { 'pump-fun': 'pump.fun curve', 'pumpswap': 'PumpSwap', 'meteora-dbc': 'Meteora DBC', 'meteora-damm-v2': 'Meteora DAMM v2', 'raydium-launchlab': 'Raydium LaunchLab', 'raydium': 'Raydium', 'raydium-clmm': 'Raydium CLMM', 'letsbonk-fun': 'LetsBonk', 'bags-fm': 'Bags', 'meteora': 'Meteora DLMM', 'orca': 'Orca' };
+  $('#venues').innerHTML = v.filter(x => x.winningTrips >= 8).sort((a, b) => b.copyLosesOnWinning / b.winningTrips - a.copyLosesOnWinning / a.winningTrips).slice(0, 8).map(x => { const share = x.copyLosesOnWinning / x.winningTrips;
+    return `<div class="vrow"><span class="vn">${names[x.dex] || x.dex}</span><span class="vbar"><i style="width:${(share * 100).toFixed(1)}%"></i></span><span class="vs">${Math.round(share * 100)}%</span><span class="vt">${x.copyLosesOnWinning} of ${x.winningTrips} winning trips</span></div>`; }).join('');
 }
 
 // ---------- the blind: one tab per wallet source
@@ -102,7 +122,11 @@ function drawSlope(rows) {
 // ---------- analyze one wallet
 async function analyze(w) {
   const box = $('#result'); box.hidden = false;
-  box.innerHTML = `<div class="inner loading"><img src="/img/duck-night.webp" alt="">Following ${short(w)} two seconds behind…</div>`;
+  box.innerHTML = `<div class="inner loading"><img src="/img/duck-night.webp" alt=""><div><p>Following ${short(w)} two seconds behind…</p><ol class="steps">
+    <li>Reading its last 500 swaps from CoinGecko</li><li>Rebuilding its round trips, token by token</li>
+    <li>Pulling each pool’s tape around every trade</li><li>Replaying the copy at +1, +2, +3, +5 and +10 s</li></ol></div></div>`;
+  const steps = [...box.querySelectorAll('.steps li')]; let si = 0; steps[0].className = 'on';
+  const stepTimer = setInterval(() => { if (si < steps.length - 1) { steps[si].className = 'done'; steps[++si].className = 'on'; } }, 2600);
   window.ScrollTrigger?.refresh();
   window.__lenis ? window.__lenis.scrollTo(box, { offset: -10 }) : box.scrollIntoView({ behavior: 'smooth' });
   $('.call').disabled = true;
@@ -111,8 +135,9 @@ async function analyze(w) {
     const r = await fetch('/api/analyze?wallet=' + encodeURIComponent(w), { cache: 'no-cache' });
     const d = await r.json();
     if (!r.ok) throw new Error(d.error || 'failed');
-    renderResult(d);
+    clearInterval(stepTimer); renderResult(d);
   } catch (e) {
+    clearInterval(stepTimer);
     box.innerHTML = `<div class="inner"><p class="err">Couldn’t read that wallet: ${e.message}</p></div>`;
   } finally { $('.call').disabled = false; }
 }
@@ -165,8 +190,12 @@ function renderResult(d) {
       <button class="btn solid" id="card">Download share card</button>
       <a class="btn" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${encodeURIComponent(`${short(d.wallet)} made ${pct(d.leaderRoi)} on ${d.sample.trips} trades. Copying it 2 seconds late: ${pct(d.followerRoi[2])}. Species: ${d.verdict}${d.confidence === 'low' ? ' (thin read)' : ''}.`)}&url=${encodeURIComponent(location.origin + '/w/' + d.wallet)}">Post on X</a>
       <a class="btn" target="_blank" rel="noopener" href="${blink(d.wallet)}">Stamp it on Solana (Blink)</a>
+      <button class="btn" id="farmBtn">Was this wallet farmed?</button>
     </div>
+    <div class="farmed" id="farmed" hidden></div>
   </div>`;
+  $('#farmBtn').onclick = () => farmed(d.wallet);
+  if (autoFarm === d.wallet) farmed(d.wallet);
   $('#card').onclick = () => shareCard(d);
   requestAnimationFrame(() => window.ScrollTrigger?.refresh());
   $('#result').onclick = async e => {
@@ -186,6 +215,23 @@ function renderResult(d) {
       v.textContent = 'Checked on Solana ✓';
     } catch (err) { out.textContent = 'RPC said: ' + err.message; v.disabled = false; v.textContent = 'Check on Solana'; }
   };
+}
+// ---------- was I farmed? who bought just before this wallet's own buys
+let autoFarm = null;
+async function farmed(w) {
+  const box = $('#farmed'); box.hidden = false; $('#farmBtn').disabled = true;
+  box.innerHTML = `<p class="dim">Reading the seconds before each of its buys…</p>`;
+  try {
+    const r = await fetch('/api/farmed?wallet=' + w).then(x => x.json());
+    if (r.error) throw new Error(r.error);
+    const n = r.buysRightAfterSomeoneElse;
+    box.innerHTML = `<h3>Was it farmed?</h3>
+      <p class="fhead">Of its last <b>${r.buysChecked}</b> buys, <b>${n}</b> came within 10 s after another wallet bought the same token in the same pool${n ? `, a median <b>${pct(r.medianPremium)}</b> higher and <b>${Math.round(r.medianSlotsBehind)}</b> slots later. <b>${r.soldIntoWithin60s}</b> times that earlier buyer sold within 60 s of this wallet’s buy` : ''}.</p>
+      ${r.leaders.length ? `<table class="ftab"><thead><tr><th>Bought just before it</th><th class="n">Times</th><th class="n">It paid more</th><th class="n">Sold into it</th><th class="n">Their sells</th></tr></thead><tbody>
+      ${r.leaders.map(l => `<tr><td><a href="?w=${l.wallet}" data-w="${l.wallet}">${short(l.wallet)}</a></td><td class="n">${l.times}</td><td class="n ${l.medianPremium > 0 ? 'neg' : ''}">${pct(l.medianPremium)}</td><td class="n">${l.soldInto}</td><td class="n">${usd(l.soldUsd)}</td></tr>`).join('')}
+      </tbody></table>` : ''}
+      <p class="dim">${esc(r.method)}</p>`;
+  } catch (e) { box.innerHTML = `<p class="err">Couldn’t read it: ${esc(e.message)}</p>`; $('#farmBtn').disabled = false; }
 }
 const fmtP = p => p >= 1 ? '$' + p.toFixed(2) : '$' + p.toPrecision(3);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -238,7 +284,7 @@ $('#connect').addEventListener('click', async e => {
   try {
     const r = await p.connect();
     const w = (r?.publicKey || p.publicKey).toString();
-    $('#wallet').value = w; analyze(w);
+    $('#wallet').value = w; autoFarm = w; analyze(w);
   } catch { /* user closed the wallet popup */ }
 });
 $('#showall').addEventListener('click', () => { $('.tablewrap').classList.remove('clip'); $('#showall').hidden = true; });

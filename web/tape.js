@@ -10,7 +10,7 @@ async function init() {
   const you = tp.find(x => x.from !== data.leader && x.buy && x.t >= L.t + 2);
   const early = tp.filter(x => !x.buy && tp.some(b => b.buy && b.from === x.from && b.slot <= L.slot));
   const s0 = tp[0].slot - 3, s1 = tp.at(-1).slot + 3;
-  const W = 1000, H = 440, ps = tp.map(x => x.p), lo = Math.min(...ps) * .97, hi = Math.max(...ps) * 1.03;
+  const narrow = innerWidth < 700, W = narrow ? 520 : 1000, H = narrow ? 520 : 440, ps = tp.map(x => x.p), lo = Math.min(...ps) * .97, hi = Math.max(...ps) * 1.03;
   const X = s => (s - s0) / (s1 - s0) * W, Y = p => H - (p - lo) / (hi - lo) * H;
   const plus2 = L.slot + Math.round((you.slot - L.slot) * (2 / Math.max(2, you.t - L.t)));
   const f = p => '$' + p.toFixed(8), up = Math.round((you.p / L.p - 1) * 100);
@@ -22,8 +22,8 @@ async function init() {
   const lab = (x, cls, head, sub, dx, dy) => `<g class="lab ${cls} hide"><line x1="${X(x.slot)}" y1="${Y(x.p)}" x2="${X(x.slot) + dx}" y2="${Y(x.p) + dy}"/>
     <text x="${X(x.slot) + dx + (dx < 0 ? -8 : 8)}" y="${Y(x.p) + dy - 6}" text-anchor="${dx < 0 ? 'end' : 'start'}" class="h">${head}</text>
     <text x="${X(x.slot) + dx + (dx < 0 ? -8 : 8)}" y="${Y(x.p) + dy + 16}" text-anchor="${dx < 0 ? 'end' : 'start'}" class="s">${sub}</text></g>`;
-  svg += lab(L, 'lme', 'THE WALLET BUYS', `slot ${L.slot} · ${f(L.p)}`, -60, 100);
-  svg += lab(you, 'lyou', `THE COPY: +${up}%`, `+2 s target · lands +${you.t - L.t} s, ${you.slot - L.slot} slots later · ${f(you.p)}`, 50, 120);
+  svg += lab(L, 'lme', 'THE WALLET BUYS', narrow ? f(L.p) : `slot ${L.slot} · ${f(L.p)}`, narrow ? 40 : -60, narrow ? 70 : 100);
+  svg += lab(you, 'lyou', `THE COPY: +${up}%`, narrow ? `+${you.t - L.t} s · ${you.slot - L.slot} slots later` : `+2 s target · lands +${you.t - L.t} s, ${you.slot - L.slot} slots later · ${f(you.p)}`, 50, narrow ? 110 : 120);
   $('#tp-chart').innerHTML = `<svg viewBox="-20 -60 ${W + 40} ${H + 80}" preserveAspectRatio="xMidYMid meet">${svg}</svg>`;
   const caps = [
     [0, 'Every dot is a real trade in one Solana memecoin pool, in slot order.'],

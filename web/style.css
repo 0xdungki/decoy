@@ -93,7 +93,19 @@ td .thinrow{font-size:11px;color:var(--fog);margin-left:8px;border:1px solid var
 .btn.solid{background:var(--blaze);border-color:var(--blaze);color:var(--night)}
 .btn.solid:hover{background:#ff7a3d}
 .result .err{font-size:24px;font-weight:700}
+.farmed{margin-top:56px;border-top:1px solid var(--line);padding-top:34px}
+.farmed h3{font-weight:900;font-variation-settings:var(--cond);font-size:44px;line-height:1;margin-bottom:14px}
+.farmed .fhead{font-size:clamp(19px,1.8vw,24px);font-weight:600;line-height:1.35;max-width:46em;margin-bottom:22px}
+.farmed .fhead b{color:var(--blaze)}
+.ftab{max-width:760px;margin-bottom:14px}
+.btn[disabled]{opacity:.5;cursor:default}
 .loading{display:flex;gap:26px;align-items:center;font-size:clamp(22px,2.4vw,32px);font-weight:800;min-height:220px}
+.steps{list-style:none;margin-top:14px;font-size:16px;font-weight:600;color:var(--fog)}
+.steps li{padding:3px 0 3px 22px;position:relative;opacity:.45;transition:opacity .3s,color .3s}
+.steps li::before{content:"";position:absolute;left:0;top:11px;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--fog)}
+.steps li.on{opacity:1;color:var(--bone)} .steps li.on::before{border-color:var(--blaze);background:var(--blaze);animation:pulse 1s ease-in-out infinite}
+.steps li.done{opacity:.8} .steps li.done::before{background:var(--fog)}
+@keyframes pulse{50%{transform:scale(1.5);opacity:.6}}
 .loading img{width:170px;animation:bob 1.6s ease-in-out infinite;-webkit-box-reflect:below 0 linear-gradient(transparent 40%,rgba(255,255,255,.25))}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(5px) rotate(1deg)}}
 
@@ -140,6 +152,19 @@ td .thinrow{font-size:11px;color:var(--fog);margin-left:8px;border:1px solid var
 #slope .zero{stroke:rgba(232,228,218,.4);stroke-dasharray:3 5;stroke-width:1}
 .hint{font-size:15px;margin-top:14px;min-height:1.5em;color:var(--mist)}
 .hint b{color:var(--bone)} .hint a{color:var(--blaze)}
+
+/* ---------- the price of each second + venues */
+.more2{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,5vw,90px);margin-top:clamp(80px,10vh,130px)}
+.more2 figcaption{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.more2 figcaption b{font-weight:900;font-variation-settings:var(--cond);font-size:clamp(30px,3vw,46px);line-height:1}
+.more2 figcaption span{font-size:15px;color:var(--fog)}
+#curve{width:100%;height:auto;display:block;overflow:visible}
+#curve .zero{stroke:rgba(232,228,218,.35);stroke-dasharray:3 5} #curve .cl{fill:none;stroke:var(--blaze);stroke-width:2.5}
+#curve .wp{fill:var(--bone)} #curve .cp{fill:var(--blaze)}
+#curve .cv{font:800 17px Archivo;fill:var(--bone)} #curve .cv.y{fill:var(--blaze)} #curve .cx{font:600 13px Archivo;fill:var(--fog)}
+.vrow{display:grid;grid-template-columns:150px 1fr 48px;gap:6px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.vrow .vn{font-weight:800;font-size:15px} .vrow .vbar{height:10px;background:rgba(232,228,218,.08)} .vrow .vbar i{display:block;height:100%;background:var(--blaze)}
+.vrow .vs{font-weight:900;font-variation-settings:var(--cond);font-size:22px;text-align:right;color:var(--blaze)} .vrow .vt{grid-column:2/4;font-size:12.5px;color:var(--fog);margin-top:-4px}
 
 /* ---------- field guide */
 .guide{background:radial-gradient(120% 80% at 50% 0%,#1a2a31 0%,var(--deep) 60%);padding:clamp(110px,15vh,170px) var(--pad);border-top:1px solid var(--line)}
@@ -221,6 +246,7 @@ td .sp.DECOY{color:var(--blaze)} td .sp.LOSING{color:var(--fog)}
 .rv.in{opacity:1;transform:none}
 
 @media (max-width:900px){
+  .more2{grid-template-columns:1fr}
   .bar{grid-template-columns:1fr auto}
   .bar nav{display:none}
   .bigfacts{grid-template-columns:1fr;gap:46px}
@@ -239,6 +265,13 @@ td .sp.DECOY{color:var(--blaze)} td .sp.LOSING{color:var(--fog)}
   .scrollcue{display:none}
 }
 @media (max-width:600px){
+  .tp-head{flex-direction:column;gap:8px}
+  .tp-slot b{font-size:44px}
+  .tp-pool{text-align:left;font-size:13px}
+  .tp-pool b{font-size:20px}
+  .tp-chart svg{max-height:52vh}
+  .tp-chart .lab .h{font-size:30px} .tp-chart .lab .s{font-size:20px} .tp-chart .twol{font-size:24px}
+  .tp-cap{font-size:22px}
   .plates{grid-template-columns:1fr}
   .plate{border-left:0;padding-left:0}
   .tabs button b{font-size:22px}
