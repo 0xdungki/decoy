@@ -185,6 +185,7 @@ function renderResult(d) {
         </div>`).join('')}
       </div>`).join('')}
       <p class="dim" style="margin-top:12px">Bars: top = them, bottom = you at +2s. ${esc(d.method)}</p>
+      <p class="attr">On-chain data powered by <a href="https://www.coingecko.com/en/api?utm_source=decoy&utm_medium=referral" target="_blank" rel="noopener">CoinGecko API</a> (GeckoTerminal)</p>
     </div>
     <div class="actions">
       <button class="btn solid" id="card">Download share card</button>
@@ -230,7 +231,7 @@ async function farmed(w) {
       ${r.leaders.length ? `<table class="ftab"><thead><tr><th>Bought just before it</th><th class="n">Times</th><th class="n">It paid more</th><th class="n">Sold into it</th><th class="n">Their sells</th></tr></thead><tbody>
       ${r.leaders.map(l => `<tr><td><a href="?w=${l.wallet}" data-w="${l.wallet}">${short(l.wallet)}</a></td><td class="n">${l.times}</td><td class="n ${l.medianPremium > 0 ? 'neg' : ''}">${pct(l.medianPremium)}</td><td class="n">${l.soldInto}</td><td class="n">${usd(l.soldUsd)}</td></tr>`).join('')}
       </tbody></table>` : ''}
-      <p class="dim">${esc(r.method)}</p>`;
+      <p class="dim">${esc(r.method)}</p><p class="attr">On-chain data powered by <a href="https://www.coingecko.com/en/api?utm_source=decoy&utm_medium=referral" target="_blank" rel="noopener">CoinGecko API</a> (GeckoTerminal)</p>`;
   } catch (e) { box.innerHTML = `<p class="err">Couldn’t read it: ${esc(e.message)}</p>`; $('#farmBtn').disabled = false; }
 }
 const fmtP = p => p >= 1 ? '$' + p.toFixed(2) : '$' + p.toPrecision(3);

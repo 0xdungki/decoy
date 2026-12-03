@@ -287,3 +287,10 @@ td .sp.DECOY{color:var(--blaze)} td .sp.LOSING{color:var(--fog)}
   .deck{bottom:24px}
 }
 @media (prefers-reduced-motion:reduce){.loading img{animation:none}.rv{opacity:1;transform:none;transition:none}}
+
+/* CoinGecko attribution, next to every data set (brand.coingecko.com attribution guide) */
+.attr{font-size:13px;color:var(--fog);margin-top:14px;max-width:1360px}
+.attr a{color:var(--mist);font-weight:700;text-underline-offset:3px}
+.attr a:hover{color:var(--blaze)}
+.blind .attr{margin:18px auto 0}
+.tapesec .attr{position:absolute;right:var(--pad);bottom:18px;margin:0}

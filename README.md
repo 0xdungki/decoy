@@ -124,4 +124,4 @@ Deploy: Vercel (static `web/` + serverless `api/*.js`; set `COINGECKO_API_KEY`, 
 
 Everything here was built from 1 Dec 2026.
 
-Data by [CoinGecko](https://www.coingecko.com/en/api). Mallard call: Jonathon Jongsma, [xeno-canto XC62258](https://xeno-canto.org/62258), CC BY-SA 3.0. Not financial advice.
+On-chain data powered by [CoinGecko API](https://www.coingecko.com/en/api) (GeckoTerminal); attributed next to every data set on the site, per the CoinGecko attribution guide. Mallard call: Jonathon Jongsma, [xeno-canto XC62258](https://xeno-canto.org/62258), CC BY-SA 3.0. Not financial advice.
