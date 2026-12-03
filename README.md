@@ -4,6 +4,12 @@
 
 **The wallet you copy isn't the wallet you get.**
 
+> **In 30 seconds.** Every copy-trading leaderboard ranks Solana wallets by what *they* made. DECOY replays any wallet 1–10 seconds late, trade by trade, on CoinGecko's on-chain pool tape, and shows what the *copy* made.
+> - Of 44 profitable top memecoin wallets, **13 lost money for a 2-second copier**; the median wallet made +18.4%, the median copy +4.7%.
+> - On pump.fun bonding curves, **55% of the wallets' winning trips became losing copies**.
+> - Try it: [decoy-solana.vercel.app/w/bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa](https://decoy-solana.vercel.app/w/bwamJzztZsepfkteWRChggmXuiiCQvpLqPietdNfSXa) (a top trader labelled DECOY), or paste your own wallet and press "Was this wallet farmed?". Every fill links to its Solana transaction and can be checked against Solana itself.
+> - Run it with no key: `git clone … && node server.mjs` (demo mode) · `npm test`
+
 Paste any Solana wallet. DECOY shows what the wallet made on its own trades, and what a copy-trader who mirrored every buy and sell **2, 5 or 10 seconds later** actually got, trade by trade, every number linked to its Solana transaction.
 
 Live: https://decoy-solana.vercel.app · Track: **Analytics, Data & Media** · Long Tail, the CoinGecko API hackathon on Solana
