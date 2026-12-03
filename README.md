@@ -12,7 +12,7 @@
 
 Paste any Solana wallet. DECOY shows what the wallet made on its own trades, and what a copy-trader who mirrored every buy and sell **2, 5 or 10 seconds later** actually got, trade by trade, every number linked to its Solana transaction.
 
-Live: https://decoy-solana.vercel.app · Track: **Analytics, Data & Media** · Long Tail, the CoinGecko API hackathon on Solana
+Live: https://decoy-solana.vercel.app · Demo video (2:21): https://youtu.be/2bZmh8GwaC8 · Track: **Analytics, Data & Media** · Long Tail, the CoinGecko API hackathon on Solana
 
 ![DECOY hero](docs/hero.jpg)
 
